@@ -151,3 +151,15 @@
 **yimeng2026** · 地基线 `TOE-SYLVA → PFE / FLORA` · 工程线 `BloomBloomGarden` + 4 个 L2 卫星仓 · 审计工程原型 `sylva-ctia`（命脉 A 宿主） · 方法论：合成不完备学说 (SID)
 
 </div>
+
+## 🔗 关联项目（千界花园）
+
+| 项目 | 关系 |
+|---|---|
+| [garden-index](https://github.com/yimeng2026/garden-index) | 全花园总目录 |
+
+**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
+
+---
+
+**跨线连接层**：[映射表](https://github.com/yimeng2026/garden-crosswalk) · [领域模板](https://github.com/yimeng2026/garden-templates) · [端到端演示](https://github.com/yimeng2026/garden-demo) · [总索引](https://github.com/yimeng2026/garden-index)
