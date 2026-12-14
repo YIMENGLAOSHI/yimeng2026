@@ -2,15 +2,13 @@
 
 # yimeng2026
 
-**用可审查的证据研究万物理论，并把同一套方法做成能跑的科研基础设施。**
+**用可审查的证据做研究，并把同一套方法做成能跑的科研基础设施。**
 
-地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden + 4 个 L2 卫星仓`
+地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden` ｜ 审计工具族 ｜ 工具产品 `ai-capsule / onefact`
 
-**8 业务仓 + 2 治理仓（门户、evidence-schema）+ 1 审计工程原型（sylva-ctia，命脉 A 宿主）= 11 · 1 个在线 API · 0 个已完成的万物理论**
+**73 个公开仓库 · 59 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
 
-> 依**合成不完备学说（SID）**：一个既「统一一切」又「自洽可审」的万物理论**不在可达集内**。这不是失败，而是本研究纲领的**边界条件**——故目标从「证明 TOE」改为「为每条候选统一桥出具**定理 + 命名残差 + 收讫人**」。
-
-[30 秒导航](#nav) · [双主线地图](#map) · [方法论北极星](#sid) · [十仓索引](#repos) · [在线入口](#online) · [当前阶段](#stage)
+[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·73](#repos) · [在线入口](#online) · [边界](#boundary)
 
 </div>
 
@@ -21,48 +19,49 @@
 
 | 你想知道 | 一句话答案 | 去处 |
 |---|---|---|
-| 这个账户在做什么 | 为跨域科学断言建立「可判定裁决 + 不完备证书」的形式地基（TOE-SYLVA），做其工程化（PFE）与生化新枝（FLORA），并自建一套无界面、可审计的科研基础设施（BloomBloomGarden） | [双主线地图](#map) |
-| 从哪里进入 | 先看在线 API 是否活着；再从「形式地基」或「工程枢纽」二选一读 README | [在线入口](#online) |
-| 哪个仓库是活的 | 工程枢纽 `bloombloomgarden`（2026-11-28 推送）；形式地基 `TOE-SYLVA`（2026-11-28 推送）；生化新枝 `FLORA`（2026-12-02 新建）；审计工程原型 `sylva-ctia`（2026-12-04 新建，命脉 A 宿主，本机可跑） | [十仓索引](#repos) |
+| 这个账户在做什么 | 四条线并行：形式化地基（TOE-SYLVA/SID）、无界面科研工程（BloomBloomGarden）、跨域可证伪审计族、以及把方法论产品化的工具（ai-capsule/OneFact/ScoreIR） | [全景地图](#map) |
+| 一共有多少仓 | **73 个公开仓**，59 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
+| 从哪里进入 | 读方法论看 `TOE-SYLVA` + `evidence-schema`；读工程看 `bloombloomgarden`；读可复用工具看 `ai-capsule` / `onefact` | [全仓索引](#repos) |
+| 哪个是活的 | 全部 59 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
 
 ---
 
 <a id="map"></a>
-## 双主线地图
+## 全景地图
 
 ```text
-┌─ 地基线：研究「为什么成立 + 何处不可自证」 ───────────────────────┐
-│                                                                 │
-│  L0  TOE-SYLVA   形式化地基 · Lean 4 · Synthesis 内核(SID)         │
-│        │  产出 = 定理 + 命名残差 + 收讫人（非单条 TOE 结论）        │
-│        ▼                                                        │
-│  L1  PFE        工程应用 · 精密拟合 · Indicator 层可审计近似        │
-│  L1  FLORA      生化新枝 · 语言先验引导采样(LPG-BS) · 可证伪程序     │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-                               ▲
-                               │ 外部复核 / 证据包 / 展示层
-┌─ 工程线：研究「怎么跑起来、怎么被审查」 ───────────────────────────┐
-│                                                                 │
-│  L1  BloomBloomGarden 【HUB】  无界面研究 API + Kimi 执行集群      │
-│        ├── L2  garden-ecosystem          可靠性 / 世界状态 / 评测 / 证据适配器 │
-│        ├── L2  garden-widgets            11 个静态研究组件 + 证据快照画廊     │
-│        ├── L2  observer-method-gardener  49 张方法卡 + 107 帖 / 2103 图审查   │
-│        └── L2  frontier-breakthrough     全球 AI for Science 目录 + 可复现验证 │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+地基线（研究「为什么成立 + 何处不可自证」）
+  TOE-SYLVA ── SID 内核 ──> PFE / FLORA / sylva-compile-baseline / scale-origination-killtest
+        └─ 拆分冷存: toe-verification / sylva-papers / sylva-cnf-theory / sylva-proven-corpus
+
+工程线（研究「怎么跑起来 + 怎么被审查」）
+  BloomBloomGarden【枢纽】── garden-ecosystem / garden-widgets / observer-method-gardener
+        ├─ 生态适配: garden-openbim-adapter / ai-revit-refactored
+        └─ 治理层: garden-registry / garden-index / evidence-schema / garden-crosswalk
+
+审计工具族（第三方可证伪审计）
+  sylva-ctia / sylva-sfra / sylva-vea / sylva-sva / flora-vcell-audit / ria-instruments
+        └─ garden-imaging-audit / frontier-breakthrough
+
+千界花园研究线（G/H/I/J/K/M/N/P 系，模板 + 零模型 + 判据）
+  G 工程门 ─ H 可靠性 ─ I 应用 ─ J 判据 ─ K 对照 ─ M 方法 ─ N 验证 ─ P 器件
+
+独立工具产品（把方法论做成能用的东西）
+  ai-capsule（复现胶囊）· onefact（契约单一事实源）· score-universal-ir（乐谱 IR）· urban-rural-cluster-sim
+
+SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 ```
 
-- **层级**：`L0` 形式源头（工程仓不可改写）→ `L1` 对外枢纽 / 工程主线 / 应用新枝 → `L2` 可独立运行的卫星仓。
-- **枢纽地位**：`BloomBloomGarden` 是唯一同时连接四个 L2 卫星仓的运行时；卫星仓互不依赖，也不反向控制枢纽。
-- **跨线**：`frontier-breakthrough` 的证据包与 `garden-widgets` 的快照同时服务两条主线；`observer-method-gardener` 的方法卡直接喂给花园的 `structure_proposer / evidence_skeptic / theory_gardener` 工作流。
+- **层级**：`L0` 形式源头（工程仓不可改写）→ `L1` 对外枢纽 / 应用主线 → `L2` 可独立运行的卫星仓与工具产品。
+- **枢纽地位**：`BloomBloomGarden` 是连接多个卫星仓的运行时；卫星仓互不依赖，也不反向控制枢纽。
+- **跨线**：`evidence-schema` 定义全生态证据标准；`ai-capsule` 把任意产物封成可重放交付件；`onefact` 把契约变成单一事实源。
 
 ---
 
 <a id="sid"></a>
 ## 方法论北极星：合成不完备学说 (SID)
 
-方法底座来自《Who, What, Where, When, Why》九章（跨域谓词迁移的审计学），与哥德尔不完备的**结构机制**缝合为一门可判定学说。四条命题：
+方法底座来自《Who, What, Where, When, Why》九章（跨域谓词迁移的审计学），与哥德尔不完备的结构机制缝合为可判定学说。四条命题：
 
 1. **不能自证**：能内述有效性的判定系统要么平凡要么不一致 → 默认态是 **Suspended 而非 Pass**。
 2. **统一桥不完备**：横跨 Metric / Indicator / Normative 三类的统一谓词，要么回避规范层（不完备），要么强行比较规范层（不一致）。
@@ -76,32 +75,117 @@
 ---
 
 <a id="repos"></a>
-## 十仓索引
+## 全仓索引（73）
 
-> 每仓一行。语言取 GitHub 主语言判定；状态按最近提交判定（14 天内 = 活跃，否则 = 维护中）。
+> 由 GitHub API 实取生成。状态按归档标志判定；「最近推送」取自各仓最新提交。语言为 GitHub 主语言判定。
 
-| 层级 | 仓库 | 一句话定位 | 语言 | 状态 | 最近更新 |
-|---|---|---|---|---|---|
-| L0 | [TOE-SYLVA](https://github.com/yimeng2026/TOE-SYLVA) | 形式化地基：可审查的数学物理与 SID 裁决内核；不是已完成的万物理论 | ![Lean](https://img.shields.io/github/languages/top/yimeng2026/TOE-SYLVA) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-28 |
-| L1 | [PFE](https://github.com/yimeng2026/PFE) | TOE-SYLVA 的工程应用：精密拟合、数值验证与自主研究代理 | ![Lean](https://img.shields.io/github/languages/top/yimeng2026/PFE) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-26 |
-| L1 | [FLORA](https://github.com/yimeng2026/FLORA) | 生化新枝：语言先验引导的分子采样程序（LPG-BS），TOE 形式脊柱 × 花园生化新枝 | ![Python](https://img.shields.io/github/languages/top/yimeng2026/FLORA) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-12-02 |
-| L1 | [bloombloomgarden](https://github.com/yimeng2026/bloombloomgarden) | **工程枢纽**：Kimi 驱动的无界面研究 API + Express 编排后端 | ![TypeScript](https://img.shields.io/github/languages/top/yimeng2026/bloombloomgarden) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-12-02 |
-| L2 | [garden-ecosystem](https://github.com/yimeng2026/garden-ecosystem) | 花园生态适配层：可靠性、世界状态、评测与证据接口（Python 标准库） | ![Python](https://img.shields.io/github/languages/top/yimeng2026/garden-ecosystem) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-28 |
-| L2 | [garden-widgets](https://github.com/yimeng2026/garden-widgets) | 11 个可审计研究组件与静态证据快照画廊 | ![HTML](https://img.shields.io/github/languages/top/yimeng2026/garden-widgets) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-28 |
-| L2 | [observer-method-gardener](https://github.com/yimeng2026/observer-method-gardener) | 千界花园开放方法卡包：49 张方法卡 + 公开账号审查 | ![Python](https://img.shields.io/github/languages/top/yimeng2026/observer-method-gardener) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-28 |
-| L2 | [frontier-breakthrough](https://github.com/yimeng2026/frontier-breakthrough) | 前沿共生计划：全球 AI for Science 目录、证据分级与可复现验证 | ![Python](https://img.shields.io/github/languages/top/yimeng2026/frontier-breakthrough) | ![active](https://img.shields.io/badge/status-active-brightgreen) | 2026-11-28 |
+### 门户与治理（10）
 
-**规模参考**：TOE-SYLVA 跟踪文件 146,072 / .lean 142,316 / 批量 140,930（SYLVA_Proven* 119,864 + 域编号 21,066）/ 人工策划 .lean 1,386（手写核心约 456）；批量生成模块不计入理论规模。PFE 含 v1–v18 工程堆栈与 80+ 理论框架沙盒；FLORA 为 L1 契约层 + 谱系脊柱的生化程序，已得 pilot：约束精度 C1 ≫ 匹配随机零模型 C2。BloomBloomGarden 已登记 457 个操作；frontier-breakthrough 有 361 节点 / 1091 条边的证据图谱。
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [yimeng2026](https://github.com/yimeng2026/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Markdown | 🟢 活跃 | 2026-12-11 |
+| [garden-index](https://github.com/yimeng2026/garden-index) | 千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 | auto-generated cat… | Python | 🟢 活跃 | 2026-12-12 |
+| [garden-registry](https://github.com/yimeng2026/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Markdown | 🟢 活跃 | 2026-12-13 |
+| [evidence-schema](https://github.com/yimeng2026/evidence-schema) | yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTR… | Python | 🟢 活跃 | 2026-12-13 |
+| [garden-crosswalk](https://github.com/yimeng2026/garden-crosswalk) | 跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系 | Markdown | 🟢 活跃 | 2026-12-12 |
+| [garden-templates](https://github.com/yimeng2026/garden-templates) | 领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板 | Markdown | 🟢 活跃 | 2026-12-12 |
+| [garden-demo](https://github.com/yimeng2026/garden-demo) | 端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计 | Markdown | 🟢 活跃 | 2026-12-11 |
+| [yimeng2026.github.io](https://github.com/yimeng2026/yimeng2026.github.io) | Redirect to urban-rural-cluster-sim | HTML | 🟢 活跃 | 2026-12-11 |
+| [garden-evidence-chain](https://github.com/yimeng2026/garden-evidence-chain) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-10 |
+| [garden-self-audit](https://github.com/yimeng2026/garden-self-audit) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-11 |
 
-### 治理层（2 个）
+### 地基线 · TOE-SYLVA（9）
 
-> 治理仓不计入业务主线：门户只承载索引与入口，evidence-schema 只定义证据标准；二者均不参与地基线 / 工程线的运行。
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [TOE-SYLVA](https://github.com/yimeng2026/TOE-SYLVA) | 可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万… | Lean | 🟢 活跃 | 2026-12-12 |
+| [PFE](https://github.com/yimeng2026/PFE) | PFE（Precision Fitting Engineering，精密拟合工程）是 TOE-SYLVA… | Lean | 🔒 归档 | 2026-11-28 |
+| [FLORA](https://github.com/yimeng2026/FLORA) | FLORA · Language-Prior Guided Biomolecular Sampling … | Python | 🔒 归档 | 2026-12-03 |
+| [toe-verification](https://github.com/yimeng2026/toe-verification) | TOE-SYLVA 拆分：真实证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证工具集（零依赖）。 | Python | 🔒 归档 | 2026-12-02 |
+| [sylva-cnf-theory](https://github.com/yimeng2026/sylva-cnf-theory) | TOE-SYLVA 拆分：CNF/质空论思辨理论 corpus（量子引力/GUT/SUSY/暗部门 + … | Markdown | 🔒 归档 | 2026-12-02 |
+| [sylva-papers](https://github.com/yimeng2026/sylva-papers) | TOE-SYLVA 拆分：论文/投稿/审计 corpus + papers<->Lean 血缘登记。 | Markdown | 🔒 归档 | 2026-12-02 |
+| [sylva-proven-corpus](https://github.com/yimeng2026/sylva-proven-corpus) | TOE-SYLVA 拆分：28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器源码，作… | Lean | 🔒 归档 | 2026-12-02 |
+| [sylva-compile-baseline](https://github.com/yimeng2026/sylva-compile-baseline) | Machine-verifiable compile baseline for the TOE-SYLV… | Python | 🟢 活跃 | 2026-12-12 |
+| [scale-origination-killtest](https://github.com/yimeng2026/scale-origination-killtest) | 窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W“涌现推导”判成拟合（… | Python | 🟢 活跃 | 2026-12-11 |
 
-| 层级 | 仓库 | 一句话定位 | 语言 | 状态 | 最近更新 |
-|---|---|---|---|---|---|
-| G0 | [yimeng2026/yimeng2026](https://github.com/yimeng2026/yimeng2026) | 账户门户：双主线地图、SID 北极星、仓库索引、在线入口与当前阶段（本页） | Markdown | 活跃 | 2026-12-02 |
-| G1 | [evidence-schema](https://github.com/yimeng2026/evidence-schema) | 全生态证据标准的单一事实源：五级量表 + SID 第 8 号规范，只放规范与校验器 | Python | 活跃 | 2026-11-26 |
-| G1·宿主 | [sylva-ctia](https://github.com/yimeng2026/sylva-ctia) | **命脉 A（evidence-schema 审计脊柱）的工程原型宿主**：RIA 混杂控制 + 可证伪 + 多模型在线编排的可展示实现（本机可跑：RBAC/hash 链审计、EuropePMC 全文 CARMA、CrossRef 交叉核对、基率分诊）；停在研究原型，不深挖合规产品 | Python | 活跃 | 2026-12-04 |
+### 审计工具族（7）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [sylva-ctia](https://github.com/yimeng2026/sylva-ctia) | CTIA - Clinical Trial Integrity Audit: falsifiable, … | Python | 🟢 活跃 | 2026-12-11 |
+| [sylva-sfra](https://github.com/yimeng2026/sylva-sfra) | SFRA - Statistical Forensics Reliability Audit: fals… | Python | 🟢 活跃 | 2026-12-11 |
+| [sylva-vea](https://github.com/yimeng2026/sylva-vea) | VEA - Variant Effect Audit: falsifiable third-party … | Python | 🟢 活跃 | 2026-12-11 |
+| [sylva-sva](https://github.com/yimeng2026/sylva-sva) | SVA - Splicing Variant Audit: falsifiable third-part… | Python | 🟢 活跃 | 2026-12-11 |
+| [flora-vcell-audit](https://github.com/yimeng2026/flora-vcell-audit) | VCIA: falsifiable third-party audit of virtual-cell … | Python | 🟢 活跃 | 2026-12-12 |
+| [ria-instruments](https://github.com/yimeng2026/ria-instruments) | RIA 审计复算脚本：产出 evidence-schema 中每个已发布数字的生成器，附锚点与已知陷阱（… | Python | 🟢 活跃 | 2026-12-12 |
+| [garden-imaging-audit](https://github.com/yimeng2026/garden-imaging-audit) | 医学影像AI主张可证伪审计协议 | Python | 🟢 活跃 | 2026-12-12 |
+
+### 工程枢纽与生态（6）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [bloombloomgarden](https://github.com/yimeng2026/bloombloomgarden) | 千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.j… | TypeScript | 🟢 活跃 | 2026-12-12 |
+| [garden-ecosystem](https://github.com/yimeng2026/garden-ecosystem) | Auditable offline-first reliability, world-state, ev… | Python | 🔒 归档 | 2026-12-02 |
+| [garden-widgets](https://github.com/yimeng2026/garden-widgets) | Auditable research widgets, static evidence snapshot… | HTML | 🔒 归档 | 2026-11-28 |
+| [observer-method-gardener](https://github.com/yimeng2026/observer-method-gardener) | Source-aware method cards and evidence-boundary test… | Python | 🔒 归档 | 2026-11-28 |
+| [ai-revit-refactored](https://github.com/yimeng2026/ai-revit-refactored) | AI Revit refactored: C# Revit addin + MCP bridge + B… | Python | 🟢 活跃 | 2026-12-12 |
+| [garden-openbim-adapter](https://github.com/yimeng2026/garden-openbim-adapter) | BIM-IR | 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | Python | 🟢 活跃 | 2026-12-13 |
+
+### 千界花园 · 研究线（35）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [garden-stage-gate](https://github.com/yimeng2026/garden-stage-gate) | G0 阶段门与数据纪律平台：预注册、阶段门评审、五态判定、append-only 台账——全部花园研究线… | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-enclosure](https://github.com/yimeng2026/garden-enclosure) | G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验；含 HAMR 采购验证… | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-vo2](https://github.com/yimeng2026/garden-vo2) | G2 VO₂ 动态开关：电触发 vs 热触发三项判别；薄膜基线→器件→循环失效，逐段阶段门 | Markdown | 🟢 活跃 | 2026-12-10 |
+| [garden-memristor](https://github.com/yimeng2026/garden-memristor) | G3 氧化物忆阻器模拟突触：形成窗口→统计状态数→保持与读干扰→STDP 判据与零对照→阵列串扰；仿真侧… | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-nv-char](https://github.com/yimeng2026/garden-nv-char) | G4 NV 量子辅助表征：校准线→正向模型→伪影分离→不可测清单；为 G2/G3 提供测量服务 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-survey](https://github.com/yimeng2026/garden-survey) | G5 前沿与开源复用调研：复用矩阵、GitHub 采纳清单、20 篇前沿论文跟踪；服务全部花园研究线 | Markdown | 🟢 活跃 | 2026-12-10 |
+| [garden-entropy-protocol](https://github.com/yimeng2026/garden-entropy-protocol) | 忆阻器熵源/PUF 评估协议与判据（外协执行） | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-benchmark](https://github.com/yimeng2026/garden-benchmark) | 忆阻器仿真-实测对齐公开基准集 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-null-registry](https://github.com/yimeng2026/garden-null-registry) | 负结果与零模型公开登记库 | Python | 🟢 活跃 | 2026-12-13 |
+| [garden-gatekeeper](https://github.com/yimeng2026/garden-gatekeeper) | 代理模型五维验收自动化器 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-archive-decision](https://github.com/yimeng2026/garden-archive-decision) | 冷归档介质成本-可靠性决策模型 | Markdown | 🟢 活跃 | 2026-12-10 |
+| [garden-matfalsify](https://github.com/yimeng2026/garden-matfalsify) | 材料假设证伪流水线（FLORA 模式的材料推广） | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-claimcheck](https://github.com/yimeng2026/garden-claimcheck) | 引文-主张完整性核对器 | Python | 🟢 活跃 | 2026-12-12 |
+| [garden-qsafe-edge](https://github.com/yimeng2026/garden-qsafe-edge) | 量子安全边缘部署决策模型 | Markdown | 🟢 活跃 | 2026-12-10 |
+| [garden-sindy-null](https://github.com/yimeng2026/garden-sindy-null) | 符号回归（SINDy）的代理数据零模型对照协议 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-medfalsify](https://github.com/yimeng2026/garden-medfalsify) | 医学主张证伪协议（FLORA 模式的医学推广） | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-forecast-null](https://github.com/yimeng2026/garden-forecast-null) | 预测类主张零模型协议 | Python | 🟢 活跃 | 2026-12-12 |
+| [garden-leakcheck](https://github.com/yimeng2026/garden-leakcheck) | 数据泄露检查器 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-baserate](https://github.com/yimeng2026/garden-baserate) | 基率平原检查器（SID-F8 机械化） | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-fcf](https://github.com/yimeng2026/garden-fcf) | 可证伪声明格式（FCF）· 统一 schema | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-opt-baseline](https://github.com/yimeng2026/garden-opt-baseline) | 优化/RL 主张的预算对齐对照协议 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-contamination](https://github.com/yimeng2026/garden-contamination) | LLM 评测污染检查器 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-sim2real](https://github.com/yimeng2026/garden-sim2real) | 仿真器保真度与 sim-to-real 差距量化协议 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-meta-audit](https://github.com/yimeng2026/garden-meta-audit) | 元审计调度器（审计其自我审计） | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-pipeline](https://github.com/yimeng2026/garden-pipeline) | 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-cases](https://github.com/yimeng2026/garden-cases) | 本会话真实犯过的每一个错（假绿/口径混用/仪器 bug/过度更正/引述失真）的完整经过、根因与修复，公开… | TeX | 🟢 活跃 | 2026-12-11 |
+| [garden-xai-falsify](https://github.com/yimeng2026/garden-xai-falsify) | SHAP/LIME 等解释方法的忠实性检验：随机特征扰动/特征删除/反事实替换后解释是否稳定 | Python | 🟢 活跃 | 2026-12-10 |
+| [garden-feasibility](https://github.com/yimeng2026/garden-feasibility) | 24 条线可行性评分矩阵 | Markdown | 🟢 活跃 | 2026-12-12 |
+| [garden-opendata-test](https://github.com/yimeng2026/garden-opendata-test) | 公开数据零模型实测 | Python | 🟢 活跃 | 2026-12-11 |
+| [garden-audit-live](https://github.com/yimeng2026/garden-audit-live) | 公开文献主张审计试点 | Python | 🟢 活跃 | 2026-12-11 |
+| [garden-device-briefs](https://github.com/yimeng2026/garden-device-briefs) | P1-P6 | 自供能器件专利交底书（公开模板，账号不持权） | Markdown | 🟢 活跃 | 2026-12-12 |
+| [garden-cea](https://github.com/yimeng2026/garden-cea) | CEA | 受控环境连续流生物制造迁移研究（平台总论+6领域迁移） | Markdown | 🟢 活跃 | 2026-12-12 |
+| [garden-simulator](https://github.com/yimeng2026/garden-simulator) | 工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论 | Python | 🟢 活跃 | 2026-12-11 |
+| [frontier-breakthrough](https://github.com/yimeng2026/frontier-breakthrough) | 前沿共生计划：全球 AI for Science 项目目录、证据分级、互补协作与可复现验证。 | Python | 🔒 归档 | 2026-11-28 |
+| [bloom-scores](https://github.com/yimeng2026/bloom-scores) | Bloom Scores | 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存） | Python | 🟢 活跃 | 2026-12-12 |
+
+### SID 金标准节点（2）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [node-chwirut-holdout](https://github.com/yimeng2026/node-chwirut-holdout) | 生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟… | Python | 🔒 归档 | 2026-12-03 |
+| [node-fatigue-surrogate](https://github.com/yimeng2026/node-fatigue-surrogate) | SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留… | Python | 🔒 归档 | 2026-12-03 |
+
+### 独立工具产品（4）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [ai-capsule](https://github.com/yimeng2026/ai-capsule) | AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证、可重放的交付件 | Python | 🟢 活跃 | 2026-12-11 |
+| [onefact](https://github.com/yimeng2026/onefact) | API contract single source of truth: compile SDK/tes… | Python | 🟢 活跃 | 2026-12-10 |
+| [score-universal-ir](https://github.com/yimeng2026/score-universal-ir) | 通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSO… | Python | 🟢 活跃 | 2026-12-12 |
+| [urban-rural-cluster-sim](https://github.com/yimeng2026/urban-rural-cluster-sim) | 城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman… | Python | 🟢 活跃 | 2026-12-13 |
 
 ---
 
@@ -110,56 +194,34 @@
 
 | 入口 | 地址 | 状态 | 说明 |
 |---|---|---|---|
-| 花园 Vercel 站点 | **https://bloombloomgarden.vercel.app** | 🟢 生产可用 | 无界面研究 API。2026-11-27 实测根路径返回 `status: "ok"`、`mode: "headless-kimi"`、`interface: "api-only"`；根路径公开可读，控制/研究接口需 `Authorization: Bearer` 令牌 |
-| widgets 静态画廊 | **待补** | 🟠 未部署 | 仓库含 11 个组件与 `index.html`。2026-11-27 复核：GitHub Pages API 返回 404、Deployments 为 0 条、仓库树无 `vercel.json` / `CNAME`、仅 `.github/workflows/ci.yml`；候选地址均无法打开，故无线上地址。本地预览：`npm run dev -- --host 127.0.0.1 --port 7100` |
+| 花园 Vercel 站点 | **https://bloombloomgarden.vercel.app** | 🟢 生产可用 | 无界面研究 API。根路径公开可读，控制/研究接口需 `Authorization: Bearer` 令牌 |
+| widgets 静态画廊 | **待补** | 🟠 未部署 | 仓库含组件与 `index.html`，经 Pages/Deployments/仓库树复核无线上地址；本地预览 `npm run dev -- --host 127.0.0.1 --port 7100` |
+| GitHub Pages 跳转站 | **https://yimeng2026.github.io** | 🟢 跳转 | 重定向到 `urban-rural-cluster-sim` |
 
-> **地址来源与边界**：Vercel 地址取自 `bloombloomgarden` 仓库的 homepage 字段与 Production 部署记录；widgets 仓库经 Pages/Deployments/仓库树/候选域名实测复核均无线上地址，按规则标注「待补」，不编造。
+> **地址来源与边界**：Vercel 地址取自 `bloombloomgarden` 仓库 homepage 字段与 Production 部署记录；查不到的标注「待补」，不编造。
 
 ---
 
-<a id="stage"></a>
-## 当前阶段
+<a id="boundary"></a>
+## 边界（先读，避免误解）
 
-**状态条**：`地基线 ● 形式化收敛 + SID 内核` ｜ `工程线 ● 枢纽运行` ｜ `证据层 ● 本地可审计` ｜ `在线 ● API 生产可用` ｜ `widgets 画廊 ○ 待补`
-
-| 主线 | 当前阶段 | 判据（可核查） | 下一步 |
-|---|---|---|---|
-| 地基线 | 形式化收敛期 + SID 内核 | 小核心可编译；CHSH 核心 `#print axioms` 仅 `propext / Classical.choice / Quot.sound`；`Synthesis.lean` 本机 lean v4.36 + Std 编译 0 sorry；CNF 结构性整改未闭环 | 反例优先于新增模块；按 SID 为每条统一桥出具不完备证书 |
-| 工程线 | 无界面化完成 → 组织内核接入 | 页面 / Vite / Electron 已移除；457 个操作已登记；任务感知组织内核仅交付 API 与界面契约 | 端到端验证与新前端页面 |
-| 生化新枝 | FLORA v0.1 契约层 | TOE 契约 Lean 编译通过 0 sorry；pilot C1 ≫ C2；引擎级 A/B 待真模型（Colab Boltz-2） | 真引擎可证伪性证明 |
-| 卫星层 | 各自独立运行 | garden-ecosystem 桥接已合并、真实 Lean 接入；observer 49 卡；frontier 59 阶段报告 | 保持与枢纽解耦 |
-| 证据层 | 可审计快照 + SID + **CTIA 审计原型** | 11 组件 + SHA-256；SID 第 8 号规范 + 门禁 selftest 10/10；`sylva-ctia` 本机可跑（期刊内 AUC 0.674、RBAC/hash 审计、多模型编排、全文 CARMA、CrossRef 交叉核对） | 把默认 Suspended / 反抹除 / 反偷换接入 CI；CTIA 保持可展示研究原型 |
+- 本账户不以文件数、定理数或论文数证明物理真实性；SYLVA 不是已完成的万物理论。
+- 依 SID 命题二：自洽且统一的万物理论不在可达集内；凡自称「master framework / 统一一切」者默认 **Suspended**。
+- 编译通过不等于语义正确；`machine_checked` 永不自动升级为 `externally_validated`（须外部收讫）；LLM 评议不是独立证明；数值演示不是实验确认。
+- 工程仓结果不回写理论仓；PFE 的 `sylva-release/` 只读引用 TOE-SYLVA。
+- 归档仓只读保留，内容可能过时；以对应活跃仓或 `garden-registry` 为最新有效版本。
+- 所有在线地址均来自仓库元数据或实测；查不到的标注「待补」，不补造。
 
 ---
 
 ## 建议阅读顺序
 
-1. 本页 → 2. `TOE-SYLVA` 的 `framework/REPO_CONSENSUS_COHERENCE_2026.md`（全仓共识与自洽性矩阵）与 `synthesis/README.md`（SID 内核）→ 3. `evidence-schema` 的 `docs/09-synthesis-incompleteness.md`（第 8 号规范）→ 4. `PFE` 的 `docs/TOE_REPOSITORY_GOVERNANCE.md`（分工与准入）→ 5. `bloombloomgarden` 的 `docs/KIMI_HEADLESS_RESEARCH_GUIDE.md` → 6. 任选卫星仓（含 `FLORA`）README
-
-## 边界（先读，避免误解）
-
-- 本账户不以文件数、定理数或论文数证明物理真实性；SYLVA 不是已完成的万物理论。
-- **依 SID 命题二**：自洽且统一的万物理论不在可达集内；凡自称「master framework / 统一一切」者默认 **Suspended**。
-- 编译通过不等于语义正确；`machine_checked` 永不自动升级为 `externally_validated`（须外部收讫）；LLM 评议不是独立证明；数值演示不是实验确认。
-- 工程仓的结果不回写理论仓；PFE 的 `sylva-release/` 只读引用 TOE-SYLVA。
-- 所有在线地址均来自仓库元数据或实测；查不到的标注「待补」，不补造。
+1. 本页 → 2. `TOE-SYLVA` 的 `framework/REPO_CONSENSUS_COHERENCE_2026.md` 与 `synthesis/README.md`（SID 内核）→ 3. `evidence-schema` 的 `docs/09-synthesis-incompleteness.md` → 4. `bloombloomgarden` 的 `docs/KIMI_HEADLESS_RESEARCH_GUIDE.md` → 5. 任选审计工具族或工具产品仓 README。
 
 ---
 
 <div align="center">
 
-**yimeng2026** · 地基线 `TOE-SYLVA → PFE / FLORA` · 工程线 `BloomBloomGarden` + 4 个 L2 卫星仓 · 审计工程原型 `sylva-ctia`（命脉 A 宿主） · 方法论：合成不完备学说 (SID)
+**yimeng2026** · 73 个公开仓（59 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
 
 </div>
-
-## 🔗 关联项目（千界花园）
-
-| 项目 | 关系 |
-|---|---|
-| [garden-index](https://github.com/yimeng2026/garden-index) | 全花园总目录 |
-
-**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
-
----
-
-**跨线连接层**：[映射表](https://github.com/yimeng2026/garden-crosswalk) · [领域模板](https://github.com/yimeng2026/garden-templates) · [端到端演示](https://github.com/yimeng2026/garden-demo) · [总索引](https://github.com/yimeng2026/garden-index)
