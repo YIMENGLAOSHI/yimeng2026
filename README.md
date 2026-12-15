@@ -6,9 +6,9 @@
 
 地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden` ｜ 审计工具族 ｜ 工具产品 `ai-capsule / onefact / seam-audit`
 
-**97 个公开仓库 · 83 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
+**98 个公开仓库 · 84 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
 
-[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·97](#repos) · [在线入口](#online) · [边界](#boundary)
+[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·98](#repos) · [在线入口](#online) · [边界](#boundary)
 
 </div>
 
@@ -20,9 +20,9 @@
 | 你想知道 | 一句话答案 | 去处 |
 |---|---|---|
 | 这个账户在做什么 | 四条线并行：形式化地基（TOE-SYLVA/SID）、无界面科研工程（BloomBloomGarden）、跨域可证伪审计族、以及把方法论产品化的工具（ai-capsule/OneFact/ScoreIR/seam-audit） | [全景地图](#map) |
-| 一共有多少仓 | **97 个公开仓**，83 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
+| 一共有多少仓 | **98 个公开仓**，84 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
 | 从哪里进入 | 读方法论看 `TOE-SYLVA` + `evidence-schema`；读工程看 `bloombloomgarden`；读可复用工具看 `ai-capsule` / `onefact` / `seam-audit` | [全仓索引](#repos) |
-| 哪个是活的 | 全部 83 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
+| 哪个是活的 | 全部 84 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
 
 ---
 
@@ -76,7 +76,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 ---
 
 <a id="repos"></a>
-## 全仓索引（97）
+## 全仓索引（98）
 
 > 由 GitHub API 实取生成。状态按归档标志判定；「最近推送」取自各仓最新提交。语言为 GitHub 主语言判定。
 
@@ -86,7 +86,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 |---|---|---|---|---|
 | [yimeng2026](https://github.com/yimeng2026/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Python | 🟢 活跃 | 2026-12-15 |
 | [garden-index](https://github.com/yimeng2026/garden-index) | 千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 \| auto-generated cat… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-registry](https://github.com/yimeng2026/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-registry](https://github.com/yimeng2026/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Python | 🟢 活跃 | 2026-12-15 |
 | [evidence-schema](https://github.com/yimeng2026/evidence-schema) | yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTR… | Python | 🟢 活跃 | 2026-12-15 |
 | [garden-crosswalk](https://github.com/yimeng2026/garden-crosswalk) | 跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系 | Markdown | 🟢 活跃 | 2026-12-15 |
 | [garden-templates](https://github.com/yimeng2026/garden-templates) | 领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板 | Markdown | 🟢 活跃 | 2026-12-15 |
@@ -135,7 +135,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [garden-openbim-adapter](https://github.com/yimeng2026/garden-openbim-adapter) | BIM-IR \| 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | Python | 🟢 活跃 | 2026-12-15 |
 | [product-forge](https://github.com/yimeng2026/product-forge) | AI 产物 → 可验证、可交付产品的通用平台（monorepo：core 平台能力 + vertical… | Python | 🟢 活跃 | 2026-12-15 |
 
-### 千界花园 · 研究线（36）
+### 千界花园 · 研究线（35）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
@@ -174,6 +174,11 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [garden-simulator](https://github.com/yimeng2026/garden-simulator) | 工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论 | Python | 🟢 活跃 | 2026-12-15 |
 | [frontier-breakthrough](https://github.com/yimeng2026/frontier-breakthrough) | 前沿共生计划：全球 AI for Science 项目目录、证据分级、互补协作与可复现验证。 | Python | 🔒 归档 | 2026-12-14 |
 | [bloom-scores](https://github.com/yimeng2026/bloom-scores) | Bloom Scores \| 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存） | Python | 🟢 活跃 | 2026-12-15 |
+
+### 药品线（1）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
 | [drug-line](https://github.com/yimeng2026/drug-line) | Drug line: reproducible evaluation and polypharmacy … | Python | 🟢 活跃 | 2026-12-15 |
 
 ### P 系 · 石油替代 / Power-to-X（16）
@@ -181,7 +186,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
 | [petro-templates](https://github.com/yimeng2026/petro-templates) | P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码) | Markdown | 🟢 活跃 | 2026-12-15 |
-| [petro-registry](https://github.com/yimeng2026/petro-registry) | P系·石油替代线仓状态机+可开工判定(复用garden-registry列) | Markdown | 🟢 活跃 | 2026-12-15 |
+| [petro-registry](https://github.com/yimeng2026/petro-registry) | P系·石油替代线仓状态机+可开工判定(复用garden-registry列) | Python | 🟢 活跃 | 2026-12-15 |
 | [petro-crosswalk](https://github.com/yimeng2026/petro-crosswalk) | P系·六轴×多平台×产品映射+SID-F*失效模式表 | Markdown | 🟢 活跃 | 2026-12-15 |
 | [petro-index](https://github.com/yimeng2026/petro-index) | P系·全线索目录(从repos.csv自动生成) | Python | 🟢 活跃 | 2026-12-15 |
 | [petro-lignin-aromatics](https://github.com/yimeng2026/petro-lignin-aromatics) | 木质素→BTX/酚/PTA 解聚催化剂+单体分离基准+TEA(产业空白) | Python | 🟢 活跃 | 2026-12-15 |
@@ -204,7 +209,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [node-chwirut-holdout](https://github.com/yimeng2026/node-chwirut-holdout) | 生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟… | Python | 🔒 归档 | 2026-12-14 |
 | [node-fatigue-surrogate](https://github.com/yimeng2026/node-fatigue-surrogate) | SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留… | Python | 🔒 归档 | 2026-12-14 |
 
-### 独立工具产品（8）
+### 独立工具产品（5）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
@@ -213,9 +218,15 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [score-universal-ir](https://github.com/yimeng2026/score-universal-ir) | 通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSO… | Python | 🟢 活跃 | 2026-12-15 |
 | [seam-audit](https://github.com/yimeng2026/seam-audit) | 通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据（源自 ScoreIR 气口工程的泛化） | Python | 🟢 活跃 | 2026-12-15 |
 | [urban-rural-cluster-sim](https://github.com/yimeng2026/urban-rural-cluster-sim) | 城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman… | Python | 🟢 活跃 | 2026-12-15 |
+
+### 横向基础设施（4）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
 | [conformance-kit](https://github.com/yimeng2026/conformance-kit) | Standards as code: cross-domain conformance kits and… | Markdown | 🟢 活跃 | 2026-12-15 |
-| [delivery-os](https://github.com/yimeng2026/delivery-os) | Delivery OS: pilot charters, acceptance receipts and… | Markdown | 🟢 活跃 | 2026-12-15 |
-| [fyp109-map](https://github.com/yimeng2026/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Markdown | 🟢 活跃 | 2026-12-15 |
+| [delivery-os](https://github.com/yimeng2026/delivery-os) | Delivery OS: pilot charters, acceptance receipts and… | Python | 🟢 活跃 | 2026-12-15 |
+| [fyp109-map](https://github.com/yimeng2026/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-15 |
+| [scholar-ip-kit](https://github.com/yimeng2026/scholar-ip-kit) | Academic and IP dossier kit: literature, prior art, … | Markdown | 🟢 活跃 | 2026-12-15 |
 
 ---
 
@@ -252,6 +263,6 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 <div align="center">
 
-**yimeng2026** · 97 个公开仓（83 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
+**yimeng2026** · 98 个公开仓（84 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
 
 </div>

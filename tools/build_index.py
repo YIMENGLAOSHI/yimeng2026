@@ -3,7 +3,13 @@
 
 拉取 owner 名下全部公开仓库，重写 README.md 的「全仓索引」表与页首/页尾计数；
 其余说明文字保持原样。分组与组内顺序由 GROUPS 固定，保证重复运行结果稳定。
-用法：python tools/build_index.py [--owner yimeng2026] [--out .]
+
+两种模式：
+- 联网重建（默认）：实取 GitHub 状态，重写 README.md 并写出 index.json（本次快照）。
+- 离线校验（--offline）：不联网，用已提交的 index.json 快照重渲染，要求与已提交
+  README.md 逐字节一致；只校验「表体 = 快照 + 当前渲染逻辑」，不校验实时新鲜度。
+
+用法：python tools/build_index.py [--owner yimeng2026] [--out .] [--offline]
 """
 import argparse
 import json
@@ -49,6 +55,8 @@ GROUPS = [
         "garden-cases", "garden-xai-falsify", "garden-feasibility",
         "garden-opendata-test", "garden-audit-live", "garden-device-briefs",
         "garden-cea", "garden-simulator", "frontier-breakthrough", "bloom-scores",
+    ]),
+    ("药品线", [
         "drug-line",
     ]),
     ("P 系 · 石油替代 / Power-to-X", [
@@ -63,7 +71,10 @@ GROUPS = [
     ]),
     ("独立工具产品", [
         "ai-capsule", "onefact", "score-universal-ir", "seam-audit",
-        "urban-rural-cluster-sim", "conformance-kit", "delivery-os", "fyp109-map",
+        "urban-rural-cluster-sim",
+    ]),
+    ("横向基础设施", [
+        "conformance-kit", "delivery-os", "fyp109-map", "scholar-ip-kit",
     ]),
 ]
 
@@ -132,30 +143,25 @@ def render_index(groups, repos, owner):
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--owner", default="yimeng2026")
-    ap.add_argument("--out", default=".")
-    ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN")
-                    or os.environ.get("GH_TOKEN") or "")
-    a = ap.parse_args()
-
-    repos = {r["name"]: r for r in fetch_repos(a.owner, a.token)}
+def group_names():
     names = [n for _, g in GROUPS for n in g]
     if len(names) != len(set(names)):
         raise SystemExit("GROUPS 存在重复仓名")
+    return names
+
+
+def check_groups(names, repos):
     missing = [n for n in names if n not in repos]
     extra = sorted(set(repos) - set(names))
     if missing or extra:
         raise SystemExit("分组映射与实际仓库不一致：未取到 %s；未分组 %s。请更新 GROUPS。"
                          % (missing, extra))
 
+
+def build_readme(text, repos, owner):
     total = len(repos)
     archived = sum(1 for r in repos.values() if r.get("archived"))
     active = total - archived
-
-    path = os.path.join(a.out, "README.md")
-    text = open(path, encoding="utf-8").read()
 
     counts = [
         (r"\*\*\d+ 个公开仓库 · \d+ 活跃 · \d+ 归档 · ",
@@ -166,8 +172,8 @@ def main():
         (r"\| 哪个是活的 \| 全部 \d+ 个活跃仓近 30 天内均有推送；\d+ 个归档仓",
          "| 哪个是活的 | 全部 %d 个活跃仓近 30 天内均有推送；%d 个归档仓"
          % (active, archived)),
-        (r"\*\*%s\*\* · \d+ 个公开仓（\d+ 活跃 / \d+ 归档）" % re.escape(a.owner),
-         "**%s** · %d 个公开仓（%d 活跃 / %d 归档）" % (a.owner, total, active, archived)),
+        (r"\*\*%s\*\* · \d+ 个公开仓（\d+ 活跃 / \d+ 归档）" % re.escape(owner),
+         "**%s** · %d 个公开仓（%d 活跃 / %d 归档）" % (owner, total, active, archived)),
     ]
     for pat, rep in counts:
         text, n = re.subn(pat, rep, text)
@@ -179,10 +185,62 @@ def main():
         raise SystemExit("README 索引区块锚点异常，未写入")
     head, rest = text.split("## 全仓索引（", 1)
     _, tail = rest.split(marker, 1)
-    text = head + render_index(GROUPS, repos, a.owner) + marker + tail
+    return head + render_index(GROUPS, repos, owner) + marker + tail
 
-    open(path, "w", encoding="utf-8", newline="\n").write(text)
-    print(json.dumps({"repos": total, "active": active, "archived": archived,
+
+def snapshot_rows(names, repos):
+    return [{"name": n, "description": repos[n].get("description"),
+             "language": repos[n].get("language"),
+             "archived": bool(repos[n].get("archived")),
+             "pushed_at": repos[n].get("pushed_at")} for n in names]
+
+
+def offline_check(out, owner):
+    names = group_names()
+    with open(os.path.join(out, "index.json"), encoding="utf-8") as f:
+        rows = json.load(f)
+    repos = {r["name"]: r for r in rows}
+    if len(repos) != len(rows):
+        raise SystemExit("index.json 快照存在重复仓名")
+    check_groups(names, repos)
+    path = os.path.join(out, "README.md")
+    with open(path, encoding="utf-8") as f:
+        current = f.read()
+    if build_readme(current, repos, owner) != current:
+        raise SystemExit("README.md 与 index.json 快照重渲染结果不一致，请重跑生成器")
+    print(json.dumps({"offline": True, "repos": len(repos)}, ensure_ascii=False))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--owner", default="yimeng2026")
+    ap.add_argument("--out", default=".")
+    ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN")
+                    or os.environ.get("GH_TOKEN") or "")
+    ap.add_argument("--offline", action="store_true",
+                    help="不联网：用已提交 index.json 快照重渲染并要求与 README.md 一致")
+    a = ap.parse_args()
+
+    if a.offline:
+        offline_check(a.out, a.owner)
+        return
+
+    repos = {r["name"]: r for r in fetch_repos(a.owner, a.token)}
+    names = group_names()
+    check_groups(names, repos)
+
+    path = os.path.join(a.out, "README.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    new_text = build_readme(text, repos, a.owner)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(new_text)
+    with open(os.path.join(a.out, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(snapshot_rows(names, repos), f, ensure_ascii=False, indent=1)
+
+    total = len(repos)
+    archived = sum(1 for r in repos.values() if r.get("archived"))
+    print(json.dumps({"repos": total, "active": total - archived, "archived": archived,
                       "groups": {t: len(g) for t, g in GROUPS}}, ensure_ascii=False))
 
 
