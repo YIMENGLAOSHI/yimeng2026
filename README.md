@@ -84,7 +84,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [yimeng2026](https://github.com/yimeng2026/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Markdown | 🟢 活跃 | 2026-12-15 |
+| [yimeng2026](https://github.com/yimeng2026/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Python | 🟢 活跃 | 2026-12-15 |
 | [garden-index](https://github.com/yimeng2026/garden-index) | 千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 | auto-generated cat… | Python | 🟢 活跃 | 2026-12-14 |
 | [garden-registry](https://github.com/yimeng2026/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Markdown | 🟢 活跃 | 2026-12-14 |
 | [evidence-schema](https://github.com/yimeng2026/evidence-schema) | yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTR… | Python | 🟢 活跃 | 2026-12-14 |
