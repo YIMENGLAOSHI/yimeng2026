@@ -49,6 +49,7 @@ GROUPS = [
         "garden-cases", "garden-xai-falsify", "garden-feasibility",
         "garden-opendata-test", "garden-audit-live", "garden-device-briefs",
         "garden-cea", "garden-simulator", "frontier-breakthrough", "bloom-scores",
+        "drug-line",
     ]),
     ("P 系 · 石油替代 / Power-to-X", [
         "petro-templates", "petro-registry", "petro-crosswalk", "petro-index",
@@ -62,7 +63,7 @@ GROUPS = [
     ]),
     ("独立工具产品", [
         "ai-capsule", "onefact", "score-universal-ir", "seam-audit",
-        "urban-rural-cluster-sim",
+        "urban-rural-cluster-sim", "conformance-kit", "delivery-os", "fyp109-map",
     ]),
 ]
 
@@ -99,15 +100,17 @@ def fetch_repos(owner, token):
 
 
 def clean_desc(desc):
-    d = (desc or "").replace("\n", " ").strip()
-    d = re.sub(r"^[A-Z]\d+\s*\|\s*", "", d)
-    d = re.sub(r"\s*\|\s*千界花园(?:\s*\S+\s*系)?\s*$", "", d)
+    d = " ".join((desc or "").split())
+    d = re.sub(r"^[A-Z]\d+(?:-[A-Z]?\d+)?\s*\|\s*", "", d)
+    d = re.sub(r"\s*\|\s*千界花园[^|]*$", "", d)
     return d.strip()
 
 
 def fmt_desc(desc):
     d = clean_desc(desc)
-    return d[:DESC_MAX] + "…" if len(d) > DESC_MAX else d
+    if len(d) > DESC_MAX:
+        d = d[:DESC_MAX] + "…"
+    return d.replace("|", "\\|")
 
 
 def render_index(groups, repos, owner):
