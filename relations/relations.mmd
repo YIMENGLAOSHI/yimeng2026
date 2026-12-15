@@ -1,0 +1,374 @@
+%% 由 tools/repo_graph.py 生成，禁止手改
+graph LR
+  subgraph L_foundation["地基/基础设施"]
+    bloombloomgarden["bloombloomgarden"]
+    evidence_schema["evidence-schema"]
+    FLORA["FLORA（归档）"]
+    garden_fcf["garden-fcf"]
+    garden_stage_gate["garden-stage-gate"]
+    PFE["PFE（归档）"]
+    scale_origination_killtest["scale-origination-killtest"]
+    sylva_cnf_theory["sylva-cnf-theory（归档）"]
+    sylva_compile_baseline["sylva-compile-baseline"]
+    sylva_papers["sylva-papers（归档）"]
+    sylva_proven_corpus["sylva-proven-corpus（归档）"]
+    TOE_SYLVA["TOE-SYLVA"]
+    toe_verification["toe-verification（归档）"]
+  end
+  subgraph L_vertical["垂直产线"]
+    ai_revit_refactored["ai-revit-refactored"]
+    bloom_scores["bloom-scores"]
+    drug_line["drug-line"]
+    frontier_breakthrough["frontier-breakthrough（归档）"]
+    fyp109_map["fyp109-map"]
+    garden_archive_decision["garden-archive-decision"]
+    garden_audit_live["garden-audit-live"]
+    garden_benchmark["garden-benchmark"]
+    garden_cea["garden-cea"]
+    garden_device_briefs["garden-device-briefs"]
+    garden_enclosure["garden-enclosure"]
+    garden_entropy_protocol["garden-entropy-protocol"]
+    garden_forecast_null["garden-forecast-null"]
+    garden_matfalsify["garden-matfalsify"]
+    garden_medfalsify["garden-medfalsify"]
+    garden_memristor["garden-memristor"]
+    garden_nv_char["garden-nv-char"]
+    garden_openbim_adapter["garden-openbim-adapter"]
+    garden_opendata_test["garden-opendata-test"]
+    garden_opt_baseline["garden-opt-baseline"]
+    garden_qsafe_edge["garden-qsafe-edge"]
+    garden_sim2real["garden-sim2real"]
+    garden_sindy_null["garden-sindy-null"]
+    garden_survey["garden-survey"]
+    garden_vo2["garden-vo2"]
+    garden_xai_falsify["garden-xai-falsify"]
+    node_chwirut_holdout["node-chwirut-holdout（归档）"]
+    node_fatigue_surrogate["node-fatigue-surrogate（归档）"]
+    petro_bio_platform["petro-bio-platform"]
+    petro_co2_utilization["petro-co2-utilization"]
+    petro_dac_cu["petro-dac-cu"]
+    petro_geothermal["petro-geothermal"]
+    petro_green_h2_nh3["petro-green-h2-nh3"]
+    petro_lignin_aromatics["petro-lignin-aromatics"]
+    petro_mda["petro-mda"]
+    petro_mes_photosynthesis["petro-mes-photosynthesis"]
+    petro_metal_fuel["petro-metal-fuel"]
+    petro_plastic_recycling["petro-plastic-recycling"]
+    petro_ptx_modeling["petro-ptx-modeling"]
+    petro_saf["petro-saf"]
+    product_forge["product-forge"]
+    score_universal_ir["score-universal-ir"]
+    urban_rural_cluster_sim["urban-rural-cluster-sim"]
+  end
+  subgraph L_tooling["工具与审计"]
+    ai_capsule["ai-capsule"]
+    conformance_kit["conformance-kit"]
+    flora_vcell_audit["flora-vcell-audit"]
+    garden_baserate["garden-baserate"]
+    garden_claimcheck["garden-claimcheck"]
+    garden_contamination["garden-contamination"]
+    garden_ecosystem["garden-ecosystem（归档）"]
+    garden_gatekeeper["garden-gatekeeper"]
+    garden_imaging_audit["garden-imaging-audit"]
+    garden_leakcheck["garden-leakcheck"]
+    garden_meta_audit["garden-meta-audit"]
+    garden_self_audit["garden-self-audit（归档）"]
+    garden_simulator["garden-simulator"]
+    garden_widgets["garden-widgets（归档）"]
+    materials_ria_audit["materials-ria-audit"]
+    observer_method_gardener["observer-method-gardener（归档）"]
+    onefact["onefact"]
+    ria_instruments["ria-instruments"]
+    ria_lint["ria-lint"]
+    seam_audit["seam-audit"]
+    sylva_ctia["sylva-ctia"]
+    sylva_sfra["sylva-sfra"]
+    sylva_sva["sylva-sva"]
+    sylva_vea["sylva-vea"]
+  end
+  subgraph L_portal["门户与治理"]
+    garden_cases["garden-cases"]
+    garden_crosswalk["garden-crosswalk"]
+    garden_demo["garden-demo"]
+    garden_evidence_chain["garden-evidence-chain（归档）"]
+    garden_feasibility["garden-feasibility"]
+    garden_null_registry["garden-null-registry"]
+    garden_registry["garden-registry"]
+    petro_crosswalk["petro-crosswalk"]
+    petro_registry["petro-registry"]
+    yimeng2026["yimeng2026"]
+    yimeng2026_github_io["yimeng2026.github.io"]
+  end
+  subgraph L_template["模板与索引"]
+    delivery_os["delivery-os"]
+    garden_index["garden-index"]
+    garden_pipeline["garden-pipeline"]
+    garden_templates["garden-templates"]
+    petro_index["petro-index"]
+    petro_templates["petro-templates"]
+  end
+  ai_capsule -->|consumes| score_universal_ir
+  bloom_scores -->|consumes| garden_widgets
+  bloombloomgarden -->|consumes| FLORA
+  bloombloomgarden -.->|crosswalk?| evidence_schema
+  drug_line -.->|crosswalk?| evidence_schema
+  drug_line -->|depends_on| ria_lint
+  evidence_schema -->|consumes| bloombloomgarden
+  evidence_schema -->|consumes| frontier_breakthrough
+  evidence_schema -->|consumes| garden_ecosystem
+  evidence_schema -->|consumes| garden_fcf
+  evidence_schema -->|consumes| garden_widgets
+  evidence_schema -->|consumes| observer_method_gardener
+  evidence_schema -->|consumes| PFE
+  evidence_schema -->|consumes| TOE_SYLVA
+  evidence_schema -.->|crosswalk| garden_index
+  evidence_schema -.->|crosswalk?| sylva_sva
+  evidence_schema -.->|crosswalk?| sylva_vea
+  evidence_schema -->|depends_on| ria_lint
+  evidence_schema -.->|mirror| materials_ria_audit
+  FLORA -->|archived_into?| garden_registry
+  FLORA -->|consumes| TOE_SYLVA
+  flora_vcell_audit -->|consumes| evidence_schema
+  flora_vcell_audit -->|consumes| FLORA
+  flora_vcell_audit -.->|crosswalk| garden_audit_live
+  flora_vcell_audit -->|produces| garden_null_registry
+  frontier_breakthrough -->|archived_into?| garden_registry
+  frontier_breakthrough -.->|crosswalk?| evidence_schema
+  garden_audit_live -->|consumes| garden_baserate
+  garden_audit_live -->|consumes| garden_benchmark
+  garden_audit_live -->|consumes| garden_medfalsify
+  garden_audit_live -->|consumes| garden_meta_audit
+  garden_audit_live -->|consumes| garden_null_registry
+  garden_audit_live -->|consumes| garden_stage_gate
+  garden_baserate -->|consumes| evidence_schema
+  garden_baserate -->|consumes| garden_stage_gate
+  garden_benchmark -->|consumes| garden_memristor
+  garden_benchmark -->|consumes| garden_sim2real
+  garden_benchmark -->|consumes| garden_stage_gate
+  garden_benchmark -->|consumes| garden_survey
+  garden_cea -->|consumes| FLORA
+  garden_cea -->|consumes| garden_claimcheck
+  garden_cea -->|consumes| garden_feasibility
+  garden_cea -->|consumes| garden_forecast_null
+  garden_cea -->|consumes| garden_null_registry
+  garden_cea -->|consumes| garden_stage_gate
+  garden_cea -.->|crosswalk| urban_rural_cluster_sim
+  garden_claimcheck -->|consumes| evidence_schema
+  garden_claimcheck -->|consumes| garden_stage_gate
+  garden_claimcheck -.->|crosswalk?| garden_fcf
+  garden_contamination -->|consumes| garden_benchmark
+  garden_contamination -->|consumes| garden_fcf
+  garden_contamination -->|consumes| garden_gatekeeper
+  garden_contamination -->|consumes| garden_leakcheck
+  garden_contamination -->|consumes| garden_null_registry
+  garden_contamination -->|consumes| garden_stage_gate
+  garden_crosswalk -.->|crosswalk| garden_baserate
+  garden_crosswalk -.->|crosswalk| garden_benchmark
+  garden_crosswalk -.->|crosswalk| garden_cases
+  garden_crosswalk -.->|crosswalk| garden_contamination
+  garden_crosswalk -.->|crosswalk| garden_enclosure
+  garden_crosswalk -.->|crosswalk| garden_fcf
+  garden_crosswalk -.->|crosswalk| garden_feasibility
+  garden_crosswalk -.->|crosswalk| garden_gatekeeper
+  garden_crosswalk -.->|crosswalk| garden_leakcheck
+  garden_crosswalk -.->|crosswalk| garden_medfalsify
+  garden_crosswalk -.->|crosswalk| garden_memristor
+  garden_crosswalk -.->|crosswalk| garden_meta_audit
+  garden_crosswalk -.->|crosswalk| garden_null_registry
+  garden_crosswalk -.->|crosswalk| garden_nv_char
+  garden_crosswalk -.->|crosswalk| garden_stage_gate
+  garden_crosswalk -.->|crosswalk| garden_vo2
+  garden_demo -->|consumes| garden_fcf
+  garden_demo -->|consumes| garden_meta_audit
+  garden_demo -->|consumes| garden_null_registry
+  garden_demo -->|depends_on| garden_stage_gate
+  garden_device_briefs -->|consumes| evidence_schema
+  garden_device_briefs -->|consumes?| garden_benchmark
+  garden_device_briefs -->|consumes| garden_claimcheck
+  garden_device_briefs -->|consumes?| garden_templates
+  garden_device_briefs -->|consumes?| PFE
+  garden_ecosystem -->|archived_into?| garden_registry
+  garden_ecosystem -.->|crosswalk?| evidence_schema
+  garden_enclosure -->|consumes| garden_forecast_null
+  garden_enclosure -->|consumes| garden_stage_gate
+  garden_enclosure -.->|crosswalk?| garden_archive_decision
+  garden_entropy_protocol -.->|crosswalk| garden_vo2
+  garden_evidence_chain -->|archived_into| garden_registry
+  garden_fcf -->|consumes| garden_stage_gate
+  garden_fcf -.->|crosswalk?| garden_benchmark
+  garden_feasibility -->|consumes| garden_baserate
+  garden_feasibility -->|consumes| garden_benchmark
+  garden_feasibility -->|consumes| garden_medfalsify
+  garden_feasibility -->|consumes| garden_meta_audit
+  garden_feasibility -->|consumes| garden_null_registry
+  garden_feasibility -->|consumes| garden_stage_gate
+  garden_forecast_null -->|consumes| evidence_schema
+  garden_forecast_null -->|consumes| garden_baserate
+  garden_forecast_null -->|consumes| garden_leakcheck
+  garden_gatekeeper -->|consumes| garden_benchmark
+  garden_gatekeeper -->|consumes| garden_fcf
+  garden_gatekeeper -->|consumes| garden_sim2real
+  garden_gatekeeper -->|consumes| garden_stage_gate
+  garden_gatekeeper -->|consumes| garden_vo2
+  garden_gatekeeper -->|consumes| PFE
+  garden_gatekeeper -->|consumes| ria_instruments
+  garden_imaging_audit -->|consumes| evidence_schema
+  garden_imaging_audit -->|consumes| garden_baserate
+  garden_imaging_audit -->|consumes| garden_leakcheck
+  garden_imaging_audit -->|consumes| garden_medfalsify
+  garden_imaging_audit -->|consumes| garden_null_registry
+  garden_leakcheck -->|consumes| garden_stage_gate
+  garden_leakcheck -.->|crosswalk?| garden_gatekeeper
+  garden_matfalsify -->|consumes| FLORA
+  garden_matfalsify -->|consumes| garden_memristor
+  garden_matfalsify -->|consumes| garden_stage_gate
+  garden_matfalsify -->|consumes| garden_survey
+  garden_medfalsify -->|consumes| evidence_schema
+  garden_medfalsify -->|consumes| FLORA
+  garden_medfalsify -->|consumes| garden_baserate
+  garden_medfalsify -->|consumes| garden_stage_gate
+  garden_medfalsify -.->|crosswalk?| garden_cea
+  garden_memristor -.->|crosswalk?| garden_benchmark
+  garden_memristor -.->|crosswalk?| garden_nv_char
+  garden_meta_audit -->|consumes| garden_cases
+  garden_meta_audit -->|consumes| garden_fcf
+  garden_meta_audit -->|consumes| garden_gatekeeper
+  garden_meta_audit -->|consumes| garden_index
+  garden_meta_audit -->|consumes| garden_null_registry
+  garden_meta_audit -->|consumes| garden_stage_gate
+  garden_meta_audit -->|consumes| sylva_compile_baseline
+  garden_null_registry -->|consumes| FLORA
+  garden_null_registry -->|consumes| garden_fcf
+  garden_null_registry -->|consumes| garden_matfalsify
+  garden_null_registry -->|consumes| garden_sindy_null
+  garden_null_registry -->|consumes| garden_stage_gate
+  garden_openbim_adapter -->|consumes| ai_revit_refactored
+  garden_openbim_adapter -->|consumes| evidence_schema
+  garden_openbim_adapter -.->|crosswalk| score_universal_ir
+  garden_opendata_test -->|consumes| garden_baserate
+  garden_opendata_test -->|consumes| garden_benchmark
+  garden_opendata_test -->|consumes| garden_medfalsify
+  garden_opendata_test -->|consumes| garden_meta_audit
+  garden_opendata_test -->|consumes| garden_null_registry
+  garden_opendata_test -->|consumes| garden_stage_gate
+  garden_opt_baseline -->|consumes| garden_fcf
+  garden_opt_baseline -->|consumes| garden_memristor
+  garden_opt_baseline -->|consumes| garden_null_registry
+  garden_opt_baseline -->|consumes| garden_stage_gate
+  garden_opt_baseline -.->|crosswalk?| garden_gatekeeper
+  garden_pipeline -->|consumes| garden_fcf
+  garden_pipeline -->|consumes| garden_null_registry
+  garden_pipeline -->|consumes| garden_stage_gate
+  garden_pipeline -.->|crosswalk?| garden_gatekeeper
+  garden_qsafe_edge -->|consumes| garden_archive_decision
+  garden_qsafe_edge -->|consumes| garden_entropy_protocol
+  garden_registry -.->|crosswalk| TOE_SYLVA
+  garden_self_audit -->|archived_into| garden_registry
+  garden_sim2real -->|consumes| garden_fcf
+  garden_sim2real -->|consumes| garden_null_registry
+  garden_sim2real -->|consumes| garden_opt_baseline
+  garden_sim2real -->|consumes| garden_stage_gate
+  garden_sim2real -.->|crosswalk?| garden_gatekeeper
+  garden_simulator -->|consumes| garden_registry
+  garden_sindy_null -->|consumes| garden_leakcheck
+  garden_sindy_null -->|consumes| garden_stage_gate
+  garden_sindy_null -->|consumes| garden_widgets
+  garden_stage_gate -->|consumes?| FLORA
+  garden_stage_gate -->|consumes?| PFE
+  garden_stage_gate -->|consumes?| ria_instruments
+  garden_stage_gate -.->|crosswalk?| evidence_schema
+  garden_survey -->|consumes| garden_widgets
+  garden_survey -.->|crosswalk?| garden_fcf
+  garden_templates -->|consumes| garden_stage_gate
+  garden_vo2 -.->|crosswalk?| garden_matfalsify
+  garden_vo2 -.->|crosswalk| garden_memristor
+  garden_vo2 -.->|crosswalk?| garden_nv_char
+  garden_widgets -->|archived_into?| garden_registry
+  garden_widgets -.->|crosswalk?| evidence_schema
+  garden_xai_falsify -->|consumes| garden_gatekeeper
+  garden_xai_falsify -->|consumes| garden_memristor
+  materials_ria_audit -->|consumes| evidence_schema
+  materials_ria_audit -->|consumes| TOE_SYLVA
+  materials_ria_audit -->|depends_on| ria_lint
+  node_chwirut_holdout -->|archived_into?| garden_registry
+  node_chwirut_holdout -.->|crosswalk?| evidence_schema
+  node_fatigue_surrogate -->|archived_into?| garden_registry
+  node_fatigue_surrogate -.->|crosswalk?| evidence_schema
+  observer_method_gardener -->|archived_into?| garden_registry
+  observer_method_gardener -.->|crosswalk?| evidence_schema
+  onefact -->|depends_on| ai_capsule
+  petro_bio_platform -->|consumes| petro_templates
+  petro_co2_utilization -->|consumes| petro_templates
+  petro_co2_utilization -->|produces| petro_ptx_modeling
+  petro_co2_utilization -->|produces| petro_saf
+  petro_crosswalk -.->|crosswalk| garden_crosswalk
+  petro_crosswalk -.->|crosswalk| petro_co2_utilization
+  petro_crosswalk -.->|crosswalk| petro_dac_cu
+  petro_crosswalk -.->|crosswalk| petro_geothermal
+  petro_crosswalk -.->|crosswalk| petro_green_h2_nh3
+  petro_crosswalk -.->|crosswalk| petro_lignin_aromatics
+  petro_crosswalk -.->|crosswalk| petro_mda
+  petro_crosswalk -.->|crosswalk| petro_mes_photosynthesis
+  petro_crosswalk -.->|crosswalk| petro_metal_fuel
+  petro_crosswalk -.->|crosswalk| petro_plastic_recycling
+  petro_crosswalk -.->|crosswalk| petro_ptx_modeling
+  petro_crosswalk -.->|crosswalk?| petro_registry
+  petro_crosswalk -.->|crosswalk| petro_saf
+  petro_crosswalk -.->|crosswalk| petro_templates
+  petro_dac_cu -->|consumes| petro_templates
+  petro_dac_cu -->|produces| petro_ptx_modeling
+  petro_geothermal -->|consumes| petro_templates
+  petro_geothermal -->|produces| petro_ptx_modeling
+  petro_green_h2_nh3 -->|consumes| petro_templates
+  petro_green_h2_nh3 -->|produces| petro_ptx_modeling
+  petro_green_h2_nh3 -->|produces| petro_saf
+  petro_index -->|consumes| petro_registry
+  petro_index -.->|crosswalk| garden_index
+  petro_lignin_aromatics -->|consumes| petro_templates
+  petro_mda -->|consumes| petro_templates
+  petro_mda -->|produces| petro_ptx_modeling
+  petro_mda -->|produces| petro_saf
+  petro_mes_photosynthesis -->|consumes| petro_templates
+  petro_mes_photosynthesis -->|produces| petro_ptx_modeling
+  petro_metal_fuel -->|consumes| petro_templates
+  petro_metal_fuel -->|produces| petro_ptx_modeling
+  petro_plastic_recycling -->|consumes| petro_templates
+  petro_plastic_recycling -->|produces| petro_co2_utilization
+  petro_ptx_modeling -->|consumes?| petro_templates
+  petro_registry -.->|crosswalk| garden_registry
+  petro_saf -->|consumes| petro_templates
+  petro_templates -->|consumes?| evidence_schema
+  petro_templates -.->|crosswalk?| garden_templates
+  petro_templates -.->|crosswalk?| petro_registry
+  PFE -->|archived_into?| garden_registry
+  PFE -->|consumes| TOE_SYLVA
+  PFE -.->|crosswalk?| evidence_schema
+  product_forge -.->|crosswalk| ai_revit_refactored
+  ria_instruments -->|consumes| TOE_SYLVA
+  ria_instruments -->|produces| evidence_schema
+  ria_instruments -->|produces| garden_meta_audit
+  ria_lint -.->|mirror| materials_ria_audit
+  scale_origination_killtest -->|consumes| TOE_SYLVA
+  score_universal_ir -->|produces| bloom_scores
+  seam_audit -->|consumes| score_universal_ir
+  seam_audit -->|depends_on| ai_capsule
+  sylva_cnf_theory -->|archived_into| TOE_SYLVA
+  sylva_compile_baseline -->|consumes| TOE_SYLVA
+  sylva_ctia -->|consumes| evidence_schema
+  sylva_ctia -->|consumes?| TOE_SYLVA
+  sylva_papers -->|archived_into| TOE_SYLVA
+  sylva_proven_corpus -->|archived_into?| TOE_SYLVA
+  sylva_sfra -->|consumes?| TOE_SYLVA
+  sylva_sva -->|consumes| evidence_schema
+  sylva_sva -->|consumes?| TOE_SYLVA
+  sylva_vea -->|consumes| evidence_schema
+  sylva_vea -->|consumes?| TOE_SYLVA
+  TOE_SYLVA -.->|crosswalk?| evidence_schema
+  toe_verification -->|archived_into?| TOE_SYLVA
+  urban_rural_cluster_sim -->|consumes| evidence_schema
+  urban_rural_cluster_sim -->|consumes| garden_null_registry
+  urban_rural_cluster_sim -->|consumes| garden_simulator
+  urban_rural_cluster_sim -.->|crosswalk| garden_registry
+  yimeng2026 -.->|crosswalk| garden_index
+  yimeng2026 -.->|crosswalk| garden_registry
+  yimeng2026_github_io -->|publishes| urban_rural_cluster_sim

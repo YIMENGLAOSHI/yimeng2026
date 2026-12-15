@@ -1,0 +1,2604 @@
+# yimeng2026 组织级仓库关系登记（手写事实源；生成物见 RELATIONS.md / relations.json / relations/relations.mmd）
+# 规范见 docs/REPO-RELATIONS-SPEC.md；校验与生成：python3 tools/repo_graph.py [--check]
+# 本文件只使用 YAML 块式子集（缩进映射/序列、双引号标量、[] 空列表），由 tools/repo_graph.py 的零依赖解析器读取。
+version: 1
+owner: yimeng2026
+
+layers:
+  foundation:
+    name: "地基/基础设施"
+    rule: "被多条产线共同依赖、自身不产出业务结论：形式化地基、跨仓证据规范、公共契约层、运行时枢纽"
+  vertical:
+    name: "垂直产线"
+    rule: "产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等）"
+  tooling:
+    name: "工具与审计"
+    rule: "可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算"
+  portal:
+    name: "门户与治理"
+    rule: "目录、注册表、映射表、状态机、评分与案例等治理件；只放目录/状态/锚点"
+  template:
+    name: "模板与索引"
+    rule: "可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果"
+
+lines:
+  sylva:
+    name: "形式化地基线"
+    note: "TOE-SYLVA 及其拆分、编译基线与 killtest"
+  audit:
+    name: "审计工具族"
+    note: "RIA / 可证伪第三方审计器与复算脚本"
+  garden:
+    name: "千界花园"
+    note: "G/H/I/J/K/M/N/P 系研究线与公共底座"
+  petro:
+    name: "P 系能源化工"
+    note: "石油替代 / Power-to-X"
+  music:
+    name: "音乐线"
+    note: "乐谱 IR 引擎与乐谱工程源"
+  building:
+    name: "建筑/BIM 线"
+    note: "Revit 语义层与 BIM-IR 多后端"
+  drug:
+    name: "药品线"
+    note: "可复算基线与多药证据层"
+  forge:
+    name: "产品交付平台"
+    note: "AI 产物 → 可验证可交付产品（monorepo + 行业垂直）"
+  urban:
+    name: "城乡仿真"
+    note: "城乡发展模式与城市群动态仿真"
+  node:
+    name: "SID 金标准节点"
+    note: "真数据 / 工程域金标准节点"
+  ai:
+    name: "AI 产物工具"
+    note: "复现胶囊与契约单一事实源"
+  frontier:
+    name: "前沿共生计划"
+    note: "全球 AI for Science 项目目录（已归档）"
+  ops:
+    name: "交付与标准"
+    note: "conformance kits 与交付回执骨架"
+  fyp:
+    name: "五年规划专题"
+    note: "「十五五」任务地图"
+  commons:
+    name: "跨线公共品"
+    note: "跨仓证据格式单一事实源"
+  portal:
+    name: "组织门户"
+    note: "账户总入口与 Pages 跳转站"
+
+relation_types:
+  depends_on:
+    stored_in: upstream
+    subject: "依赖方"
+    object: "被依赖方"
+    provider: object
+    acyclic: true
+    description: "A 的运行/复算/构建需要 B（代码、引擎、运行环境）"
+  consumes:
+    stored_in: upstream
+    subject: "消费方"
+    object: "产出方"
+    provider: object
+    acyclic: true
+    description: "A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import）"
+  produces:
+    stored_in: downstream
+    subject: "产出方"
+    object: "承接方"
+    provider: subject
+    acyclic: true
+    description: "A 的脚本/流程产出 B 的表体、条目或上游原料口径"
+  publishes:
+    stored_in: downstream
+    subject: "发布方"
+    object: "被发布内容仓"
+    provider: subject
+    acyclic: true
+    description: "A 把 B 的内容对外发布/暴露（站点、跳转、在线入口）"
+  supersedes:
+    stored_in: upstream
+    subject: "新仓"
+    object: "旧仓"
+    provider: none
+    acyclic: true
+    description: "A 取代 B（B 为被替代的旧版本）"
+  archived_into:
+    stored_in: downstream
+    subject: "已归档仓"
+    object: "承接方"
+    provider: none
+    acyclic: true
+    description: "A 已归档，其内容并入或冷存进 B；承接方必须活跃且唯一"
+  mirror:
+    stored_in: upstream
+    subject: "镜像仓"
+    object: "权威源"
+    provider: object
+    acyclic: false
+    description: "A 是 B 的派生镜像/只读快照（generate-don't-author）"
+  crosswalk:
+    stored_in: upstream
+    subject: "声明方"
+    object: "被映射仓"
+    provider: none
+    acyclic: false
+    description: "A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定）"
+
+naming:
+  charset: "^[a-z0-9]+(-[a-z0-9]+)*$"
+  max_length: 40
+  prefixes:
+    - pattern: "^garden-"
+      line: garden
+      note: "千界花园研究线与公共底座"
+    - pattern: "^petro-"
+      line: petro
+      note: "P 系石油替代 / Power-to-X"
+    - pattern: "^sylva-"
+      line: sylva
+      note: "形式化地基线（TOE-SYLVA 体系）"
+    - pattern: "^bloom-"
+      line: music
+      note: "音乐线（乐谱工程源）"
+    - pattern: "^ria-"
+      line: audit
+      note: "RIA 研究完整性审计工具"
+    - pattern: "^drug-"
+      line: drug
+      note: "药品线"
+    - pattern: "^fyp[0-9]+-"
+      line: fyp
+      note: "五年规划专题（fyp<编号>-）"
+    - pattern: "^ai-"
+      line: ai
+      note: "AI 产物与工程适配工具"
+    - pattern: "^node-"
+      line: node
+      note: "SID 金标准节点"
+  suffixes:
+    - name: "-index"
+      layers: [template]
+      note: "自动生成目录；表体必须由脚本生成，禁止手改"
+    - name: "-registry"
+      layers: [portal]
+      note: "注册表/状态机；只放目录、状态与锚点"
+    - name: "-templates"
+      layers: [template]
+      note: "可 fork 模板包；不得放实验结果"
+    - name: "-pipeline"
+      layers: [template]
+      note: "流水线底座；不得放实验结果"
+    - name: "-crosswalk"
+      layers: [portal]
+      note: "跨线映射表"
+    - name: "-audit"
+      layers: [tooling]
+      note: "可证伪审计器"
+    - name: "-check"
+      layers: [tooling]
+      note: "检查器"
+    - name: "-lint"
+      layers: [tooling]
+      note: "只读判据 lint 工具"
+    - name: "-sim"
+      layers: [vertical, tooling]
+      note: "仿真器/仿真研究"
+    - name: "-benchmark"
+      layers: [vertical, tooling]
+      note: "基准集"
+    - name: "-kit"
+      layers: [tooling]
+      note: "工具包"
+    - name: "-os"
+      layers: [template, tooling]
+      note: "交付流程与回执骨架"
+    - name: "-line"
+      layers: [vertical]
+      note: "产线主干仓"
+  forbidden:
+    - pattern: "(^|-)(final|v[0-9]+|new|old|tmp|temp|test|copy|bak|backup|wip|draft)($|-)"
+      reason: "版本/临时状态不得进仓名：用 tag、branch 或归档表达"
+    - pattern: "(^|-)(master|unified|everything|ultimate|omni)($|-)"
+      reason: "SID 命题二：自称统一/终极的命名默认 Suspended"
+
+exceptions:
+  - repo: TOE-SYLVA
+    rule: charset
+    reason: "地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀"
+    migration: "保持不变；新仓一律小写 kebab-case，不得再用全大写品牌名"
+  - repo: TOE-SYLVA
+    rule: prefix
+    reason: "品牌名无产线前缀"
+    migration: "保持不变；后续拆出的仓使用 sylva- 前缀"
+  - repo: PFE
+    rule: charset
+    reason: "地基线品牌仓，全大写"
+    migration: "保持不变；不得在新仓复用"
+  - repo: PFE
+    rule: prefix
+    reason: "品牌名无产线前缀"
+    migration: "保持不变；不得在新仓复用"
+  - repo: FLORA
+    rule: charset
+    reason: "地基线品牌仓，全大写"
+    migration: "保持不变；不得在新仓复用（flora- 前缀亦视为冻结）"
+  - repo: FLORA
+    rule: prefix
+    reason: "品牌名无产线前缀"
+    migration: "保持不变；不得在新仓复用"
+  - repo: yimeng2026
+    rule: prefix
+    reason: "组织门户仓，名称即账户名"
+    migration: "保持不变"
+  - repo: yimeng2026.github.io
+    rule: charset
+    reason: "GitHub Pages 保留仓名（含点号）"
+    migration: "保持不变"
+  - repo: yimeng2026.github.io
+    rule: prefix
+    reason: "Pages 保留仓名"
+    migration: "保持不变"
+  - repo: bloombloomgarden
+    rule: prefix
+    reason: "工程枢纽品牌名（无连字符前缀）"
+    migration: "保持不变；枢纽的卫星仓一律用 garden- 前缀"
+  - repo: evidence-schema
+    rule: prefix
+    reason: "跨线公共品（证据格式单一事实源），无产线前缀"
+    migration: "保持不变；若未来按域拆分，使用 <域>-evidence-schema 形式并登记前缀"
+  - repo: onefact
+    rule: prefix
+    reason: "跨线工具产品，无产线前缀"
+    migration: "保持不变；同族新工具建议 ai- 前缀"
+  - repo: product-forge
+    rule: prefix
+    reason: "产品交付平台（monorepo），无产线前缀"
+    migration: "保持不变；新增 vertical 走仓内目录，不新开仓"
+  - repo: seam-audit
+    rule: prefix
+    reason: "跨线工具产品，无产线前缀"
+    migration: "保持不变；同族新工具建议 ai- 前缀"
+  - repo: score-universal-ir
+    rule: prefix
+    reason: "音乐线引擎，无产线前缀（bloom- 前缀已注册）"
+    migration: "保持不变；若拆分新仓，使用 bloom- 前缀"
+  - repo: urban-rural-cluster-sim
+    rule: prefix
+    reason: "城乡仿真单仓线，未注册前缀"
+    migration: "保持不变；若该线扩张，注册 urban- 前缀后再开新仓"
+  - repo: materials-ria-audit
+    rule: prefix
+    reason: "RIA 审计线，materials- 前缀未注册"
+    migration: "保持不变；若材料审计扩张，注册 materials- 前缀"
+  - repo: flora-vcell-audit
+    rule: prefix
+    reason: "FLORA 升级臂；flora- 前缀因 FLORA 归档而冻结"
+    migration: "保持不变；后续虚拟细胞审计新仓改用 ria- 前缀"
+  - repo: toe-verification
+    rule: prefix
+    reason: "TOE-SYLVA 拆分仓；toe- 前缀因品牌归档而冻结"
+    migration: "保持不变；后续同类工具使用 sylva- 前缀"
+  - repo: observer-method-gardener
+    rule: prefix
+    reason: "已归档方法卡包，无产线前缀"
+    migration: "保持不变（只读）；不作为新仓命名参考"
+  - repo: frontier-breakthrough
+    rule: prefix
+    reason: "已归档项目目录仓，无产线前缀"
+    migration: "保持不变（只读）；不作为新仓命名参考"
+  - repo: scale-origination-killtest
+    rule: prefix
+    reason: "地基线 pilot，无产线前缀"
+    migration: "保持不变；后续 pilot 使用 sylva- 前缀"
+  - repo: conformance-kit
+    rule: prefix
+    reason: "新建跨线标准仓，无产线前缀"
+    migration: "建议迁移：若定位为跨线公共品可保留，否则补产线前缀（如 <域>-conformance-kit）；改名需另立任务"
+  - repo: delivery-os
+    rule: prefix
+    reason: "新建交付骨架仓，无产线前缀"
+    migration: "建议迁移：补产线前缀或登记为跨线公共品；改名需另立任务"
+  - repo: garden-opendata-test
+    rule: forbidden
+    reason: "N2 公开数据零模型实测：-test 在此表示「实测」而非临时测试仓"
+    migration: "保持不变；后续新仓若表达「实测」请用 -measured/-holdout 等词，避免与禁止模式混淆"
+
+chains:
+  - id: materials
+    name: "材料/器件线"
+    kind: industry
+    trunk: [garden-memristor, garden-benchmark, garden-gatekeeper, garden-meta-audit]
+    note: "器件研究（忆阻器）→ 仿真-实测基准集 → 五维验收 → 元审计；同线另有 VO₂/封装/NV 表征/材料证伪等分支"
+  - id: energy
+    name: "能源化工线（P 系）"
+    kind: industry
+    trunk: [petro-templates, petro-co2-utilization, petro-saf]
+    note: "模板骨架 → CO₂ 利用平台 → 可持续航空燃料；petro-ptx-modeling 为并行的系统级核算汇点"
+  - id: building
+    name: "建筑/BIM 线"
+    kind: industry
+    trunk: [ai-revit-refactored, garden-openbim-adapter]
+    note: "Revit 语义层 → BIM-IR 一核多后端（T1 后端消费前者 IR）；判定五态口径来自跨线公共品 evidence-schema"
+  - id: music
+    name: "音乐线"
+    kind: industry
+    trunk: [score-universal-ir, bloom-scores]
+    note: "乐谱 IR 引擎 → 十四套件乐谱工程源；seam-audit / ai-capsule 为同源泛化分支"
+  - id: drug
+    name: "药品线"
+    kind: industry
+    trunk: [drug-line]
+    note: "药品线目前仅 drug-line 一仓；跨线供给：ria-lint（判据引擎，已核验）、evidence-schema（口径待对齐）"
+  - id: foundation
+    name: "形式化地基线（非产业链）"
+    kind: foundation
+    trunk: [TOE-SYLVA, ria-instruments, evidence-schema]
+    note: "形式化地基 → 审计复算脚本 → 跨仓证据规范；PFE/FLORA 与四个拆分仓已归档"
+
+repos:
+  - id: ai-capsule
+    line: ai
+    layer: tooling
+    role: "AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证可重放交付件"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "ai-capsule/README.md L129：从 score-universal-ir 里抽象出来"
+      - "ai-capsule/README.md L21：零外部依赖，Python 3.10+"
+    upstream:
+      - repo: score-universal-ir
+        type: consumes
+        status: verified
+        evidence: "ai-capsule/README.md L129：从 score-universal-ir（55 声部交响乐自动生成与出版）里抽象出来"
+    downstream: []
+  - id: ai-revit-refactored
+    line: building
+    layer: vertical
+    role: "AI Revit：C# Revit Add-in + MCP bridge + Blender-free 语义层与 MEP 碰撞（net48 / net8.0-windows）"
+    status: verified
+    archived: false
+    relation_type: []
+    evidence:
+      - "ai-revit-refactored/README.md L145：关联项目「garden-openbim-adapter（T1 后端消费本仓 IR）」"
+      - "团队约定：缺 Windows + Revit 实机时一律记 NOT_VERIFIED"
+    upstream: []
+    downstream: []
+  - id: bloom-scores
+    line: music
+    layer: vertical
+    role: "十四套件乐谱工程源（MIDI + 总谱 PDF + 制作报告；母带另存 Zenodo）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "bloom-scores/README.md L61：本库套件由 score-universal-ir 的 compositions/*.py 生成"
+      - "bloom-scores/README.md L55-L57：关联项目表"
+    upstream:
+      - repo: garden-widgets
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "展示层先例引用，非运行期依赖"
+        evidence: "garden-crosswalk/docs/跨线映射表.md「新线条目」：bloom-scores…widgets 展示层"
+    downstream: []
+  - id: bloombloomgarden
+    line: garden
+    layer: foundation
+    role: "工程枢纽：Kimi 驱动的无界面研究工程控制系统（Next 16 + Express + Prisma）"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "bloombloomgarden/README.md L21：证据记录格式见 evidence-schema"
+      - "yimeng2026/README.md L57：枢纽地位，卫星仓互不依赖、不反向控制枢纽"
+    upstream:
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "运行期依赖已归档仓：部署时需挂载 FLORA engine/，属已知例外，迁移到活跃仓前保持登记"
+        evidence: "bloombloomgarden/docs/FLORA-INTEGRATION.md「本 PR 已自动完成」「部署」：从 github.com/yimeng2026/FLORA 引入闭环；把 FLORA engine/ 挂到 BIO_SERVICE_URL"
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream: []
+  - id: conformance-kit
+    line: ops
+    layer: tooling
+    role: "Standards as code：跨域 conformance kits 与 evidence receipts（空仓，仅仓库描述）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-15 实取）：Standards as code: cross-domain conformance kits and evidence receipts"
+      - "GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）"
+    upstream: []
+    downstream: []
+  - id: delivery-os
+    line: ops
+    layer: template
+    role: "Delivery OS：pilot charters、acceptance receipts 与 handover templates（空仓，仅仓库描述）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-15 实取）：Delivery OS: pilot charters, acceptance receipts and handover templates"
+      - "GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）"
+    upstream: []
+    downstream: []
+  - id: drug-line
+    line: drug
+    layer: vertical
+    role: "药品线第一块可执行骨架：预注册→数据快照→零模型/朴素基线→证据分级 + RIA 主张审计层"
+    status: unverified
+    archived: false
+    relation_type: [crosswalk, depends_on]
+    evidence:
+      - "drug-line/README.md「方法论」「RIA 主张审计层」「验证状态」"
+      - "drug-line 仓库树（2026-12-15 实取）：prereg/、data/snapshots/、eval/、claims/、tools/ria_check.py"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "drug-line/README.md「方法论」第 4 条：本仓暂用下表（后续与 evidence-schema 对齐）——对齐意向，尚未核验字段对应"
+      - repo: ria-lint
+        type: depends_on
+        status: verified
+        evidence: "drug-line/README.md「目录」：env/requirements-dev.txt 测试与审计依赖（含 ria-lint==0.6.0）；「RIA 主张审计层」：用 ria-lint==0.6.0 对结构化主张记录跑 11 条确定性判据；tools/ria_check.py 断言 ria-lint 版本与 anchors_sha256/criteria_sha256"
+    downstream: []
+  - id: evidence-schema
+    line: commons
+    layer: foundation
+    role: "跨仓证据格式单一事实源：五级量表、SHA-256 快照、UPSTREAM 登记、八要素策略块、六维分评 + 零依赖校验器"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk, depends_on, mirror]
+    evidence:
+      - "evidence-schema/README.md L14：把 7 个业务仓的证据格式收敛成一套可机器校验的规范"
+      - "evidence-schema/UPSTREAM.md L7-L13：7 个上游仓的固定提交与读取范围"
+      - "evidence-schema/docs/06-format-mapping.md L19-L25：七套格式映射总览"
+    upstream:
+      - repo: bloombloomgarden
+        type: consumes
+        status: verified
+        evidence: "evidence-schema/UPSTREAM.md L12：固定提交 49c1551fd758，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（law package + ProtocolEvidence，低保真映射）"
+      - repo: frontier-breakthrough
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "格式谱系：只采用分级术语做映射，不复制项目数据与研究报告（UPSTREAM.md L8）"
+        evidence: "evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）"
+      - repo: garden-ecosystem
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "格式谱系：只采用五级枚举名与语义，不复制代码、不继承 mock 回执（UPSTREAM.md L7）"
+        evidence: "evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（五级科学证据量表）"
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "evidence-schema/README.md L323：关联项目「garden-fcf | FCF schema 来源」"
+      - repo: garden-widgets
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "格式谱系：只采用快照字段名，不复制快照数据、不沿用未声明规范化算法的哈希（UPSTREAM.md L10）"
+        evidence: "evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（SHA-256 快照字段）"
+      - repo: observer-method-gardener
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "格式谱系：只采用六维名称与结构，不复制审计结论（UPSTREAM.md L9）"
+        evidence: "evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（六维分评）"
+      - repo: PFE
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "格式谱系：只采用八要素字段名与注释块语法，不复制 Lean 证明与策略文本（UPSTREAM.md L11）"
+        evidence: "evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（八要素策略块）"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（证明状态 / 公理登记 / 模块健康度，低保真映射）"
+      - repo: garden-index
+        type: crosswalk
+        status: verified
+        evidence: "evidence-schema/README.md L324：关联项目「garden-index | 目录交叉核对」"
+      - repo: sylva-sva
+        type: crosswalk
+        status: unverified
+        evidence: "evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验"
+      - repo: sylva-vea
+        type: crosswalk
+        status: unverified
+        evidence: "evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验"
+      - repo: ria-lint
+        type: depends_on
+        status: verified
+        evidence: "evidence-schema/README.md L286-L290：10 条通用判据已委托给 ria-lint（单一事实源），运行前 pip install \"ria-lint==0.5.0\""
+      - repo: materials-ria-audit
+        type: mirror
+        status: verified
+        evidence: "evidence-schema/README.md L296-L304：registry/anchors.json 为派生镜像，由 tools/sync_anchors.py 从 materials-ria-audit 同步，绝不手改 verified"
+    downstream: []
+  - id: FLORA
+    line: sylva
+    layer: foundation
+    role: "语言先验引导的生物分子采样（可证伪科研程序 + 契约层）；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, consumes]
+    evidence:
+      - "FLORA/README.md L5-L12：归档声明 + 命名与定位"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "FLORA/README.md L90：TOE-SYLVA 在 FLORA 里不是「另一个模型」，而是契约层的可审计地基（把 L1 schema 的硬不变量写死）"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "FLORA/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: flora-vcell-audit
+    line: audit
+    layer: tooling
+    role: "VCIA：虚拟细胞模型第三方可证伪审计（FLORA upgrade arm）"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk, produces]
+    evidence:
+      - "flora-vcell-audit/README.md L1：VCIA - Virtual-Cell Integrity Audit (FLORA upgrade arm)"
+      - "flora-vcell-audit/README.md L31-L33：关联项目表"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "flora-vcell-audit/README.md L32：关联项目「evidence-schema | 预注册判据 docs/32-vcia-g1-killtest」"
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "谱系声明：自称 FLORA 的升级臂，未核验具体消费路径"
+        evidence: "flora-vcell-audit/README.md L1：VCIA - Virtual-Cell Integrity Audit (FLORA upgrade arm)"
+      - repo: garden-audit-live
+        type: crosswalk
+        status: verified
+        evidence: "flora-vcell-audit/README.md L33：关联项目「garden-audit-live | 文献主张审计姊妹线」（姊妹线声明，无方向）"
+    downstream:
+      - repo: garden-null-registry
+        type: produces
+        status: verified
+        evidence: "flora-vcell-audit/README.md L31：关联项目「garden-null-registry | NR-2026-vcia-g1-null 登记」"
+  - id: frontier-breakthrough
+    line: frontier
+    layer: vertical
+    role: "前沿共生计划：全球 AI for Science 项目目录、证据分级与可复现验证；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "frontier-breakthrough/README.md L5-L9：归档声明 + 工作方式"
+      - "frontier-breakthrough/README.md L164：证据记录格式见 evidence-schema"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: fyp109-map
+    line: fyp
+    layer: vertical
+    role: "「十五五」109 项工程：来源可核验的任务地图与能力缺口（空仓，仅仓库描述）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-15 实取）：15th Five-Year Plan 109 projects: source-verified mission map and capability gaps"
+      - "GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）"
+    upstream: []
+    downstream: []
+  - id: garden-archive-decision
+    line: garden
+    layer: vertical
+    role: "H11 冷归档介质成本-可靠性决策模型"
+    status: verified
+    archived: false
+    relation_type: []
+    evidence:
+      - "garden-archive-decision/README.md L61：关联项目表"
+      - "garden-archive-decision/docs/复用矩阵.md"
+    upstream: []
+    downstream: []
+  - id: garden-audit-live
+    line: garden
+    layer: vertical
+    role: "N3 公开文献主张审计试点"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-audit-live/README.md L69-L74：关联项目表"
+      - "garden-audit-live/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L73：关联项目「garden-baserate | J4 协议」；docs/复用矩阵.md：J1/J4 协议"
+      - repo: garden-benchmark
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L70：关联项目「garden-benchmark | H2 schema」；docs/复用矩阵.md：H2 schema"
+      - repo: garden-medfalsify
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L72：关联项目「garden-medfalsify | J1 协议」；docs/复用矩阵.md：J1/J4 协议"
+      - repo: garden-meta-audit
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L74：关联项目「garden-meta-audit | K4 审计」；docs/复用矩阵.md：K4 审计"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L71：关联项目「garden-null-registry | H9 登记」；docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-audit-live/README.md L69：关联项目「garden-stage-gate | G0 模板」；docs/复用矩阵.md：G0 模板"
+    downstream: []
+  - id: garden-baserate
+    line: garden
+    layer: tooling
+    role: "J4 基率平原检查器（SID-F8 机械化）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-baserate/README.md L58-L59：关联项目表"
+      - "garden-baserate/docs/复用矩阵.md"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-baserate/docs/复用矩阵.md：文档 SID-F8 与 VEA 案例（evidence-schema docs/23-24）"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-baserate/docs/复用矩阵.md：G0 五态判定"
+    downstream: []
+  - id: garden-benchmark
+    line: garden
+    layer: vertical
+    role: "H2 忆阻器仿真-实测对齐公开基准集"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-benchmark/README.md L59-L60：关联项目表"
+      - "garden-benchmark/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-memristor
+        type: consumes
+        status: verified
+        evidence: "garden-benchmark/README.md L59：关联项目「garden-memristor | 实测分布来源」；garden-simulator/data/graph.json：G3 → H2（type=data）"
+      - repo: garden-sim2real
+        type: consumes
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md「方法同构分组」：仿真-实测组 H2 benchmark / K3 sim2real——「H2 消费 K3 的输出」"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-benchmark/docs/复用矩阵.md：G0 数据纪律"
+      - repo: garden-survey
+        type: consumes
+        status: verified
+        evidence: "garden-benchmark/docs/复用矩阵.md：G5 复用矩阵（否决项来源）"
+    downstream: []
+  - id: garden-cases
+    line: garden
+    layer: portal
+    role: "M2 真实错误案例库：假绿/口径混用/仪器 bug/过度更正/引述失真的经过、根因与修复"
+    status: verified
+    archived: false
+    relation_type: []
+    evidence:
+      - "garden-cases/README.md L68-L69：关联项目表"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream: []
+    downstream: []
+  - id: garden-cea
+    line: garden
+    layer: vertical
+    role: "CEA 受控环境连续流生物制造迁移研究（平台总论 + 6 领域迁移）"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-cea/README.md L71-L74：关联项目表"
+      - "garden-cea/docs/复用矩阵.md"
+    upstream:
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "模式谱系：FLORA 模式的领域迁移，非运行期依赖"
+        evidence: "garden-cea/docs/复用矩阵.md：FLORA 模式（J1）"
+      - repo: garden-claimcheck
+        type: consumes
+        status: verified
+        evidence: "garden-cea/README.md L73：关联项目「garden-claimcheck | 引文-主张核对」；garden-crosswalk/docs/跨线映射表.md「新线条目」"
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "garden-cea/README.md L71：关联项目「garden-feasibility | 可行性评分方法可复用于本线各迁移方案」；garden-feasibility/README.md L81：garden-cea 为「本仓评分方法的使用方」"
+      - repo: garden-forecast-null
+        type: consumes
+        status: verified
+        evidence: "garden-cea/README.md L72：关联项目「garden-forecast-null | 产能/成本预测主张须过零模型」；garden-forecast-null/README.md L53：garden-cea 为应用域；garden-crosswalk/docs/跨线映射表.md「新线条目」"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-cea/docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-cea/docs/复用矩阵.md：G0 数据纪律"
+      - repo: urban-rural-cluster-sim
+        type: crosswalk
+        status: verified
+        evidence: "garden-registry/docs/真实链接图.md L144：garden-cea ↔ urban-rural-cluster-sim（园区耦合）；urban-rural-cluster-sim/README.md L62：产业园区迁移与城乡模式耦合"
+    downstream: []
+  - id: garden-claimcheck
+    line: garden
+    layer: tooling
+    role: "I2 引文-主张完整性核对器"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-claimcheck/README.md L71-L72：关联项目表"
+      - "garden-claimcheck/docs/复用矩阵.md"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-claimcheck/README.md L72：关联项目「evidence-schema | 引文完整性对齐」；docs/复用矩阵.md：evidence-schema docs/13（引文完整性方法）"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-claimcheck/docs/复用矩阵.md：G0 五态判定"
+      - repo: garden-fcf
+        type: crosswalk
+        status: unverified
+        evidence: "garden-claimcheck/README.md L71「garden-fcf | claimcheck 字段内嵌」与 garden-fcf/docs/复用矩阵.md「I2 claimcheck 字段」——双向声明，方向未核验"
+    downstream: []
+  - id: garden-contamination
+    line: garden
+    layer: tooling
+    role: "K2 LLM 评测污染检查器"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-contamination/README.md L49-L50：关联项目表"
+      - "garden-contamination/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-benchmark
+        type: consumes
+        status: verified
+        evidence: "garden-contamination/README.md L50：关联项目「garden-benchmark | 评测集来源」"
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-contamination/docs/复用矩阵.md：J5 FCF schema"
+      - repo: garden-gatekeeper
+        type: consumes
+        status: verified
+        evidence: "garden-contamination/docs/复用矩阵.md：H10 五维表"
+      - repo: garden-leakcheck
+        type: consumes
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 三：数据泄露判定 J3 → J2, K2；garden-contamination/README.md L49：关联项目「garden-leakcheck | 泄露检查同族」"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-contamination/docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-contamination/docs/复用矩阵.md：G0 模板"
+    downstream: []
+  - id: garden-crosswalk
+    line: garden
+    layer: portal
+    role: "跨线映射表：数据/判据/失效模式/契约在 27 条线之间的对应关系"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "garden-crosswalk/docs/跨线映射表.md：失效模式映射 / 数据流映射 / 判据互操作映射 / 分工矩阵"
+    upstream:
+      - repo: garden-baserate
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：J4 基率 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-benchmark
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：H2 基准 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-cases
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：M2 17 个真实错误案例「唯一贡献」行"
+      - repo: garden-contamination
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：K2 污染 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-enclosure
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G1 合成热源解耦迭代「唯一贡献」行"
+      - repo: garden-fcf
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：J5 FCF 统一格式「唯一贡献」行"
+      - repo: garden-feasibility
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：N1 可行性评分「唯一贡献」行"
+      - repo: garden-gatekeeper
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：H10 门禁 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-leakcheck
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：J3 泄露 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-medfalsify
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：J1 医学 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-memristor
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G3 忆阻器 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-meta-audit
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：K4 元审计 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-null-registry
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：H9 null 登记库「唯一贡献」行"
+      - repo: garden-nv-char
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G4 NV 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: garden-stage-gate
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G0 预注册锁定机制「唯一贡献」行"
+      - repo: garden-vo2
+        type: crosswalk
+        status: verified
+        evidence: "garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G2 VO₂ 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+    downstream: []
+  - id: garden-demo
+    line: garden
+    layer: portal
+    role: "P3 端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计"
+    status: verified
+    archived: false
+    relation_type: [consumes, depends_on]
+    evidence:
+      - "garden-demo/README.md L8-L14：场景与「依赖：C1-C5 契约见 garden-stage-gate」"
+      - "garden-demo/docs/端到端演示.md L31、L51、L71"
+    upstream:
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-demo/docs/端到端演示.md L71：全链路验证需 garden-fcf 校验器通过"
+      - repo: garden-meta-audit
+        type: consumes
+        status: verified
+        evidence: "garden-demo/docs/端到端演示.md L51：garden-meta-audit → 检查 G3 ledger → 发现 EXP-01 行 verdict=未通过"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-demo/docs/端到端演示.md L31：第 4 步：登记 null（C2 契约 → garden-null-registry）"
+      - repo: garden-stage-gate
+        type: depends_on
+        status: verified
+        evidence: "garden-demo/README.md L14：依赖——C1-C5 契约见 garden-stage-gate"
+    downstream: []
+  - id: garden-device-briefs
+    line: garden
+    layer: vertical
+    role: "P1-P6 自供能器件专利交底书（公开模板，账号不持权）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-device-briefs/README.md L63-L65：关联项目表"
+      - "garden-device-briefs/docs/复用矩阵.md"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-device-briefs/docs/复用矩阵.md：判定口径——evidence-schema 五态；README L73：判定/审计口径沿用 evidence-schema 五态"
+      - repo: garden-benchmark
+        type: consumes
+        status: unverified
+        evidence: "garden-crosswalk/docs/跨线映射表.md「新线条目」：garden-device-briefs…benchmark 对齐协议——未核验具体消费路径"
+      - repo: garden-claimcheck
+        type: consumes
+        status: verified
+        evidence: "garden-device-briefs/README.md L64：关联项目「garden-claimcheck | 引文-主张核对适用」"
+      - repo: garden-templates
+        type: consumes
+        status: unverified
+        evidence: "garden-device-briefs/README.md L63：关联项目「garden-templates | 专利/领域模板来源」；docs/复用矩阵.md：模板来源 garden-templates patents/——但 garden-templates 仓库树（2026-12-15 实取）无 patents/ 与 templates/ 目录，路径未核验"
+      - repo: PFE
+        type: consumes
+        status: unverified
+        archived_upstream: true
+        reason: "判据谱系引用（性能目标须过 PFE 口径），非运行期依赖"
+        evidence: "garden-crosswalk/docs/跨线映射表.md「新线条目」：garden-device-briefs…PFE 拟合判据——未核验具体消费路径"
+    downstream: []
+  - id: garden-ecosystem
+    line: garden
+    layer: tooling
+    role: "离线优先的可审计可靠性/世界状态/证据/评测适配器（独立于 bloombloomgarden）；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "garden-ecosystem/README.md L5-L9：归档声明 +「独立于 bloombloomgarden 的 Python 标准库项目」"
+      - "garden-ecosystem/README.md L143：证据记录格式见 evidence-schema"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: garden-enclosure
+    line: garden
+    layer: vertical
+    role: "G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-enclosure/README.md L57-L59：关联项目表"
+      - "garden-enclosure/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-forecast-null
+        type: consumes
+        status: verified
+        evidence: "garden-enclosure/README.md L58：关联项目「garden-forecast-null | 预测基线」"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-enclosure/README.md L57：关联项目「garden-stage-gate | 预注册模板来源」"
+      - repo: garden-archive-decision
+        type: crosswalk
+        status: unverified
+        evidence: "garden-enclosure/README.md L59「garden-archive-decision | 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure | HAMR 采购验证工作包」——双向声明，方向未核验"
+    downstream: []
+  - id: garden-entropy-protocol
+    line: garden
+    layer: vertical
+    role: "H1 忆阻器熵源/PUF 评估协议与判据（外协执行）"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "garden-entropy-protocol/README.md L52-L53：关联项目表"
+      - "garden-entropy-protocol/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-vo2
+        type: crosswalk
+        status: verified
+        evidence: "garden-entropy-protocol/README.md L52：关联项目「garden-vo2 | 莫特材料同族」（同族声明，无方向）"
+    downstream: []
+  - id: garden-evidence-chain
+    line: garden
+    layer: portal
+    role: "已合并至 garden-registry 的证据链仓（三仓 Jaccard=1.00 同构）；已归档只读"
+    status: verified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "GitHub 仓库描述（2026-12-15 实取）：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）"
+      - "garden-registry/README.md L33：garden-evidence-chain（已归档）"
+    upstream: []
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: verified
+        evidence: "仓库描述：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）；garden-registry/README.md L33：garden-evidence-chain（已归档）"
+  - id: garden-fcf
+    line: garden
+    layer: foundation
+    role: "J5 可证伪声明格式（FCF）统一 schema"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-fcf/README.md L53-L55：关联项目表"
+      - "garden-fcf/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-fcf/README.md L55：关联项目「garden-stage-gate | 预注册格式来源」；garden-fcf/docs/复用矩阵.md：G0 预注册模板"
+      - repo: garden-benchmark
+        type: crosswalk
+        status: unverified
+        evidence: "garden-fcf/docs/复用矩阵.md：H2 measurement schema（同风格）——仅「同风格」引用，方向未核验；与 garden-benchmark consumes garden-sim2real 等边共存时按 crosswalk 处理"
+    downstream: []
+  - id: garden-feasibility
+    line: garden
+    layer: portal
+    role: "N1 24 条线可行性评分矩阵（含新线评估）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-feasibility/README.md L81-L83：关联项目表（新线评估记分）"
+      - "garden-feasibility/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：J1/J4 协议（复用对象编号→仓库映射取自 garden-index）"
+      - repo: garden-benchmark
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：H2 schema（复用对象编号→仓库映射取自 garden-index）"
+      - repo: garden-medfalsify
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：J1/J4 协议（复用对象编号→仓库映射取自 garden-index）"
+      - repo: garden-meta-audit
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：K4 审计（复用对象编号→仓库映射取自 garden-index）"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：H9 登记（复用对象编号→仓库映射取自 garden-index）"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-feasibility/docs/复用矩阵.md：G0 模板（复用对象编号→仓库映射取自 garden-index）"
+    downstream: []
+  - id: garden-forecast-null
+    line: garden
+    layer: vertical
+    role: "J2 预测类主张零模型协议"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-forecast-null/README.md L51-L53：关联项目表"
+      - "garden-forecast-null/docs/复用矩阵.md"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-forecast-null/docs/复用矩阵.md：文档 VEA/SVA 案例（evidence-schema docs/23-30）"
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-forecast-null/README.md L52：关联项目「garden-baserate | 基率披露强制」；garden-crosswalk/docs/跨线映射表.md 三：基率披露 J4 → J1, J2"
+      - repo: garden-leakcheck
+        type: consumes
+        status: verified
+        evidence: "garden-forecast-null/README.md L51：关联项目「garden-leakcheck | 泄露检查前置门」；garden-crosswalk/docs/跨线映射表.md 三：数据泄露判定 J3 → J2, K2"
+    downstream: []
+  - id: garden-gatekeeper
+    line: garden
+    layer: tooling
+    role: "H10 代理模型五维验收自动化器"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-gatekeeper/README.md L53-L54：关联项目表"
+      - "garden-gatekeeper/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-benchmark
+        type: consumes
+        status: verified
+        evidence: "garden-stage-gate/docs/跨仓数据契约.md C3：仿真结果 → 验收（H2 / K3 → H10）；garden-crosswalk/docs/跨线映射表.md 二：C3 仿真→验收 H2, K3 → H10；garden-benchmark/README.md L60：关联项目「验收检查」"
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-gatekeeper/README.md L53：关联项目「garden-fcf | FCF schema」；garden-fcf/README.md L54：garden-gatekeeper 为「验收格式消费方」；garden-crosswalk/docs/跨线映射表.md 三：FCF 声明 G0,H2 → H9,H10"
+      - repo: garden-sim2real
+        type: consumes
+        status: verified
+        evidence: "garden-stage-gate/docs/跨仓数据契约.md C3：仿真结果 → 验收（H2 / K3 → H10）；garden-crosswalk/docs/跨线映射表.md 二：C3 仿真→验收 H2, K3 → H10"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-gatekeeper/docs/复用矩阵.md：G0 五态判定；garden-stage-gate/README.md L57：关联项目「garden-gatekeeper | 五维验收消费方」"
+      - repo: garden-vo2
+        type: consumes
+        status: verified
+        evidence: "garden-gatekeeper/README.md L54：关联项目「garden-vo2 | 验收对象」"
+      - repo: PFE
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "方法谱系：五维表出处引用，非运行期依赖"
+        evidence: "garden-gatekeeper/docs/复用矩阵.md：PFE 五维表（原始出处，已归档仓）"
+      - repo: ria-instruments
+        type: consumes
+        status: verified
+        evidence: "garden-gatekeeper/docs/复用矩阵.md：ria-instruments 的 lib.py 回归自测模式（把已知失效模式写成断言）"
+    downstream: []
+  - id: garden-imaging-audit
+    line: audit
+    layer: tooling
+    role: "J6 医学影像 AI 主张可证伪审计协议"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-imaging-audit/README.md L42-L46：关联项目表"
+      - "garden-imaging-audit/docs/复用矩阵.md：来源仓逐行复用表"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-imaging-audit/README.md L46：关联项目「evidence-schema | 证据格式单一映射源」；docs/复用矩阵.md：证据格式、预注册判据模式（docs/32）"
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-imaging-audit/README.md L45：关联项目「garden-baserate | 基率平原检查（SID-F8）」；docs/复用矩阵.md：基率平原（SID-F8）"
+      - repo: garden-leakcheck
+        type: consumes
+        status: verified
+        evidence: "garden-imaging-audit/README.md L44：关联项目「garden-leakcheck | 数据泄露检查器（影像切片泄露同源）」；docs/复用矩阵.md：泄露检查思路"
+      - repo: garden-medfalsify
+        type: consumes
+        status: verified
+        evidence: "garden-imaging-audit/README.md L42：关联项目「garden-medfalsify | 母协议（J1 FLORA 模式的医学推广）」；docs/复用矩阵.md：复用 FLORA 模式、检索器骨架、预注册模板"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-imaging-audit/README.md L43：关联项目「garden-null-registry | null/负结果登记出口」；docs/复用矩阵.md：null-record-v1 schema"
+    downstream: []
+  - id: garden-index
+    line: garden
+    layer: template
+    role: "千界花园全花园目录（自动生成）：garden* 与 qianjie-garden 主题仓的入口表"
+    status: verified
+    archived: false
+    relation_type: []
+    evidence:
+      - "garden-index/tools/build_index.py L62-L73：按 garden 前缀 + qianjie-garden 主题收割并生成 INDEX.md"
+      - "garden-index/docs/dependency-graph.md：生态依赖图"
+    upstream: []
+    downstream: []
+  - id: garden-leakcheck
+    line: garden
+    layer: tooling
+    role: "J3 数据泄露检查器"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-leakcheck/README.md L51-L52：关联项目表"
+      - "garden-leakcheck/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-leakcheck/docs/复用矩阵.md：G0 五态判定"
+      - repo: garden-gatekeeper
+        type: crosswalk
+        status: unverified
+        evidence: "garden-leakcheck/README.md L51「garden-gatekeeper | 五维验收前置门」（本仓为验收前置门 → 流向 gatekeeper）与 docs/复用矩阵.md「gatekeeper 的对抗自测模式」（复用 gatekeeper → 反向）——同一仓内双向声明，按 crosswalk 处理"
+    downstream: []
+  - id: garden-matfalsify
+    line: garden
+    layer: vertical
+    role: "I1 材料假设证伪流水线（FLORA 模式的材料推广）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-matfalsify/README.md L51-L52：关联项目表"
+      - "garden-matfalsify/docs/复用矩阵.md"
+    upstream:
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "模式谱系：FLORA 模式的领域推广，非运行期依赖"
+        evidence: "garden-matfalsify/docs/复用矩阵.md：FLORA 模式（假设—对照—证伪）；README L1：I1 材料假设证伪流水线（FLORA 模式的材料推广）"
+      - repo: garden-memristor
+        type: consumes
+        status: verified
+        evidence: "garden-matfalsify/README.md L52：关联项目「garden-memristor | 统计方法学」"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-matfalsify/docs/复用矩阵.md：G0 数据纪律"
+      - repo: garden-survey
+        type: consumes
+        status: verified
+        evidence: "garden-matfalsify/docs/复用矩阵.md：G5 否决项（参数可注入性）"
+    downstream: []
+  - id: garden-medfalsify
+    line: garden
+    layer: vertical
+    role: "J1 医学主张证伪协议（FLORA 模式的医学推广）"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-medfalsify/README.md L48-L49：关联项目表"
+      - "garden-medfalsify/docs/复用矩阵.md"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-medfalsify/docs/复用矩阵.md：medaudit/MCIA 线的主张↔证据配对纪律（evidence-schema docs/14-21）"
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "模式谱系：FLORA 模式的领域推广，非运行期依赖"
+        evidence: "garden-medfalsify/docs/复用矩阵.md：FLORA 模式；README L1：J1 医学主张证伪协议（FLORA 模式的医学推广）"
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-medfalsify/README.md L49：关联项目「garden-baserate | 基率披露强制」；garden-crosswalk/docs/跨线映射表.md 三：基率披露 J4 → J1, J2"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-medfalsify/docs/复用矩阵.md：G0 数据纪律"
+      - repo: garden-cea
+        type: crosswalk
+        status: unverified
+        evidence: "garden-crosswalk/docs/跨线映射表.md「新线条目」：garden-cea…medfalsify 可审计其生物主张——能力声明；与 garden-cea consumes garden-feasibility、garden-feasibility consumes garden-medfalsify 构成三元环，按双向/待定声明处理"
+    downstream: []
+  - id: garden-memristor
+    line: garden
+    layer: vertical
+    role: "G3 氧化物忆阻器模拟突触：形成窗口→状态数→保持/读干扰→STDP 判据→阵列串扰"
+    status: unverified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "garden-memristor/README.md L55-L57：关联项目表"
+      - "garden-memristor/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-benchmark
+        type: crosswalk
+        status: unverified
+        evidence: "garden-memristor/README.md L55「garden-benchmark | 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor | 实测分布来源」——双向声明，方向未核验"
+      - repo: garden-nv-char
+        type: crosswalk
+        status: unverified
+        evidence: "garden-memristor/README.md L56「garden-nv-char | 表征服务」与 garden-nv-char/README.md L55「garden-memristor | 表征对象」——双向声明，方向未核验"
+    downstream: []
+  - id: garden-meta-audit
+    line: garden
+    layer: tooling
+    role: "K4 元审计调度器（审计其自我审计）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-meta-audit/README.md L52-L54：关联项目表"
+      - "garden-meta-audit/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-cases
+        type: consumes
+        status: verified
+        evidence: "garden-cases/README.md L68：关联项目「garden-meta-audit | 元审计历史案例」；garden-index/docs/dependency-graph.md L94：CASES -.-> K4"
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-meta-audit/README.md L53：关联项目「garden-fcf | FCF 迁移状态」；docs/复用矩阵.md：J5 FCF schema"
+      - repo: garden-gatekeeper
+        type: consumes
+        status: verified
+        evidence: "garden-meta-audit/docs/复用矩阵.md：H10 五维表"
+      - repo: garden-index
+        type: consumes
+        status: verified
+        evidence: "garden-meta-audit/README.md L52：关联项目「garden-index | 目录交叉核对」；garden-index/docs/dependency-graph.md L88：K4 -.-> IDX"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-meta-audit/README.md L54：关联项目「garden-null-registry | 台账一致性」；docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-meta-audit/docs/复用矩阵.md：K4↔G0 纪律核查、G0 模板；garden-index/docs/dependency-graph.md L85：K4 -.-> G0（审计关系）"
+      - repo: sylva-compile-baseline
+        type: consumes
+        status: verified
+        evidence: "sylva-compile-baseline/README.md L137：关联项目「garden-meta-audit | CI 审计对象」；garden-index/docs/dependency-graph.md L93：SCB -.-> K4"
+    downstream: []
+  - id: garden-null-registry
+    line: garden
+    layer: portal
+    role: "H9 负结果与零模型公开登记库（null 条目 append-only）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-null-registry/README.md L8：把 FLORA 的判 null 模式做成跨领域公开登记系统"
+      - "garden-null-registry/README.md L63-L66：关联项目表"
+    upstream:
+      - repo: FLORA
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "模式谱系 + 首条种子条目来源，非运行期依赖"
+        evidence: "garden-null-registry/README.md L8：把 FLORA 的「假设—匹配随机零模型—判 null 锁死」做成跨领域公开登记系统；docs/复用矩阵.md：FLORA kill_when_no_gain 模式（首条种子条目来源）"
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-null-registry/README.md L64：关联项目「garden-fcf | FCF schema」；garden-fcf/README.md L53：garden-null-registry 为「登记格式消费方」；garden-crosswalk/docs/跨线映射表.md 三：FCF 声明 G0,H2 → H9,H10"
+      - repo: garden-matfalsify
+        type: consumes
+        status: verified
+        evidence: "garden-null-registry/README.md L65：关联项目「garden-matfalsify | null 来源」；garden-matfalsify/README.md L51：null 结果输出"
+      - repo: garden-sindy-null
+        type: consumes
+        status: verified
+        evidence: "garden-null-registry/README.md L66：关联项目「garden-sindy-null | null 来源」；garden-sindy-null/README.md L48：null 结果输出"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-null-registry/README.md L63：关联项目「garden-stage-gate | 预注册纪律」；docs/复用矩阵.md：G0 数据纪律（五态判定、哈希、研究阶段枚举）"
+    downstream: []
+  - id: garden-nv-char
+    line: garden
+    layer: vertical
+    role: "G4 NV 量子辅助表征（服务线）：校准线→正向模型→伪影分离→不可测清单"
+    status: verified
+    archived: false
+    relation_type: []
+    evidence:
+      - "garden-nv-char/README.md L54-L55：关联项目表"
+      - "garden-nv-char/docs/复用矩阵.md"
+    upstream: []
+    downstream: []
+  - id: garden-openbim-adapter
+    line: building
+    layer: vertical
+    role: "BIM-IR：一语义核 + 分层后端（IFC T0 / Revit API T1 / Speckle T2）+ 往返一致审计协议"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-openbim-adapter/README.md L28-L31：关联项目表"
+      - "garden-registry/docs/真实链接图.md L151：回链 ai-revit-refactored 与 score-universal-ir（同构先例）"
+    upstream:
+      - repo: ai-revit-refactored
+        type: consumes
+        status: verified
+        evidence: "ai-revit-refactored/README.md L145：关联项目「garden-openbim-adapter | Revit 侧对接的 IR/IFC 多后端层（T1 后端消费本仓 IR）」；garden-openbim-adapter/README.md L28：ai-revit-refactored 为「Revit 侧既有实现（T1 后端对接对象）」"
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "garden-openbim-adapter/README.md L30：关联项目「evidence-schema | 判定五态口径」"
+      - repo: score-universal-ir
+        type: crosswalk
+        status: verified
+        evidence: "garden-openbim-adapter/README.md L29：关联项目「score-universal-ir | 规则即数据双向无损编解码的同构先例」；score-universal-ir/README.md L1147：同构先例应用"
+    downstream: []
+  - id: garden-opendata-test
+    line: garden
+    layer: vertical
+    role: "N2 公开数据零模型实测"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-opendata-test/docs/复用矩阵.md：G0 模板 / H2 schema / H9 登记 / J1/J4 协议 / K4 审计"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: garden-baserate
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：J1/J4 协议"
+      - repo: garden-benchmark
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：H2 schema"
+      - repo: garden-medfalsify
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：J1/J4 协议"
+      - repo: garden-meta-audit
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：K4 审计"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-opendata-test/docs/复用矩阵.md：G0 模板"
+    downstream: []
+  - id: garden-opt-baseline
+    line: garden
+    layer: vertical
+    role: "K1 优化/RL 主张的预算对齐对照协议"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-opt-baseline/README.md L49-L50：关联项目表"
+      - "garden-opt-baseline/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-opt-baseline/docs/复用矩阵.md：J5 FCF schema"
+      - repo: garden-memristor
+        type: consumes
+        status: verified
+        evidence: "garden-opt-baseline/README.md L50：关联项目「garden-memristor | RL 主张对象」；garden-memristor/README.md L57：garden-opt-baseline 为「预算对齐对照」"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-opt-baseline/docs/复用矩阵.md：H9 登记"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-opt-baseline/docs/复用矩阵.md：G0 模板"
+      - repo: garden-gatekeeper
+        type: crosswalk
+        status: unverified
+        evidence: "garden-opt-baseline/docs/复用矩阵.md：H10 五维表——与 C3 契约方向（H2/K3 → H10）及 garden-sim2real consumes garden-opt-baseline 冲突，按双向声明处理"
+    downstream: []
+  - id: garden-pipeline
+    line: garden
+    layer: template
+    role: "M1 单命令证据流水线底座：预注册→实验→零模型→五态→null 登记→元审计"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-pipeline/README.md L51-L53：关联项目表"
+      - "garden-pipeline/tools/m_pipeline.py L13-L14：FCF schema / null_registry 指针"
+      - "garden-pipeline/tools/integration_test.py L1：验证数据契约 C1-C5 的格式互操作性"
+    upstream:
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-pipeline/tools/m_pipeline.py L13：fcf_schema 指向 raw.githubusercontent.com/yimeng2026/garden-fcf/main/schema/falsifiable-claim-v1.schema.json；README L51：关联项目「FCF 校验」"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-pipeline/tools/m_pipeline.py L14：null_registry 指向 github.com/yimeng2026/garden-null-registry；L69：判 null 时输出 H9 登记提示"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-pipeline/tools/integration_test.py L1：跨仓集成测试，验证数据契约 C1-C5 的格式互操作性（契约定义见 garden-stage-gate/docs/跨仓数据契约.md）"
+      - repo: garden-gatekeeper
+        type: crosswalk
+        status: unverified
+        evidence: "garden-pipeline/README.md L53：关联项目「garden-gatekeeper | 验收检查输出」——方向未核验（pipeline 未 import gatekeeper）"
+    downstream: []
+  - id: garden-qsafe-edge
+    line: garden
+    layer: vertical
+    role: "I3 量子安全边缘部署决策模型"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-qsafe-edge/README.md L61-L62：关联项目表"
+      - "garden-qsafe-edge/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-archive-decision
+        type: consumes
+        status: verified
+        evidence: "garden-qsafe-edge/README.md L62：关联项目「garden-archive-decision | 决策模式共享」；docs/复用矩阵.md：H11 决策模型模式（来源分级/置信区间）"
+      - repo: garden-entropy-protocol
+        type: consumes
+        status: verified
+        evidence: "garden-qsafe-edge/README.md L61：关联项目「garden-entropy-protocol | QRNG 上游判据」；docs/复用矩阵.md：H1 熵源协议（QRNG 上游判据）"
+    downstream: []
+  - id: garden-registry
+    line: garden
+    layer: portal
+    role: "花园运营登记：34 仓四态状态机、依赖需求、可开工判定（运营层真实数据源）"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "garden-registry/docs/运营登记.md：34 仓状态表与汇总"
+      - "garden-registry/data/repos.csv、docs/真实链接图.md"
+    upstream:
+      - repo: TOE-SYLVA
+        type: crosswalk
+        status: verified
+        evidence: "garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点"
+    downstream: []
+  - id: garden-self-audit
+    line: garden
+    layer: tooling
+    role: "已合并至 garden-registry 的自我审计仓（三仓 Jaccard=1.00 同构）；已归档只读"
+    status: verified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "GitHub 仓库描述（2026-12-15 实取）：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）"
+      - "garden-registry/README.md L32：garden-self-audit（已归档）"
+    upstream: []
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: verified
+        evidence: "仓库描述：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）；garden-registry/README.md L32：garden-self-audit（已归档）"
+  - id: garden-sim2real
+    line: garden
+    layer: vertical
+    role: "K3 仿真器保真度与 sim-to-real 差距量化协议"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-sim2real/README.md L49-L50：关联项目表"
+      - "garden-sim2real/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-fcf
+        type: consumes
+        status: verified
+        evidence: "garden-sim2real/docs/复用矩阵.md：J5 FCF schema"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "garden-sim2real/docs/复用矩阵.md：H9 登记"
+      - repo: garden-opt-baseline
+        type: consumes
+        status: verified
+        evidence: "garden-sim2real/README.md L50：关联项目「garden-opt-baseline | 预算对齐上游」；garden-opt-baseline/README.md L49：garden-sim2real 为「差距量化下游」"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-sim2real/docs/复用矩阵.md：G0 模板"
+      - repo: garden-gatekeeper
+        type: crosswalk
+        status: unverified
+        evidence: "garden-sim2real/docs/复用矩阵.md：K3↔H10 适用域深化（复用 H10 五维表）——与 C3 契约方向（H2/K3 → H10）相反，按双向声明处理"
+    downstream: []
+  - id: garden-simulator
+    line: garden
+    layer: tooling
+    role: "工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播规则推导涌现结论"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-simulator/README.md L68-L70：关联项目表"
+      - "garden-simulator/data/graph.json：节点状态与 prereq/data/acceptance/sink/schema/audit 边"
+    upstream:
+      - repo: garden-registry
+        type: consumes
+        status: verified
+        evidence: "garden-simulator/README.md L68：关联项目「garden-registry | 运营登记」；garden-simulator/data/graph.json 节点 state（complete/open/waiting_data/waiting_external）与 garden-registry/docs/运营登记.md 四态状态表一致"
+    downstream: []
+  - id: garden-sindy-null
+    line: garden
+    layer: vertical
+    role: "I6 符号回归（SINDy）代理数据零模型对照协议"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-sindy-null/README.md L48-L49：关联项目表"
+      - "garden-sindy-null/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-leakcheck
+        type: consumes
+        status: verified
+        evidence: "garden-sindy-null/README.md L49：关联项目「garden-leakcheck | 数据可信前置门」"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-sindy-null/docs/复用矩阵.md：G0 数据纪律"
+      - repo: garden-widgets
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "先例引用：跨域证据先例，非运行期依赖"
+        evidence: "garden-sindy-null/docs/复用矩阵.md：garden-widgets 的 PySINDy 跨域证据先例"
+    downstream: []
+  - id: garden-stage-gate
+    line: garden
+    layer: foundation
+    role: "G0 阶段门与数据纪律平台：预注册、阶段门评审、五态判定、append-only 台账，全部花园研究线的公共契约层"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-stage-gate/README.md L55-L58：关联项目表"
+      - "garden-stage-gate/docs/跨仓数据契约.md：C1-C5 契约定义"
+    upstream:
+      - repo: FLORA
+        type: consumes
+        status: unverified
+        archived_upstream: true
+        reason: "方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」"
+      - repo: PFE
+        type: consumes
+        status: unverified
+        archived_upstream: true
+        reason: "方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」"
+      - repo: ria-instruments
+        type: consumes
+        status: unverified
+        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」"
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理"
+    downstream: []
+  - id: garden-survey
+    line: garden
+    layer: vertical
+    role: "G5 前沿与开源复用调研：复用矩阵唯一权威源、GitHub 采纳清单、20 篇前沿论文跟踪"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "garden-survey/docs/复用矩阵.md「归口说明」：本文件为唯一权威源，G0–G4 各仓为其本线视图"
+      - "garden-survey/README.md L65-L66：关联项目表"
+    upstream:
+      - repo: garden-widgets
+        type: consumes
+        status: verified
+        archived_upstream: true
+        reason: "先例引用：跨域证据先例，非运行期依赖"
+        evidence: "garden-survey/docs/复用矩阵.md：PubChem/RDKit（garden-widgets 已有跨域证据先例）"
+      - repo: garden-fcf
+        type: crosswalk
+        status: unverified
+        evidence: "garden-survey/README.md L65：关联项目「garden-fcf | FCF schema」——方向未核验"
+    downstream: []
+  - id: garden-templates
+    line: garden
+    layer: template
+    role: "领域模板包：材料/器件/AI/审计四大领域可 fork 全套模板（当前仅 docs，模板目录未落盘）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-templates/docs/领域模板说明.md：四个领域模板包与「数据纪律（继承 G0）」"
+      - "garden-templates 仓库树（2026-12-15 实取）无 templates/ 与 patents/ 目录"
+    upstream:
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "garden-templates/docs/领域模板说明.md：每个领域模板包含「数据纪律（继承 G0）」"
+    downstream: []
+  - id: garden-vo2
+    line: garden
+    layer: vertical
+    role: "G2 VO₂ 动态开关：电触发 vs 热触发三项判别"
+    status: unverified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "garden-vo2/README.md L65-L67：关联项目表"
+      - "garden-vo2/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-matfalsify
+        type: crosswalk
+        status: unverified
+        evidence: "garden-vo2/README.md L67：关联项目「garden-matfalsify | 材料假设零模型」——方向未核验"
+      - repo: garden-memristor
+        type: crosswalk
+        status: verified
+        evidence: "garden-vo2/README.md L65：关联项目「garden-memristor | 统计方法学共享」（共享声明，无方向）"
+      - repo: garden-nv-char
+        type: crosswalk
+        status: unverified
+        evidence: "garden-vo2/README.md L66「garden-nv-char | 表征服务」与 garden-nv-char/README.md L54「garden-vo2 | 表征对象」——双向声明，方向未核验"
+    downstream: []
+  - id: garden-widgets
+    line: garden
+    layer: tooling
+    role: "可审计研究组件与静态证据快照（law package schema 持有方）；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "garden-widgets/README.md L5-L9：归档声明 + 组件/快照定位"
+      - "garden-widgets/README.md L121：证据记录格式见 evidence-schema"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: garden-xai-falsify
+    line: garden
+    layer: vertical
+    role: "M3 SHAP/LIME 等解释方法的忠实性检验"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "garden-xai-falsify/README.md L47-L48：关联项目表"
+      - "garden-xai-falsify/docs/复用矩阵.md"
+    upstream:
+      - repo: garden-gatekeeper
+        type: consumes
+        status: verified
+        evidence: "garden-xai-falsify/README.md L47：关联项目「garden-gatekeeper | 验收检查模式」"
+      - repo: garden-memristor
+        type: consumes
+        status: verified
+        evidence: "garden-xai-falsify/README.md L48：关联项目「garden-memristor | 器件解释对象」"
+    downstream: []
+  - id: materials-ria-audit
+    line: audit
+    layer: tooling
+    role: "RIA 材料科学主张与 GitHub 仓审计；L0 已验证锚点图谱权威源（registry/anchors.json、criteria.json）"
+    status: verified
+    archived: false
+    relation_type: [consumes, depends_on]
+    evidence:
+      - "materials-ria-audit/README.md L3-L10：定位与判据继承"
+      - "materials-ria-audit/README.md L47-L56：L0 锚点图谱与对外接口"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "materials-ria-audit/README.md L6：继承自 evidence-schema 的 8 条判据（ANCHOR / HEADLINE / BENCHLEAK / ENDPOINT / LICENSE / COUNTERFACTUAL / REGSTATUS / MODELTRANSPARENCY），新增 2 条面向材料"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "materials-ria-audit/README.md L3：把 TOE-SYLVA 形式化审计中提炼的「替身对象/前提偷渡」教训外推到材料榜单与超导主张；L10：RIA-J-SHADOWDEF 判据案例 TOE-SYLVA riemannZeta"
+      - repo: ria-lint
+        type: depends_on
+        status: verified
+        evidence: "materials-ria-audit/README.md L24、L32、L71：pip install \"ria-lint==0.5.0\"；claims_check.py 判据逻辑已委托给 ria-lint（本仓保留材料案例夹具/权威图谱/criteria 维护）"
+    downstream: []
+  - id: node-chwirut-holdout
+    line: node
+    layer: vertical
+    role: "SID 生态 L2 真数据金标准节点：NIST Chwirut2 留出协议独立复现；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "node-chwirut-holdout/README.md L5-L9：归档声明 + 金标准节点定位"
+      - "node-chwirut-holdout/README.md L58：node-registry-entry.json 并入 evidence-schema registry 脊柱"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "node-chwirut-holdout/README.md L58：node-registry-entry.json — 并入 evidence-schema registry 脊柱的条目（是否已并入未核验，按口径对齐登记）"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "node-chwirut-holdout/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: node-fatigue-surrogate
+    line: node
+    layer: vertical
+    role: "SID v2 首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 可复算验证；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "node-fatigue-surrogate/README.md L5-L9：归档声明 + 金标准节点定位"
+      - "node-fatigue-surrogate/README.md L33-L36：追加 registry 条目并入 evidence-schema 脊柱"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "node-fatigue-surrogate/README.md L33-L36：追加 registry 条目，字段对齐 evidence-schema: schemas/evidence-record，可直接并入 registry/incompleteness-breakpoints.json（是否已并入未核验，按口径对齐登记）"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "node-fatigue-surrogate/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: observer-method-gardener
+    line: garden
+    layer: tooling
+    role: "开放方法卡包（49 张方法卡）与证据边界测试；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, crosswalk]
+    evidence:
+      - "observer-method-gardener/README.md L5-L9：归档声明 + 方法卡包定位"
+      - "observer-method-gardener/README.md L113：证据记录格式见 evidence-schema"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "observer-method-gardener/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: onefact
+    line: ai
+    layer: tooling
+    role: "API 契约单一事实源：同源编译 SDK/测试/changelog，semver 门禁，可复现胶囊"
+    status: verified
+    archived: false
+    relation_type: [depends_on]
+    evidence:
+      - "onefact/README.md L30、L198、L205、L228：snapshot 复用 ai-capsule 内核；胶囊功能需 ai-capsule"
+      - "onefact/action.yml：CI 入口"
+    upstream:
+      - repo: ai-capsule
+        type: depends_on
+        status: verified
+        evidence: "onefact/README.md L30、L198：snapshot 复用 ai-capsule 内核；L205：PYTHONPATH=/path/to/ai-capsule python -m capsule.cli replay；L228：胶囊功能需 ai-capsule 内核"
+    downstream: []
+  - id: petro-bio-platform
+    line: petro
+    layer: vertical
+    role: "糖/呋喃/油脂平台分子 PLA/PHA/FDCA/HMF 基准"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-bio-platform 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream: []
+  - id: petro-co2-utilization
+    line: petro
+    layer: vertical
+    role: "CO2→甲醇/C2+ 醇/烯烃 开放数据 + 统一测试标准 + TEA"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-co2-utilization 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+      - repo: petro-saf
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+  - id: petro-crosswalk
+    line: petro
+    layer: portal
+    role: "P 系跨线连接层：六轴×多平台×产品映射 + SID-F* 失效模式表"
+    status: unverified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射 / 数据流映射 P1-P5 / 分工矩阵"
+      - "petro-crosswalk/README.md「关联」：garden-crosswalk（母法）· petro-registry"
+    upstream:
+      - repo: garden-crosswalk
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/README.md「关联」：garden-crosswalk（母法）；docs/跨线映射表.md 四：与 garden-crosswalk 同构，可被集成测试验证"
+      - repo: petro-co2-utilization
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：co2-util 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-dac-cu
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：dac-cu 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-geothermal
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射：geothermal 出现在来源→去向行"
+      - repo: petro-green-h2-nh3
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射：green-h2-nh3 出现在来源→去向行"
+      - repo: petro-lignin-aromatics
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：lignin-arom 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-mda
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：mda 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-mes-photosynthesis
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：mes-photo 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-metal-fuel
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：metal-fuel 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-plastic-recycling
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：plastic-recy 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-ptx-modeling
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：ptx-model 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
+      - repo: petro-registry
+        type: crosswalk
+        status: unverified
+        evidence: "petro-crosswalk/README.md「关联」：petro-registry——方向未核验"
+      - repo: petro-saf
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射：saf 出现在来源→去向行"
+      - repo: petro-templates
+        type: crosswalk
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 三、分工矩阵：petro-templates「能源化工域证据/失效模板｜全 P 系骨架源」"
+    downstream: []
+  - id: petro-dac-cu
+    line: petro
+    layer: vertical
+    role: "DAC→燃料/化学品（DACCU）真实产业链 + 成本模型"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-dac-cu 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P5：dac-cu,mes-photo → ptx-model（锁定难减排）"
+  - id: petro-geothermal
+    line: petro
+    layer: vertical
+    role: "地热梯级利用/EGS 工程基准 + 选址判据"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-geothermal 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P4：geothermal,metal-fuel → ptx-model（无碳供能核算）"
+  - id: petro-green-h2-nh3
+    line: petro
+    layer: vertical
+    role: "绿氢/绿氨 产业基准 + 可复用核算（复用为主）"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-green-h2-nh3 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+      - repo: petro-saf
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+  - id: petro-index
+    line: petro
+    layer: template
+    role: "P 系全线索目录（从 petro-registry/data/repos.csv 自动生成）"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "petro-index/gen_index.py L3：SRC = ../petro-registry/data/repos.csv"
+      - "petro-index/README.md「一句话」「关联」"
+    upstream:
+      - repo: petro-registry
+        type: consumes
+        status: verified
+        evidence: "petro-index/gen_index.py L3：SRC = os.path.join(os.path.dirname(__file__), \"..\", \"petro-registry\", \"data\", \"repos.csv\")；README「一句话」：从 petro-registry/repos.csv 自动生成"
+      - repo: garden-index
+        type: crosswalk
+        status: verified
+        evidence: "petro-index/gen_index.py L1：从 repos.csv 生成 P 系目录（确定性，仿 garden-index）；README「关联」：garden-index（母法）"
+    downstream: []
+  - id: petro-lignin-aromatics
+    line: petro
+    layer: vertical
+    role: "木质素→BTX/酚/PTA 解聚催化剂 + 单体分离基准 + TEA（产业空白）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-lignin-aromatics 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream: []
+  - id: petro-mda
+    line: petro
+    layer: vertical
+    role: "甲烷无氧芳构化 催化剂连续再生 + 动力学/寿命数据集"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-mda 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+      - repo: petro-saf
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径）"
+  - id: petro-mes-photosynthesis
+    line: petro
+    layer: vertical
+    role: "微生物电合成/人工光合 放大工程 + 电子-碳速率基准"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-mes-photosynthesis 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P5：dac-cu,mes-photo → ptx-model（锁定难减排）"
+  - id: petro-metal-fuel
+    line: petro
+    layer: vertical
+    role: "金属燃料（铁/铝）闭环还原低碳工艺 + LCA/TEA"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-metal-fuel 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-ptx-modeling
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P4：geothermal,metal-fuel → ptx-model（无碳供能核算）"
+  - id: petro-plastic-recycling
+    line: petro
+    layer: vertical
+    role: "废塑料热解油集中提质 + 质量规格 + LCA"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-plastic-recycling 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream:
+      - repo: petro-co2-utilization
+        type: produces
+        status: verified
+        evidence: "petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P3：plastic-recy → co2-util（碳流守恒闭合）"
+  - id: petro-ptx-modeling
+    line: petro
+    layer: vertical
+    role: "Power-to-X 系统级建模 + 平准成本锚 + 可证伪判据（含可复算脚手架）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: unverified
+        evidence: "petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板），但仓库树（2026-12-15 实取）无 templates/ 目录，fork 关系未核验"
+    downstream: []
+  - id: petro-registry
+    line: petro
+    layer: portal
+    role: "P 系运营层：16 仓状态机 + 可开工判定（复用 garden-registry 列口径）"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "petro-registry/README.md「一句话」「关联」：复用 garden-registry 列口径；关联 garden-registry（母法）· petro-index"
+      - "petro-registry/data/repos.csv：name,tier,kind,axis,purpose,state,…,out_links,in_links"
+    upstream:
+      - repo: garden-registry
+        type: crosswalk
+        status: verified
+        evidence: "petro-registry/README.md「一句话」「关联」：复用 garden-registry 列口径；关联 garden-registry（母法）；petro-registry/data/repos.csv 与 garden-registry/data/repos.csv 共用 out_links/in_links 等列口径（两仓均无代码，无运行期读取）"
+    downstream: []
+  - id: petro-saf
+    line: petro
+    layer: vertical
+    role: "可持续航空燃料多路线 LCA/TEA 对比"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "petro-registry/data/repos.csv：tier/kind/axis/purpose/state 登记行"
+      - "petro-crosswalk/docs/跨线映射表.md：失效模式映射列或数据流映射行"
+    upstream:
+      - repo: petro-templates
+        type: consumes
+        status: verified
+        evidence: "petro-saf 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取）"
+    downstream: []
+  - id: petro-templates
+    line: petro
+    layer: template
+    role: "P 系能源与化工域可 fork 全套模板（五级证据 + SID-F* 失效码）"
+    status: unverified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "petro-templates/README.md「内容」「关联」：五件套 + 母法 garden-templates / 证据 evidence-schema / 登记 petro-registry"
+      - "petro-templates 仓库树：templates/energy-chemicals/ 六文件"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: unverified
+        evidence: "petro-templates/README.md「关联」：证据 evidence-schema；templates/energy-chemicals/example.evidence.json 为证据夹具——未核验与 evidence-schema 规范字段的对应"
+      - repo: garden-templates
+        type: crosswalk
+        status: unverified
+        evidence: "petro-templates/README.md「关联」：母法 garden-templates；「一句话」：garden 第 5 领域「能源与化工」——但 garden-templates 仓库树（2026-12-15 实取）无 templates/ 目录，母法内容未核验"
+      - repo: petro-registry
+        type: crosswalk
+        status: unverified
+        evidence: "petro-templates/README.md「关联」：登记 petro-registry——方向未核验"
+    downstream: []
+  - id: PFE
+    line: sylva
+    layer: foundation
+    role: "精密拟合工程（代理模型工程方法论），TOE-SYLVA 的工程应用主线；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into, consumes, crosswalk]
+    evidence:
+      - "PFE/README.md L5-L11：归档声明 + 与 TOE-SYLVA 的关系"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "PFE/README.md L11：SYLVA 是学术总纲（严格形式化），PFE 是工程应用（数值验证与工程部署）；yimeng2026/README.md L237：PFE 的 sylva-release/ 只读引用 TOE-SYLVA"
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream:
+      - repo: garden-registry
+        type: archived_into
+        status: unverified
+        evidence: "PFE/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+  - id: product-forge
+    line: forge
+    layer: vertical
+    role: "AI 产物→可验证可交付产品的通用平台（monorepo：core + 17 个行业 vertical）"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "product-forge/README.md L12-L14：17 个行业垂直 +「设计思路借鉴 ai-revit-refactored，代码为独立实现」"
+      - "product-forge/pyproject.toml：forge CLI 入口"
+    upstream:
+      - repo: ai-revit-refactored
+        type: crosswalk
+        status: verified
+        evidence: "product-forge/README.md L14：设计思路借鉴了 ai-revit-refactored 的「单一几何真相」和「证据门禁」，代码为独立实现"
+    downstream: []
+  - id: ria-instruments
+    line: audit
+    layer: tooling
+    role: "RIA 审计复算脚本：产出已发布数字的生成器（generate-don't-author）"
+    status: verified
+    archived: false
+    relation_type: [consumes, produces]
+    evidence:
+      - "ria-instruments/README.md L40：被审对象 TOE-SYLVA @ dfc8b037…"
+      - "ria-instruments/README.md L87-L88：关联项目「复算脚本服务对象」"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "ria-instruments/README.md L40：被审对象 yimeng2026/TOE-SYLVA @ dfc8b037475d0487c2966b3afd03f0c473cb9f10；ria-instruments/instruments/toe_sylva_markers.py"
+    downstream:
+      - repo: evidence-schema
+        type: produces
+        status: verified
+        evidence: "ria-instruments/README.md L87：关联项目「evidence-schema | 复算脚本服务对象」；仓库描述：产出 evidence-schema 中每个已发布数字的生成器"
+      - repo: garden-meta-audit
+        type: produces
+        status: verified
+        evidence: "ria-instruments/README.md L88：关联项目「garden-meta-audit | 复算脚本服务对象」；garden-index/docs/dependency-graph.md L92：RI -.-> K4（审计关系）"
+  - id: ria-lint
+    line: audit
+    layer: tooling
+    role: "L0 锚点图谱的只读 pip 查询工具 + 判据 lint（CLI + Python API）"
+    status: verified
+    archived: false
+    relation_type: [mirror]
+    evidence:
+      - "ria-lint/README.md L10：Authoritative graph = materials-ria-audit/registry/anchors.json"
+      - "ria-lint/scripts/sync_anchor.py L21-L24、L38、L46：派生镜像与「勿手改」声明"
+    upstream:
+      - repo: materials-ria-audit
+        type: mirror
+        status: verified
+        evidence: "ria-lint/scripts/sync_anchor.py L21-L24：RAW = materials-ria-audit/main/registry/anchors.json 与 criteria.json；L38 mirror_of；L46「派生镜像，勿手改。权威源 materials-ria-audit」"
+    downstream: []
+  - id: scale-origination-killtest
+    line: sylva
+    layer: foundation
+    role: "窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W「涌现推导」判成拟合"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "scale-origination-killtest/README.md L73：关联项目「framework/09 窄可证伪 pilot」"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "scale-origination-killtest/README.md L73：关联项目「framework/09 窄可证伪 pilot」；仓库描述：把 TOE-SYLVA framework/09 的 M_W「涌现推导」判成拟合"
+    downstream: []
+  - id: score-universal-ir
+    line: music
+    layer: vertical
+    role: "通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接（音乐线引擎）"
+    status: verified
+    archived: false
+    relation_type: [produces]
+    evidence:
+      - "score-universal-ir/README.md L35：配套仓库 bloom-scores（本仓 compositions/*.py 的产出仓）· seam-audit"
+      - "score-universal-ir/README.md L1147：garden-openbim-adapter 同构先例应用"
+    upstream: []
+    downstream:
+      - repo: bloom-scores
+        type: produces
+        status: verified
+        evidence: "score-universal-ir/README.md L35：bloom-scores（十四套件工程源，本仓 compositions/*.py 的产出仓）；bloom-scores/README.md L61：本库套件由 score-universal-ir 的 compositions/*.py 生成，report.json 即该 IR 校验器的构建报告"
+  - id: seam-audit
+    line: audit
+    layer: tooling
+    role: "通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据"
+    status: verified
+    archived: false
+    relation_type: [consumes, depends_on]
+    evidence:
+      - "seam-audit/README.md L9-L14：源自 Score Universal IR 的气口工程并泛化"
+      - "seam-audit/README.md L98：可选依赖 ai-capsule"
+    upstream:
+      - repo: score-universal-ir
+        type: consumes
+        status: verified
+        evidence: "seam-audit/README.md L9-L14：源自 Score Universal IR 的气口工程并泛化到一切分块产物；L33：默认参数与 ScoreIR 对齐（gap_min=4 / jump_max=0.60）；L144：单元测试覆盖「参数对齐 ScoreIR」；score-universal-ir/README.md L35：seam-audit 把本仓 phrase_continuation 判据泛化"
+      - repo: ai-capsule
+        type: depends_on
+        status: verified
+        evidence: "seam-audit/README.md L98：再把审计封进 ai-capsule（可选依赖）；seam-audit/requirements-dev.txt：capsule_bridge 对 ai-capsule 的依赖是惰性可选的"
+    downstream: []
+  - id: sylva-cnf-theory
+    line: sylva
+    layer: foundation
+    role: "从 TOE-SYLVA/framework/ 拆出的 CNF/质空论思辨 corpus（启发层，非已证）；已归档只读"
+    status: verified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "sylva-cnf-theory/README.md L5-L11：归档声明 +「从 TOE-SYLVA/framework/ 拆出」"
+      - "TOE-SYLVA 仓库树（2026-12-15 实取）仍含 framework/"
+    upstream: []
+    downstream:
+      - repo: TOE-SYLVA
+        type: archived_into
+        status: verified
+        evidence: "sylva-cnf-theory/README.md L9-L11：从 TOE-SYLVA/framework/ 拆出；TOE-SYLVA 仓库树（2026-12-15 实取）仍含 framework/；yimeng2026/README.md L35：拆分冷存"
+  - id: sylva-compile-baseline
+    line: sylva
+    layer: foundation
+    role: "TOE-SYLVA Lean 语料的机器可验证编译基线（依赖墙 / 空文件普查）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "sylva-compile-baseline/README.md：Machine-verifiable compile baseline for the TOE-SYLVA Lean corpus"
+      - "TOE-SYLVA/README.md L172：关联项目「可编译基线」"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "sylva-compile-baseline/README.md：Machine-verifiable compile baseline for the TOE-SYLVA Lean corpus；TOE-SYLVA/README.md L172：关联项目「可编译基线」"
+    downstream: []
+  - id: sylva-ctia
+    line: audit
+    layer: tooling
+    role: "CTIA：临床试验完整性可证伪审计（混杂控制 / 基率意识）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "sylva-ctia/README.md L95-L96：关联项目「TOE-SYLVA 母工程」「evidence-schema 证据格式」"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "sylva-ctia/README.md L96：关联项目「evidence-schema | 证据格式」"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: unverified
+        evidence: "sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+    downstream: []
+  - id: sylva-papers
+    line: sylva
+    layer: foundation
+    role: "从 TOE-SYLVA 拆出的论文/投稿/审计 corpus 与 papers↔Lean 血缘登记；已归档只读"
+    status: verified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "sylva-papers/README.md L5-L11：归档声明 +「从 TOE-SYLVA 拆出的论文/投稿/审计 corpus」"
+      - "TOE-SYLVA 仓库树（2026-12-15 实取）仍含 papers/、sylva_papers/、academic/"
+    upstream: []
+    downstream:
+      - repo: TOE-SYLVA
+        type: archived_into
+        status: verified
+        evidence: "sylva-papers/README.md L9-L11：从 TOE-SYLVA 拆出的论文/投稿/审计 corpus；TOE-SYLVA 仓库树（2026-12-15 实取）仍含 papers/、sylva_papers/、academic/；yimeng2026/README.md L35：拆分冷存"
+  - id: sylva-proven-corpus
+    line: sylva
+    layer: foundation
+    role: "TOE-SYLVA 拆出的 28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "sylva-proven-corpus/README.md L5-L14：归档声明 +「抽取源：TOE-SYLVA @ e643b86」"
+      - "TOE-SYLVA 仓库树（2026-12-15 实取，26609 条目未截断）不含 SYLVA_Proven* 文件"
+    upstream: []
+    downstream:
+      - repo: TOE-SYLVA
+        type: archived_into
+        status: unverified
+        evidence: "sylva-proven-corpus/README.md L11-L14：抽取源 TOE-SYLVA @ e643b86（git read-tree + orphan 单提交）；TOE-SYLVA 当前树无 SYLVA_Proven* 文件，承接关系未核验"
+  - id: sylva-sfra
+    line: audit
+    layer: tooling
+    role: "SFRA：统计取证可靠性审计（GRIM / statcheck 类判定器）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: TOE-SYLVA
+        type: consumes
+        status: unverified
+        evidence: "sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+    downstream: []
+  - id: sylva-sva
+    line: audit
+    layer: tooling
+    role: "SVA：剪接变异预测器第三方可证伪审计（基率 / 阈值 ascertainment）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "sylva-sva/README.md L44-L45：关联项目「TOE-SYLVA 母工程」「evidence-schema 证据格式」"
+      - "sylva-sva 仓库树含 sva_audit.py（2026-12-15 实取）"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "sylva-sva/README.md L45：关联项目「evidence-schema | 证据格式」"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: unverified
+        evidence: "sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+    downstream: []
+  - id: sylva-vea
+    line: audit
+    layer: tooling
+    role: "VEA：变异效应预测器第三方可证伪审计（ProteinGym 等）"
+    status: unverified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "sylva-vea/README.md L41-L42：关联项目「TOE-SYLVA 母工程」「evidence-schema 证据格式」"
+      - "sylva-vea 仓库树含 vea_audit.py（2026-12-15 实取）"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "sylva-vea/README.md L42：关联项目「evidence-schema | 证据格式」"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: unverified
+        evidence: "sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+    downstream: []
+  - id: TOE-SYLVA
+    line: sylva
+    layer: foundation
+    role: "形式化地基：Lean 4 + 固定 mathlib 的可审查数学物理与形式化研究工程（禁 sorry / 禁 axiom 的硬规则落在此仓）"
+    status: unverified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "TOE-SYLVA/README.md L1-L16：自述定位与「关联项目」表"
+      - "yimeng2026/README.md L56：L0 形式源头（工程仓不可改写）"
+    upstream:
+      - repo: evidence-schema
+        type: crosswalk
+        status: unverified
+        evidence: "TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+    downstream: []
+  - id: toe-verification
+    line: sylva
+    layer: foundation
+    role: "TOE-SYLVA 拆出的验证工具集（证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证）；已归档只读"
+    status: unverified
+    archived: true
+    relation_type: [archived_into]
+    evidence:
+      - "toe-verification/README.md L5-L9：归档声明 +「TOE-SYLVA 拆分出的工具集」"
+      - "yimeng2026/README.md L35：拆分冷存"
+    upstream: []
+    downstream:
+      - repo: TOE-SYLVA
+        type: archived_into
+        status: unverified
+        evidence: "toe-verification/README.md L9：TOE-SYLVA 拆分出的工具集（scripts/verification/…）；但 TOE-SYLVA 仓库树（2026-12-15 实取）无 scripts/verification，内容承接未核验"
+  - id: urban-rural-cluster-sim
+    line: urban
+    layer: vertical
+    role: "城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "urban-rural-cluster-sim/README.md L58-L62：关联项目表"
+      - "GitHub 仓库描述（2026-12-15 实取）"
+    upstream:
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "urban-rural-cluster-sim/README.md L58：关联项目「evidence-schema | 阈值标定与证据格式（prox 150→50、逐年 access 分位）」"
+      - repo: garden-null-registry
+        type: consumes
+        status: verified
+        evidence: "urban-rural-cluster-sim/README.md L61：关联项目「garden-null-registry | 距离-收缩 null 登记（§近城）」"
+      - repo: garden-simulator
+        type: consumes
+        status: verified
+        evidence: "urban-rural-cluster-sim/README.md L59：关联项目「garden-simulator | 模型/仿真引擎来源」；garden-simulator/README.md L69：urban-rural-cluster-sim 为「首个应用模型」"
+      - repo: garden-registry
+        type: crosswalk
+        status: verified
+        evidence: "urban-rural-cluster-sim/README.md L60：关联项目「garden-registry | 运营登记与开工判定」（登记口径对齐，无产物消费）"
+    downstream: []
+  - id: yimeng2026
+    line: portal
+    layer: portal
+    role: "组织门户：四条线导航、全景地图、全仓索引（由 tools/build_index.py 生成）与在线入口"
+    status: verified
+    archived: false
+    relation_type: [crosswalk]
+    evidence:
+      - "yimeng2026/README.md L22-L25、L56-L58：30 秒导航与层级/枢纽说明"
+      - "yimeng2026/tools/build_index.py：按 GROUPS 固定分组重写「全仓索引」表"
+    upstream:
+      - repo: garden-index
+        type: crosswalk
+        status: verified
+        evidence: "yimeng2026/README.md L88 与 garden-index/README.md：门户「全仓索引」与花园「全花园目录」为两套同源目录（均由 GitHub API 生成，收录口径不同）"
+      - repo: garden-registry
+        type: crosswalk
+        status: verified
+        evidence: "yimeng2026/README.md L89、L238：门户登记 garden-registry 为运营登记入口；归档仓以 garden-registry 为最新有效版本指针"
+    downstream: []
+  - id: yimeng2026.github.io
+    line: portal
+    layer: portal
+    role: "GitHub Pages 跳转站：index.html 重定向到 urban-rural-cluster-sim（不含独立内容）"
+    status: verified
+    archived: false
+    relation_type: [publishes]
+    evidence:
+      - "yimeng2026.github.io/README.md L6-L7：index.html 将访问重定向到 urban-rural-cluster-sim"
+      - "GitHub 仓库描述（2026-12-15 实取）：Redirect to urban-rural-cluster-sim"
+    upstream: []
+    downstream:
+      - repo: urban-rural-cluster-sim
+        type: publishes
+        status: verified
+        evidence: "yimeng2026.github.io/README.md L6-L7：index.html 将访问重定向到 urban-rural-cluster-sim；仓库描述：Redirect to urban-rural-cluster-sim"
