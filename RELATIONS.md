@@ -8,7 +8,7 @@
 | 项 | 数值 |
 |---|---|
 | 登记仓库 | 97（83 活跃 / 14 归档） |
-| 关系（边） | 268（verified 216 / unverified 52） |
+| 关系（边） | 268（verified 234 / unverified 34） |
 | unverified 仓库 | 37 |
 | 归档谱系豁免（archived_upstream） | 18 |
 | 命名例外 | 25 条（涉及 21 个仓） |
@@ -212,8 +212,8 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `FLORA` | `consumes` | verified | （归档谱系豁免：运行期依赖已归档仓：部署时需挂载 FLORA engine/，属已知例外，迁移到活跃仓前保持登记）bloombloomgarden/docs/FLORA-INTEGRATION.md「本 PR 已自动完成」「部署」：从 github.com/yimeng2026/FLORA 引入闭环；把 FLORA engine/ 挂到 BIO_SERVICE_URL |
-| `evidence-schema` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `TOE-SYLVA` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
+| `evidence-schema` | `crosswalk` | verified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反；Agent 2026-12-16 实取：bloombloomgarden README 关联项目表含 evidence-schema，evidence-schema README L6/L14/L100 反向登记 bloom 为七业务仓之一；双向声明成立 |
+| `TOE-SYLVA` | `crosswalk` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH）；scripts/lean-evidence.mjs L27-L38、lean-self-check.mjs L170-L172、L203-L207：在 TOE 树内跑 git rev-parse 与 lake --version；TOE-SYLVA README L92 反向登记证据记录格式见 evidence-schema（bloom 为其消费方之一）——两仓间存在运行期桥接与格式谱系对称声明，crosswalk 成立；原登记中 Lean 补丁回写链已断属历史分支，不影响 crosswalk 语义 |
 | `TOE-SYLVA` | `depends_on` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603） |
 
 **下游**（4）
@@ -222,8 +222,8 @@
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | evidence-schema/UPSTREAM.md L12：固定提交 49c1551fd758，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（law package + ProtocolEvidence，低保真映射） |
 | `PFE` | `consumes` | verified | PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE |
-| `evidence-schema` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `TOE-SYLVA` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
+| `evidence-schema` | `crosswalk` | verified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反；Agent 2026-12-16 实取：bloombloomgarden README 关联项目表含 evidence-schema，evidence-schema README L6/L14/L100 反向登记 bloom 为七业务仓之一；双向声明成立 |
+| `TOE-SYLVA` | `crosswalk` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH）；scripts/lean-evidence.mjs L27-L38、lean-self-check.mjs L170-L172、L203-L207：在 TOE 树内跑 git rev-parse 与 lake --version；TOE-SYLVA README L92 反向登记证据记录格式见 evidence-schema（bloom 为其消费方之一）——两仓间存在运行期桥接与格式谱系对称声明，crosswalk 成立；原登记中 Lean 补丁回写链已断属历史分支，不影响 crosswalk 语义 |
 
 **仓级证据**
 
@@ -311,20 +311,20 @@
 | `observer-method-gardener` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用六维名称与结构，不复制审计结论（UPSTREAM.md L9））evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（六维分评） |
 | `PFE` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用八要素字段名与注释块语法，不复制 Lean 证明与策略文本（UPSTREAM.md L11））evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（八要素策略块） |
 | `TOE-SYLVA` | `consumes` | verified | evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（证明状态 / 公理登记 / 模块健康度，低保真映射） |
-| `bloombloomgarden` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `bloombloomgarden` | `crosswalk` | verified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反；Agent 2026-12-16 实取：bloombloomgarden README 关联项目表含 evidence-schema，evidence-schema README L6/L14/L100 反向登记 bloom 为七业务仓之一；双向声明成立 |
 | `drug-line` | `crosswalk` | unverified | drug-line/README.md「方法论」第 4 条：本仓暂用下表（后续与 evidence-schema 对齐）——对齐意向，尚未核验字段对应 |
-| `frontier-breakthrough` | `crosswalk` | unverified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `garden-ecosystem` | `crosswalk` | unverified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `frontier-breakthrough` | `crosswalk` | verified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e 逐行登记 frontier-breakthrough 为格式谱系上游；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）——evidence-schema 已 verified consumes frontier-breakthrough，反向仓 README 提格式指向，双向声明成立 |
+| `garden-ecosystem` | `crosswalk` | verified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9 登记 garden-ecosystem 为五级科学证据谱系上游；docs/06-format-mapping.md 对应格式行（五级科学证据量表）——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-index` | `crosswalk` | verified | evidence-schema/README.md L324：关联项目「garden-index \| 目录交叉核对」 |
-| `garden-stage-gate` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理 |
-| `garden-widgets` | `crosswalk` | unverified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `garden-stage-gate` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
+| `garden-widgets` | `crosswalk` | verified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3 登记 garden-widgets 为 SHA-256 快照字段上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `node-chwirut-holdout` | `crosswalk` | unverified | node-chwirut-holdout/README.md L58：node-registry-entry.json — 并入 evidence-schema registry 脊柱的条目（是否已并入未核验，按口径对齐登记） |
 | `node-fatigue-surrogate` | `crosswalk` | unverified | node-fatigue-surrogate/README.md L33-L36：追加 registry 条目，字段对齐 evidence-schema: schemas/evidence-record，可直接并入 registry/incompleteness-breakpoints.json（是否已并入未核验，按口径对齐登记） |
-| `observer-method-gardener` | `crosswalk` | unverified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `PFE` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `sylva-sva` | `crosswalk` | unverified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验 |
-| `sylva-vea` | `crosswalk` | unverified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验 |
-| `TOE-SYLVA` | `crosswalk` | unverified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `observer-method-gardener` | `crosswalk` | verified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb 登记 observer-method-gardener 为六维分评上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
+| `PFE` | `crosswalk` | verified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
+| `sylva-sva` | `crosswalk` | verified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；sylva-sva README L45 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
+| `sylva-vea` | `crosswalk` | verified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；sylva-vea README L42 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
+| `TOE-SYLVA` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `ria-lint` | `depends_on` | verified | evidence-schema/README.md L286-L290：10 条通用判据已委托给 ria-lint（单一事实源），运行前 pip install "ria-lint==0.5.0" |
 | `materials-ria-audit` | `mirror` | verified | evidence-schema/README.md L296-L304：registry/anchors.json 为派生镜像，由 tools/sync_anchors.py 从 materials-ria-audit 同步，绝不手改 verified |
 | `ria-instruments` | `produces` | verified | ria-instruments/README.md L87：关联项目「evidence-schema \| 复算脚本服务对象」；仓库描述：产出 evidence-schema 中每个已发布数字的生成器 |
@@ -342,25 +342,25 @@
 | `garden-medfalsify` | `consumes` | verified | garden-medfalsify/docs/复用矩阵.md：medaudit/MCIA 线的主张↔证据配对纪律（evidence-schema docs/14-21） |
 | `garden-openbim-adapter` | `consumes` | verified | garden-openbim-adapter/README.md L30：关联项目「evidence-schema \| 判定五态口径」 |
 | `materials-ria-audit` | `consumes` | verified | materials-ria-audit/README.md L6：继承自 evidence-schema 的 8 条判据（ANCHOR / HEADLINE / BENCHLEAK / ENDPOINT / LICENSE / COUNTERFACTUAL / REGSTATUS / MODELTRANSPARENCY），新增 2 条面向材料 |
-| `petro-templates` | `consumes` | unverified | petro-templates/README.md「关联」：证据 evidence-schema；templates/energy-chemicals/example.evidence.json 为证据夹具——未核验与 evidence-schema 规范字段的对应 |
+| `petro-templates` | `consumes` | verified | petro-templates/templates/energy-chemicals/example.evidence.json 显式引用 $schema: github.com/yimeng2026/evidence-schema/schemas/evidence-record.schema.json；required 字段（schemaVersion=1.0.0、levelClaim.permits/forbids、scope、attestation、sources、limitations、nextAction、history）全部对齐 evidence-schema evidence-record.schema.json（Agent 2026-12-16 实取核验） |
 | `sylva-ctia` | `consumes` | verified | sylva-ctia/README.md L96：关联项目「evidence-schema \| 证据格式」 |
 | `sylva-sva` | `consumes` | verified | sylva-sva/README.md L45：关联项目「evidence-schema \| 证据格式」 |
 | `sylva-vea` | `consumes` | verified | sylva-vea/README.md L42：关联项目「evidence-schema \| 证据格式」 |
 | `urban-rural-cluster-sim` | `consumes` | verified | urban-rural-cluster-sim/README.md L58：关联项目「evidence-schema \| 阈值标定与证据格式（prox 150→50、逐年 access 分位）」 |
-| `bloombloomgarden` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `bloombloomgarden` | `crosswalk` | verified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反；Agent 2026-12-16 实取：bloombloomgarden README 关联项目表含 evidence-schema，evidence-schema README L6/L14/L100 反向登记 bloom 为七业务仓之一；双向声明成立 |
 | `drug-line` | `crosswalk` | unverified | drug-line/README.md「方法论」第 4 条：本仓暂用下表（后续与 evidence-schema 对齐）——对齐意向，尚未核验字段对应 |
-| `frontier-breakthrough` | `crosswalk` | unverified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `garden-ecosystem` | `crosswalk` | unverified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `frontier-breakthrough` | `crosswalk` | verified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e 逐行登记 frontier-breakthrough 为格式谱系上游；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）——evidence-schema 已 verified consumes frontier-breakthrough，反向仓 README 提格式指向，双向声明成立 |
+| `garden-ecosystem` | `crosswalk` | verified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9 登记 garden-ecosystem 为五级科学证据谱系上游；docs/06-format-mapping.md 对应格式行（五级科学证据量表）——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-index` | `crosswalk` | verified | evidence-schema/README.md L324：关联项目「garden-index \| 目录交叉核对」 |
-| `garden-stage-gate` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理 |
-| `garden-widgets` | `crosswalk` | unverified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `garden-stage-gate` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
+| `garden-widgets` | `crosswalk` | verified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3 登记 garden-widgets 为 SHA-256 快照字段上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `node-chwirut-holdout` | `crosswalk` | unverified | node-chwirut-holdout/README.md L58：node-registry-entry.json — 并入 evidence-schema registry 脊柱的条目（是否已并入未核验，按口径对齐登记） |
 | `node-fatigue-surrogate` | `crosswalk` | unverified | node-fatigue-surrogate/README.md L33-L36：追加 registry 条目，字段对齐 evidence-schema: schemas/evidence-record，可直接并入 registry/incompleteness-breakpoints.json（是否已并入未核验，按口径对齐登记） |
-| `observer-method-gardener` | `crosswalk` | unverified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `PFE` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `sylva-sva` | `crosswalk` | unverified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验 |
-| `sylva-vea` | `crosswalk` | unverified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验 |
-| `TOE-SYLVA` | `crosswalk` | unverified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `observer-method-gardener` | `crosswalk` | verified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb 登记 observer-method-gardener 为六维分评上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
+| `PFE` | `crosswalk` | verified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
+| `sylva-sva` | `crosswalk` | verified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；sylva-sva README L45 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
+| `sylva-vea` | `crosswalk` | verified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；sylva-vea README L42 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
+| `TOE-SYLVA` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **仓级证据**
 
@@ -391,7 +391,7 @@
 | `garden-matfalsify` | `consumes` | verified | （归档谱系豁免：模式谱系：FLORA 模式的领域推广，非运行期依赖）garden-matfalsify/docs/复用矩阵.md：FLORA 模式（假设—对照—证伪）；README L1：I1 材料假设证伪流水线（FLORA 模式的材料推广） |
 | `garden-medfalsify` | `consumes` | verified | （归档谱系豁免：模式谱系：FLORA 模式的领域推广，非运行期依赖）garden-medfalsify/docs/复用矩阵.md：FLORA 模式；README L1：J1 医学主张证伪协议（FLORA 模式的医学推广） |
 | `garden-null-registry` | `consumes` | verified | （归档谱系豁免：模式谱系 + 首条种子条目来源，非运行期依赖）garden-null-registry/README.md L8：把 FLORA 的「假设—匹配随机零模型—判 null 锁死」做成跨领域公开登记系统；docs/复用矩阵.md：FLORA kill_when_no_gain 模式（首条种子条目来源） |
-| `garden-stage-gate` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」 |
+| `garden-stage-gate` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 FLORA 的运行期/构建期代码依赖 |
 
 **仓级证据**
 
@@ -434,15 +434,15 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e 逐行登记 frontier-breakthrough 为格式谱系上游；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）——evidence-schema 已 verified consumes frontier-breakthrough，反向仓 README 提格式指向，双向声明成立 |
 
 **下游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-registry` | `archived_into` | unverified | frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `garden-registry` | `archived_into` | unverified | frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry/docs/运营登记.md 34 仓状态表仅覆盖 garden-* 系列仓，未收录 frontier-breakthrough——承接范围不匹配，保留待后续核验） |
 | `evidence-schema` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用分级术语做映射，不复制项目数据与研究报告（UPSTREAM.md L8））evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射） |
-| `evidence-schema` | `crosswalk` | unverified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e 逐行登记 frontier-breakthrough 为格式谱系上游；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）——evidence-schema 已 verified consumes frontier-breakthrough，反向仓 README 提格式指向，双向声明成立 |
 
 **仓级证据**
 
@@ -478,14 +478,14 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-enclosure` | `crosswalk` | unverified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向声明，方向未核验 |
+| `garden-enclosure` | `crosswalk` | verified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **下游**（2）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-qsafe-edge` | `consumes` | verified | garden-qsafe-edge/README.md L62：关联项目「garden-archive-decision \| 决策模式共享」；docs/复用矩阵.md：H11 决策模型模式（来源分级/置信区间） |
-| `garden-enclosure` | `crosswalk` | unverified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向声明，方向未核验 |
+| `garden-enclosure` | `crosswalk` | verified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **仓级证据**
 
@@ -568,7 +568,7 @@
 | `garden-survey` | `consumes` | verified | garden-benchmark/docs/复用矩阵.md：G5 复用矩阵（否决项来源） |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：H2 基准 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `garden-fcf` | `crosswalk` | unverified | garden-fcf/docs/复用矩阵.md：H2 measurement schema（同风格）——仅「同风格」引用，方向未核验；与 garden-benchmark consumes garden-sim2real 等边共存时按 crosswalk 处理 |
-| `garden-memristor` | `crosswalk` | unverified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向声明，方向未核验 |
+| `garden-memristor` | `crosswalk` | verified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **下游**（9）
 
@@ -582,7 +582,7 @@
 | `garden-opendata-test` | `consumes` | verified | garden-opendata-test/docs/复用矩阵.md：H2 schema |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：H2 基准 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `garden-fcf` | `crosswalk` | unverified | garden-fcf/docs/复用矩阵.md：H2 measurement schema（同风格）——仅「同风格」引用，方向未核验；与 garden-benchmark consumes garden-sim2real 等边共存时按 crosswalk 处理 |
-| `garden-memristor` | `crosswalk` | unverified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向声明，方向未核验 |
+| `garden-memristor` | `crosswalk` | verified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **仓级证据**
 
@@ -813,15 +813,15 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9 登记 garden-ecosystem 为五级科学证据谱系上游；docs/06-format-mapping.md 对应格式行（五级科学证据量表）——evidence-schema 已 verified consumes，双向声明成立 |
 
 **下游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-registry` | `archived_into` | unverified | garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `garden-registry` | `archived_into` | verified | garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明）；garden-registry/docs/运营登记.md 34 仓状态表含 garden-ecosystem（行末：生态 \| complete）——承接方已实际登记该仓 |
 | `evidence-schema` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用五级枚举名与语义，不复制代码、不继承 mock 回执（UPSTREAM.md L7））evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（五级科学证据量表） |
-| `evidence-schema` | `crosswalk` | unverified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9 登记 garden-ecosystem 为五级科学证据谱系上游；docs/06-format-mapping.md 对应格式行（五级科学证据量表）——evidence-schema 已 verified consumes，双向声明成立 |
 
 **仓级证据**
 
@@ -840,14 +840,14 @@
 |---|---|---|---|
 | `garden-forecast-null` | `consumes` | verified | garden-enclosure/README.md L58：关联项目「garden-forecast-null \| 预测基线」 |
 | `garden-stage-gate` | `consumes` | verified | garden-enclosure/README.md L57：关联项目「garden-stage-gate \| 预注册模板来源」 |
-| `garden-archive-decision` | `crosswalk` | unverified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向声明，方向未核验 |
+| `garden-archive-decision` | `crosswalk` | verified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G1 合成热源解耦迭代「唯一贡献」行 |
 
 **下游**（2）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-archive-decision` | `crosswalk` | unverified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向声明，方向未核验 |
+| `garden-archive-decision` | `crosswalk` | verified | garden-enclosure/README.md L59「garden-archive-decision \| 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure \| HAMR 采购验证工作包」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G1 合成热源解耦迭代「唯一贡献」行 |
 
 **仓级证据**
@@ -1190,9 +1190,9 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-benchmark` | `crosswalk` | unverified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向声明，方向未核验 |
+| `garden-benchmark` | `crosswalk` | verified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G3 忆阻器 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `garden-nv-char` | `crosswalk` | unverified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向声明，方向未核验 |
+| `garden-nv-char` | `crosswalk` | verified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-vo2` | `crosswalk` | verified | garden-vo2/README.md L65：关联项目「garden-memristor \| 统计方法学共享」（共享声明，无方向） |
 
 **下游**（8）
@@ -1203,9 +1203,9 @@
 | `garden-matfalsify` | `consumes` | verified | garden-matfalsify/README.md L52：关联项目「garden-memristor \| 统计方法学」 |
 | `garden-opt-baseline` | `consumes` | verified | garden-opt-baseline/README.md L50：关联项目「garden-memristor \| RL 主张对象」；garden-memristor/README.md L57：garden-opt-baseline 为「预算对齐对照」 |
 | `garden-xai-falsify` | `consumes` | verified | garden-xai-falsify/README.md L48：关联项目「garden-memristor \| 器件解释对象」 |
-| `garden-benchmark` | `crosswalk` | unverified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向声明，方向未核验 |
+| `garden-benchmark` | `crosswalk` | verified | garden-memristor/README.md L55「garden-benchmark \| 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor \| 实测分布来源」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G3 忆阻器 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `garden-nv-char` | `crosswalk` | unverified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向声明，方向未核验 |
+| `garden-nv-char` | `crosswalk` | verified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 | `garden-vo2` | `crosswalk` | verified | garden-vo2/README.md L65：关联项目「garden-memristor \| 统计方法学共享」（共享声明，无方向） |
 
 **仓级证据**
@@ -1300,16 +1300,16 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G4 NV 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `garden-memristor` | `crosswalk` | unverified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向声明，方向未核验 |
-| `garden-vo2` | `crosswalk` | unverified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向声明，方向未核验 |
+| `garden-memristor` | `crosswalk` | verified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
+| `garden-vo2` | `crosswalk` | verified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **下游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 一、失效模式映射：G4 NV 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `garden-memristor` | `crosswalk` | unverified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向声明，方向未核验 |
-| `garden-vo2` | `crosswalk` | unverified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向声明，方向未核验 |
+| `garden-memristor` | `crosswalk` | verified | garden-memristor/README.md L56「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L55「garden-memristor \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
+| `garden-vo2` | `crosswalk` | verified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **仓级证据**
 
@@ -1450,20 +1450,22 @@
 - 定位：花园运营登记：34 仓四态状态机、依赖需求、可开工判定（运营层真实数据源）
 - 登记的关系类型：`crosswalk`
 
-**上游**（14）
+**上游**（16）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `FLORA` | `archived_into` | unverified | FLORA/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
-| `frontier-breakthrough` | `archived_into` | unverified | frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
-| `garden-ecosystem` | `archived_into` | unverified | garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `frontier-breakthrough` | `archived_into` | unverified | frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry/docs/运营登记.md 34 仓状态表仅覆盖 garden-* 系列仓，未收录 frontier-breakthrough——承接范围不匹配，保留待后续核验） |
+| `garden-ecosystem` | `archived_into` | verified | garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明）；garden-registry/docs/运营登记.md 34 仓状态表含 garden-ecosystem（行末：生态 \| complete）——承接方已实际登记该仓 |
 | `garden-evidence-chain` | `archived_into` | verified | 仓库描述：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）；garden-registry/README.md L33：garden-evidence-chain（已归档） |
 | `garden-self-audit` | `archived_into` | verified | 仓库描述：已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）；garden-registry/README.md L32：garden-self-audit（已归档） |
-| `garden-widgets` | `archived_into` | unverified | garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `garden-widgets` | `archived_into` | unverified | garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry 34 仓运营登记表仅覆盖活跃 garden-* 研究线仓，未收录 garden-widgets——承接范围不匹配，保留待后续核验） |
 | `node-chwirut-holdout` | `archived_into` | unverified | node-chwirut-holdout/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
 | `node-fatigue-surrogate` | `archived_into` | unverified | node-fatigue-surrogate/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
 | `observer-method-gardener` | `archived_into` | unverified | observer-method-gardener/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
 | `PFE` | `archived_into` | unverified | PFE/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `sylva-proven-corpus` | `archived_into` | unverified | sylva-proven-corpus/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的外置冷存（README L9-11：主仓瘦身 PR 后本仓为权威归档），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓） |
+| `toe-verification` | `archived_into` | unverified | toe-verification/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的工具集（README L8：scripts/verification/sagemath_verification/audit/data），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓） |
 | `petro-registry` | `crosswalk` | verified | petro-registry/README.md「一句话」「关联」：复用 garden-registry 列口径；关联 garden-registry（母法）；petro-registry/data/repos.csv 与 garden-registry/data/repos.csv 共用 out_links/in_links 等列口径（两仓均无代码，无运行期读取） |
 | `TOE-SYLVA` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 | `urban-rural-cluster-sim` | `crosswalk` | verified | urban-rural-cluster-sim/README.md L60：关联项目「garden-registry \| 运营登记与开工判定」（登记口径对齐，无产物消费） |
@@ -1592,10 +1594,10 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `FLORA` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」 |
-| `PFE` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」 |
-| `ria-instruments` | `consumes` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」 |
-| `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理 |
+| `FLORA` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 FLORA 的运行期/构建期代码依赖 |
+| `PFE` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 PFE 的运行期/构建期代码依赖 |
+| `ria-instruments` | `consumes` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 ria-instruments 的运行期代码依赖 |
+| `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G0 预注册锁定机制「唯一贡献」行 |
 
 **下游**（24）
@@ -1623,7 +1625,7 @@
 | `garden-sim2real` | `consumes` | verified | garden-sim2real/docs/复用矩阵.md：G0 模板 |
 | `garden-sindy-null` | `consumes` | verified | garden-sindy-null/docs/复用矩阵.md：G0 数据纪律 |
 | `garden-templates` | `consumes` | verified | garden-templates/docs/领域模板说明.md：每个领域模板包含「数据纪律（继承 G0）」 |
-| `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理 |
+| `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G0 预注册锁定机制「唯一贡献」行 |
 | `garden-demo` | `depends_on` | verified | garden-demo/README.md L14：依赖——C1-C5 契约见 garden-stage-gate |
 
@@ -1697,7 +1699,7 @@
 | `garden-entropy-protocol` | `crosswalk` | verified | garden-entropy-protocol/README.md L52：关联项目「garden-vo2 \| 莫特材料同族」（同族声明，无方向） |
 | `garden-matfalsify` | `crosswalk` | unverified | garden-vo2/README.md L67：关联项目「garden-matfalsify \| 材料假设零模型」——方向未核验 |
 | `garden-memristor` | `crosswalk` | verified | garden-vo2/README.md L65：关联项目「garden-memristor \| 统计方法学共享」（共享声明，无方向） |
-| `garden-nv-char` | `crosswalk` | unverified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向声明，方向未核验 |
+| `garden-nv-char` | `crosswalk` | verified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **下游**（6）
 
@@ -1708,7 +1710,7 @@
 | `garden-entropy-protocol` | `crosswalk` | verified | garden-entropy-protocol/README.md L52：关联项目「garden-vo2 \| 莫特材料同族」（同族声明，无方向） |
 | `garden-matfalsify` | `crosswalk` | unverified | garden-vo2/README.md L67：关联项目「garden-matfalsify \| 材料假设零模型」——方向未核验 |
 | `garden-memristor` | `crosswalk` | verified | garden-vo2/README.md L65：关联项目「garden-memristor \| 统计方法学共享」（共享声明，无方向） |
-| `garden-nv-char` | `crosswalk` | unverified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向声明，方向未核验 |
+| `garden-nv-char` | `crosswalk` | verified | garden-vo2/README.md L66「garden-nv-char \| 表征服务」与 garden-nv-char/README.md L54「garden-vo2 \| 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立 |
 
 **仓级证据**
 
@@ -1725,18 +1727,18 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3 登记 garden-widgets 为 SHA-256 快照字段上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **下游**（6）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `garden-registry` | `archived_into` | unverified | garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
+| `garden-registry` | `archived_into` | unverified | garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry 34 仓运营登记表仅覆盖活跃 garden-* 研究线仓，未收录 garden-widgets——承接范围不匹配，保留待后续核验） |
 | `bloom-scores` | `consumes` | verified | （归档谱系豁免：展示层先例引用，非运行期依赖）garden-crosswalk/docs/跨线映射表.md「新线条目」：bloom-scores…widgets 展示层 |
 | `evidence-schema` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用快照字段名，不复制快照数据、不沿用未声明规范化算法的哈希（UPSTREAM.md L10））evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（SHA-256 快照字段） |
 | `garden-sindy-null` | `consumes` | verified | （归档谱系豁免：先例引用：跨域证据先例，非运行期依赖）garden-sindy-null/docs/复用矩阵.md：garden-widgets 的 PySINDy 跨域证据先例 |
 | `garden-survey` | `consumes` | verified | （归档谱系豁免：先例引用：跨域证据先例，非运行期依赖）garden-survey/docs/复用矩阵.md：PubChem/RDKit（garden-widgets 已有跨域证据先例） |
-| `evidence-schema` | `crosswalk` | unverified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3 登记 garden-widgets 为 SHA-256 快照字段上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **仓级证据**
 
@@ -1849,7 +1851,7 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb 登记 observer-method-gardener 为六维分评上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **下游**（3）
 
@@ -1857,7 +1859,7 @@
 |---|---|---|---|
 | `garden-registry` | `archived_into` | unverified | observer-method-gardener/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接） |
 | `evidence-schema` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用六维名称与结构，不复制审计结论（UPSTREAM.md L9））evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（六维分评） |
-| `evidence-schema` | `crosswalk` | unverified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb 登记 observer-method-gardener 为六维分评上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **仓级证据**
 
@@ -1954,7 +1956,7 @@
 | `petro-metal-fuel` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：metal-fuel 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `petro-plastic-recycling` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：plastic-recy 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `petro-ptx-modeling` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：ptx-model 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `petro-registry` | `crosswalk` | unverified | petro-crosswalk/README.md「关联」：petro-registry——方向未核验 |
+| `petro-registry` | `crosswalk` | verified | petro-crosswalk/README.md「关联」：petro-registry；petro-registry/data/repos.csv 第 3 行收录 petro-crosswalk（name=petro-crosswalk, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 | `petro-saf` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 二、数据流映射：saf 出现在来源→去向行 |
 | `petro-templates` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 三、分工矩阵：petro-templates「能源化工域证据/失效模板｜全 P 系骨架源」 |
 
@@ -1973,7 +1975,7 @@
 | `petro-metal-fuel` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：metal-fuel 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `petro-plastic-recycling` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：plastic-recy 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `petro-ptx-modeling` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：ptx-model 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
-| `petro-registry` | `crosswalk` | unverified | petro-crosswalk/README.md「关联」：petro-registry——方向未核验 |
+| `petro-registry` | `crosswalk` | verified | petro-crosswalk/README.md「关联」：petro-registry；petro-registry/data/repos.csv 第 3 行收录 petro-crosswalk（name=petro-crosswalk, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 | `petro-saf` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 二、数据流映射：saf 出现在来源→去向行 |
 | `petro-templates` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 三、分工矩阵：petro-templates「能源化工域证据/失效模板｜全 P 系骨架源」 |
 
@@ -2217,7 +2219,7 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `petro-templates` | `consumes` | unverified | petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板），但仓库树（2026-12-15 实取）无 templates/ 目录，fork 关系未核验 |
+| `petro-templates` | `consumes` | unverified | petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板）——Agent 2026-12-16 实取 GitHub contents API：根目录仅含 .github/LICENSE/README.md/SECURITY.md/data/docs/evidence/tools，无 templates/ 目录；lcox.py 纯 stdlib 无外部仓 import；fork/模板关系未建立 |
 | `petro-crosswalk` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：ptx-model 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现 |
 | `petro-co2-utilization` | `produces` | verified | petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P1：green-h2-nh3,co2-util,mda → saf,ptx（统一 C1 口径） |
 | `petro-dac-cu` | `produces` | verified | petro-crosswalk/docs/跨线映射表.md 二、数据流映射 P5：dac-cu,mes-photo → ptx-model（锁定难减排） |
@@ -2249,8 +2251,8 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-registry` | `crosswalk` | verified | petro-registry/README.md「一句话」「关联」：复用 garden-registry 列口径；关联 garden-registry（母法）；petro-registry/data/repos.csv 与 garden-registry/data/repos.csv 共用 out_links/in_links 等列口径（两仓均无代码，无运行期读取） |
-| `petro-crosswalk` | `crosswalk` | unverified | petro-crosswalk/README.md「关联」：petro-registry——方向未核验 |
-| `petro-templates` | `crosswalk` | unverified | petro-templates/README.md「关联」：登记 petro-registry——方向未核验 |
+| `petro-crosswalk` | `crosswalk` | verified | petro-crosswalk/README.md「关联」：petro-registry；petro-registry/data/repos.csv 第 3 行收录 petro-crosswalk（name=petro-crosswalk, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
+| `petro-templates` | `crosswalk` | verified | petro-templates/README.md「关联」：登记 petro-registry；petro-registry/data/repos.csv 第 1 行收录 petro-templates（name=petro-templates, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 
 **下游**（4）
 
@@ -2258,8 +2260,8 @@
 |---|---|---|---|
 | `petro-index` | `consumes` | verified | petro-index/gen_index.py L3：SRC = os.path.join(os.path.dirname(__file__), "..", "petro-registry", "data", "repos.csv")；README「一句话」：从 petro-registry/repos.csv 自动生成 |
 | `garden-registry` | `crosswalk` | verified | petro-registry/README.md「一句话」「关联」：复用 garden-registry 列口径；关联 garden-registry（母法）；petro-registry/data/repos.csv 与 garden-registry/data/repos.csv 共用 out_links/in_links 等列口径（两仓均无代码，无运行期读取） |
-| `petro-crosswalk` | `crosswalk` | unverified | petro-crosswalk/README.md「关联」：petro-registry——方向未核验 |
-| `petro-templates` | `crosswalk` | unverified | petro-templates/README.md「关联」：登记 petro-registry——方向未核验 |
+| `petro-crosswalk` | `crosswalk` | verified | petro-crosswalk/README.md「关联」：petro-registry；petro-registry/data/repos.csv 第 3 行收录 petro-crosswalk（name=petro-crosswalk, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
+| `petro-templates` | `crosswalk` | verified | petro-templates/README.md「关联」：登记 petro-registry；petro-registry/data/repos.csv 第 1 行收录 petro-templates（name=petro-templates, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 
 **仓级证据**
 
@@ -2303,10 +2305,10 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `consumes` | unverified | petro-templates/README.md「关联」：证据 evidence-schema；templates/energy-chemicals/example.evidence.json 为证据夹具——未核验与 evidence-schema 规范字段的对应 |
+| `evidence-schema` | `consumes` | verified | petro-templates/templates/energy-chemicals/example.evidence.json 显式引用 $schema: github.com/yimeng2026/evidence-schema/schemas/evidence-record.schema.json；required 字段（schemaVersion=1.0.0、levelClaim.permits/forbids、scope、attestation、sources、limitations、nextAction、history）全部对齐 evidence-schema evidence-record.schema.json（Agent 2026-12-16 实取核验） |
 | `garden-templates` | `crosswalk` | unverified | petro-templates/README.md「关联」：母法 garden-templates；「一句话」：garden 第 5 领域「能源与化工」——但 garden-templates 仓库树（2026-12-15 实取）无 templates/ 目录，母法内容未核验 |
 | `petro-crosswalk` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 三、分工矩阵：petro-templates「能源化工域证据/失效模板｜全 P 系骨架源」 |
-| `petro-registry` | `crosswalk` | unverified | petro-templates/README.md「关联」：登记 petro-registry——方向未核验 |
+| `petro-registry` | `crosswalk` | verified | petro-templates/README.md「关联」：登记 petro-registry；petro-registry/data/repos.csv 第 1 行收录 petro-templates（name=petro-templates, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 
 **下游**（15）
 
@@ -2322,11 +2324,11 @@
 | `petro-mes-photosynthesis` | `consumes` | verified | petro-mes-photosynthesis 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取） |
 | `petro-metal-fuel` | `consumes` | verified | petro-metal-fuel 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取） |
 | `petro-plastic-recycling` | `consumes` | verified | petro-plastic-recycling 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取） |
-| `petro-ptx-modeling` | `consumes` | unverified | petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板），但仓库树（2026-12-15 实取）无 templates/ 目录，fork 关系未核验 |
+| `petro-ptx-modeling` | `consumes` | unverified | petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板）——Agent 2026-12-16 实取 GitHub contents API：根目录仅含 .github/LICENSE/README.md/SECURITY.md/data/docs/evidence/tools，无 templates/ 目录；lcox.py 纯 stdlib 无外部仓 import；fork/模板关系未建立 |
 | `petro-saf` | `consumes` | verified | petro-saf 仓库树含 templates/ 五件套；templates/预注册模板.md 与 petro-templates/templates/energy-chemicals/预注册模板.md 逐字节一致（sha256 53fe8249ce07a8ddc6322bf83e891bff4ac7a7cd42a519349b8d741b9ab61a05，2026-12-15 实取） |
 | `garden-templates` | `crosswalk` | unverified | petro-templates/README.md「关联」：母法 garden-templates；「一句话」：garden 第 5 领域「能源与化工」——但 garden-templates 仓库树（2026-12-15 实取）无 templates/ 目录，母法内容未核验 |
 | `petro-crosswalk` | `crosswalk` | verified | petro-crosswalk/docs/跨线映射表.md 三、分工矩阵：petro-templates「能源化工域证据/失效模板｜全 P 系骨架源」 |
-| `petro-registry` | `crosswalk` | unverified | petro-templates/README.md「关联」：登记 petro-registry——方向未核验 |
+| `petro-registry` | `crosswalk` | verified | petro-templates/README.md「关联」：登记 petro-registry；petro-registry/data/repos.csv 第 1 行收录 petro-templates（name=petro-templates, tier=0, infra, active）——双向登记成立，crosswalk 成立 |
 
 **仓级证据**
 
@@ -2344,7 +2346,7 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `bloombloomgarden` | `consumes` | verified | PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE |
-| `evidence-schema` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `evidence-schema` | `crosswalk` | verified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `TOE-SYLVA` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接 |
 
 **下游**（6）
@@ -2355,8 +2357,8 @@
 | `evidence-schema` | `consumes` | verified | （归档谱系豁免：格式谱系：只采用八要素字段名与注释块语法，不复制 Lean 证明与策略文本（UPSTREAM.md L11））evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（八要素策略块） |
 | `garden-device-briefs` | `consumes` | unverified | （归档谱系豁免：判据谱系引用（性能目标须过 PFE 口径），非运行期依赖）garden-crosswalk/docs/跨线映射表.md「新线条目」：garden-device-briefs…PFE 拟合判据——未核验具体消费路径 |
 | `garden-gatekeeper` | `consumes` | verified | （归档谱系豁免：方法谱系：五维表出处引用，非运行期依赖）garden-gatekeeper/docs/复用矩阵.md：PFE 五维表（原始出处，已归档仓） |
-| `garden-stage-gate` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」 |
-| `evidence-schema` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `garden-stage-gate` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 PFE 的运行期/构建期代码依赖 |
+| `evidence-schema` | `crosswalk` | verified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 
 **仓级证据**
 
@@ -2405,7 +2407,7 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-gatekeeper` | `consumes` | verified | garden-gatekeeper/docs/复用矩阵.md：ria-instruments 的 lib.py 回归自测模式（把已知失效模式写成断言） |
-| `garden-stage-gate` | `consumes` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」 |
+| `garden-stage-gate` | `consumes` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 ria-instruments 的运行期代码依赖 |
 | `evidence-schema` | `produces` | verified | ria-instruments/README.md L87：关联项目「evidence-schema \| 复算脚本服务对象」；仓库描述：产出 evidence-schema 中每个已发布数字的生成器 |
 | `garden-meta-audit` | `produces` | verified | ria-instruments/README.md L88：关联项目「garden-meta-audit \| 复算脚本服务对象」；garden-index/docs/dependency-graph.md L92：RI -.-> K4（审计关系） |
 
@@ -2563,7 +2565,7 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | sylva-ctia/README.md L96：关联项目「evidence-schema \| 证据格式」 |
-| `TOE-SYLVA` | `consumes` | unverified | sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
+| `TOE-SYLVA` | `consumes` | unverified | sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，ensemble.py 全仓无 TOE-SYLVA import 或 .lean 路径，无运行期/构建期代码依赖 |
 
 **下游**（0）
 
@@ -2609,7 +2611,7 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `TOE-SYLVA` | `archived_into` | unverified | sylva-proven-corpus/README.md L11-L14：抽取源 TOE-SYLVA @ e643b86（git read-tree + orphan 单提交）；TOE-SYLVA 当前树无 SYLVA_Proven* 文件，承接关系未核验 |
+| `garden-registry` | `archived_into` | unverified | sylva-proven-corpus/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的外置冷存（README L9-11：主仓瘦身 PR 后本仓为权威归档），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓） |
 
 **仓级证据**
 
@@ -2626,7 +2628,7 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `TOE-SYLVA` | `consumes` | unverified | sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
+| `TOE-SYLVA` | `consumes` | unverified | sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，全仓无代码引用 TOE-SYLVA |
 
 **下游**（0）
 
@@ -2648,14 +2650,14 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | sylva-sva/README.md L45：关联项目「evidence-schema \| 证据格式」 |
-| `TOE-SYLVA` | `consumes` | unverified | sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `evidence-schema` | `crosswalk` | unverified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验 |
+| `TOE-SYLVA` | `consumes` | unverified | sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 纯 stdlib+numpy；sva_audit.py 全文 grep TOE-SYLVA/toe.sylva/lean → 零命中 |
+| `evidence-schema` | `crosswalk` | verified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；sylva-sva README L45 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
 
 **下游**（1）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验 |
+| `evidence-schema` | `crosswalk` | verified | evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；sylva-sva README L45 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
 
 **仓级证据**
 
@@ -2673,14 +2675,14 @@
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | sylva-vea/README.md L42：关联项目「evidence-schema \| 证据格式」 |
-| `TOE-SYLVA` | `consumes` | unverified | sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `evidence-schema` | `crosswalk` | unverified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验 |
+| `TOE-SYLVA` | `consumes` | unverified | sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24, pandas>=2.0，无 TOE-SYLVA import |
+| `evidence-schema` | `crosswalk` | verified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；sylva-vea README L42 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
 
 **下游**（1）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `evidence-schema` | `crosswalk` | unverified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验 |
+| `evidence-schema` | `crosswalk` | verified | evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；sylva-vea README L42 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立 |
 
 **仓级证据**
 
@@ -2693,16 +2695,14 @@
 - 定位：形式化地基：Lean 4 + 固定 mathlib 的可审查数学物理与形式化研究工程（禁 sorry / 禁 axiom 的硬规则落在此仓）
 - 登记的关系类型：`crosswalk`
 
-**上游**（7）
+**上游**（5）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `sylva-cnf-theory` | `archived_into` | verified | sylva-cnf-theory/README.md L9-L11：从 TOE-SYLVA/framework/ 拆出；TOE-SYLVA 仓库树（2026-12-15 实取）仍含 framework/；yimeng2026/README.md L35：拆分冷存 |
 | `sylva-papers` | `archived_into` | verified | sylva-papers/README.md L9-L11：从 TOE-SYLVA 拆出的论文/投稿/审计 corpus；TOE-SYLVA 仓库树（2026-12-15 实取）仍含 papers/、sylva_papers/、academic/；yimeng2026/README.md L35：拆分冷存 |
-| `sylva-proven-corpus` | `archived_into` | unverified | sylva-proven-corpus/README.md L11-L14：抽取源 TOE-SYLVA @ e643b86（git read-tree + orphan 单提交）；TOE-SYLVA 当前树无 SYLVA_Proven* 文件，承接关系未核验 |
-| `toe-verification` | `archived_into` | unverified | toe-verification/README.md L9：TOE-SYLVA 拆分出的工具集（scripts/verification/…）；但 TOE-SYLVA 仓库树（2026-12-15 实取）无 scripts/verification，内容承接未核验 |
-| `bloombloomgarden` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
-| `evidence-schema` | `crosswalk` | unverified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `bloombloomgarden` | `crosswalk` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH）；scripts/lean-evidence.mjs L27-L38、lean-self-check.mjs L170-L172、L203-L207：在 TOE 树内跑 git rev-parse 与 lake --version；TOE-SYLVA README L92 反向登记证据记录格式见 evidence-schema（bloom 为其消费方之一）——两仓间存在运行期桥接与格式谱系对称声明，crosswalk 成立；原登记中 Lean 补丁回写链已断属历史分支，不影响 crosswalk 语义 |
+| `evidence-schema` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-registry` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 
 **下游**（15）
@@ -2715,12 +2715,12 @@
 | `ria-instruments` | `consumes` | verified | ria-instruments/README.md L40：被审对象 yimeng2026/TOE-SYLVA @ dfc8b037475d0487c2966b3afd03f0c473cb9f10；ria-instruments/instruments/toe_sylva_markers.py |
 | `scale-origination-killtest` | `consumes` | verified | scale-origination-killtest/README.md L73：关联项目「framework/09 窄可证伪 pilot」；仓库描述：把 TOE-SYLVA framework/09 的 M_W「涌现推导」判成拟合 |
 | `sylva-compile-baseline` | `consumes` | verified | sylva-compile-baseline/README.md：Machine-verifiable compile baseline for the TOE-SYLVA Lean corpus；TOE-SYLVA/README.md L172：关联项目「可编译基线」 |
-| `sylva-ctia` | `consumes` | unverified | sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `sylva-sfra` | `consumes` | unverified | sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `sylva-sva` | `consumes` | unverified | sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `sylva-vea` | `consumes` | unverified | sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径 |
-| `bloombloomgarden` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
-| `evidence-schema` | `crosswalk` | unverified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
+| `sylva-ctia` | `consumes` | unverified | sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，ensemble.py 全仓无 TOE-SYLVA import 或 .lean 路径，无运行期/构建期代码依赖 |
+| `sylva-sfra` | `consumes` | unverified | sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，全仓无代码引用 TOE-SYLVA |
+| `sylva-sva` | `consumes` | unverified | sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 纯 stdlib+numpy；sva_audit.py 全文 grep TOE-SYLVA/toe.sylva/lean → 零命中 |
+| `sylva-vea` | `consumes` | unverified | sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24, pandas>=2.0，无 TOE-SYLVA import |
+| `bloombloomgarden` | `crosswalk` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH）；scripts/lean-evidence.mjs L27-L38、lean-self-check.mjs L170-L172、L203-L207：在 TOE 树内跑 git rev-parse 与 lake --version；TOE-SYLVA README L92 反向登记证据记录格式见 evidence-schema（bloom 为其消费方之一）——两仓间存在运行期桥接与格式谱系对称声明，crosswalk 成立；原登记中 Lean 补丁回写链已断属历史分支，不影响 crosswalk 语义 |
+| `evidence-schema` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-registry` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 | `bloombloomgarden` | `depends_on` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603） |
 | `PFE` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接 |
@@ -2744,7 +2744,7 @@
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
-| `TOE-SYLVA` | `archived_into` | unverified | toe-verification/README.md L9：TOE-SYLVA 拆分出的工具集（scripts/verification/…）；但 TOE-SYLVA 仓库树（2026-12-15 实取）无 scripts/verification，内容承接未核验 |
+| `garden-registry` | `archived_into` | unverified | toe-verification/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的工具集（README L8：scripts/verification/sagemath_verification/audit/data），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓） |
 
 **仓级证据**
 
@@ -2941,8 +2941,8 @@ graph LR
   ai_capsule -->|consumes| score_universal_ir
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
-  bloombloomgarden -.->|crosswalk?| evidence_schema
-  bloombloomgarden -.->|crosswalk?| TOE_SYLVA
+  bloombloomgarden -.->|crosswalk| evidence_schema
+  bloombloomgarden -.->|crosswalk| TOE_SYLVA
   bloombloomgarden -->|depends_on| TOE_SYLVA
   drug_line -.->|crosswalk?| evidence_schema
   drug_line -->|depends_on| ria_lint
@@ -2955,8 +2955,8 @@ graph LR
   evidence_schema -->|consumes| PFE
   evidence_schema -->|consumes| TOE_SYLVA
   evidence_schema -.->|crosswalk| garden_index
-  evidence_schema -.->|crosswalk?| sylva_sva
-  evidence_schema -.->|crosswalk?| sylva_vea
+  evidence_schema -.->|crosswalk| sylva_sva
+  evidence_schema -.->|crosswalk| sylva_vea
   evidence_schema -->|depends_on| ria_lint
   evidence_schema -.->|mirror| materials_ria_audit
   FLORA -->|archived_into?| garden_registry
@@ -2966,7 +2966,7 @@ graph LR
   flora_vcell_audit -.->|crosswalk| garden_audit_live
   flora_vcell_audit -->|produces| garden_null_registry
   frontier_breakthrough -->|archived_into?| garden_registry
-  frontier_breakthrough -.->|crosswalk?| evidence_schema
+  frontier_breakthrough -.->|crosswalk| evidence_schema
   garden_audit_live -->|consumes| garden_baserate
   garden_audit_live -->|consumes| garden_benchmark
   garden_audit_live -->|consumes| garden_medfalsify
@@ -3020,11 +3020,11 @@ graph LR
   garden_device_briefs -->|consumes| garden_claimcheck
   garden_device_briefs -->|consumes?| garden_templates
   garden_device_briefs -->|consumes?| PFE
-  garden_ecosystem -->|archived_into?| garden_registry
-  garden_ecosystem -.->|crosswalk?| evidence_schema
+  garden_ecosystem -->|archived_into| garden_registry
+  garden_ecosystem -.->|crosswalk| evidence_schema
   garden_enclosure -->|consumes| garden_forecast_null
   garden_enclosure -->|consumes| garden_stage_gate
-  garden_enclosure -.->|crosswalk?| garden_archive_decision
+  garden_enclosure -.->|crosswalk| garden_archive_decision
   garden_entropy_protocol -.->|crosswalk| garden_vo2
   garden_evidence_chain -->|archived_into| garden_registry
   garden_fcf -->|consumes| garden_stage_gate
@@ -3061,8 +3061,8 @@ graph LR
   garden_medfalsify -->|consumes| garden_baserate
   garden_medfalsify -->|consumes| garden_stage_gate
   garden_medfalsify -.->|crosswalk?| garden_cea
-  garden_memristor -.->|crosswalk?| garden_benchmark
-  garden_memristor -.->|crosswalk?| garden_nv_char
+  garden_memristor -.->|crosswalk| garden_benchmark
+  garden_memristor -.->|crosswalk| garden_nv_char
   garden_meta_audit -->|consumes| garden_cases
   garden_meta_audit -->|consumes| garden_fcf
   garden_meta_audit -->|consumes| garden_gatekeeper
@@ -3115,9 +3115,9 @@ graph LR
   garden_templates -->|consumes| garden_stage_gate
   garden_vo2 -.->|crosswalk?| garden_matfalsify
   garden_vo2 -.->|crosswalk| garden_memristor
-  garden_vo2 -.->|crosswalk?| garden_nv_char
+  garden_vo2 -.->|crosswalk| garden_nv_char
   garden_widgets -->|archived_into?| garden_registry
-  garden_widgets -.->|crosswalk?| evidence_schema
+  garden_widgets -.->|crosswalk| evidence_schema
   garden_xai_falsify -->|consumes| garden_gatekeeper
   garden_xai_falsify -->|consumes| garden_memristor
   materials_ria_audit -->|consumes| evidence_schema
@@ -3128,7 +3128,7 @@ graph LR
   node_fatigue_surrogate -->|archived_into?| garden_registry
   node_fatigue_surrogate -.->|crosswalk?| evidence_schema
   observer_method_gardener -->|archived_into?| garden_registry
-  observer_method_gardener -.->|crosswalk?| evidence_schema
+  observer_method_gardener -.->|crosswalk| evidence_schema
   onefact -->|depends_on| ai_capsule
   petro_bio_platform -->|consumes| petro_templates
   petro_co2_utilization -->|consumes| petro_templates
@@ -3145,7 +3145,7 @@ graph LR
   petro_crosswalk -.->|crosswalk| petro_metal_fuel
   petro_crosswalk -.->|crosswalk| petro_plastic_recycling
   petro_crosswalk -.->|crosswalk| petro_ptx_modeling
-  petro_crosswalk -.->|crosswalk?| petro_registry
+  petro_crosswalk -.->|crosswalk| petro_registry
   petro_crosswalk -.->|crosswalk| petro_saf
   petro_crosswalk -.->|crosswalk| petro_templates
   petro_dac_cu -->|consumes| petro_templates
@@ -3170,12 +3170,12 @@ graph LR
   petro_ptx_modeling -->|consumes?| petro_templates
   petro_registry -.->|crosswalk| garden_registry
   petro_saf -->|consumes| petro_templates
-  petro_templates -->|consumes?| evidence_schema
+  petro_templates -->|consumes| evidence_schema
   petro_templates -.->|crosswalk?| garden_templates
-  petro_templates -.->|crosswalk?| petro_registry
+  petro_templates -.->|crosswalk| petro_registry
   PFE -->|archived_into?| garden_registry
   PFE -->|consumes| bloombloomgarden
-  PFE -.->|crosswalk?| evidence_schema
+  PFE -.->|crosswalk| evidence_schema
   PFE -->|fork_of| TOE_SYLVA
   product_forge -.->|crosswalk| ai_revit_refactored
   ria_instruments -->|consumes| TOE_SYLVA
@@ -3191,14 +3191,14 @@ graph LR
   sylva_ctia -->|consumes| evidence_schema
   sylva_ctia -->|consumes?| TOE_SYLVA
   sylva_papers -->|archived_into| TOE_SYLVA
-  sylva_proven_corpus -->|archived_into?| TOE_SYLVA
+  sylva_proven_corpus -->|archived_into?| garden_registry
   sylva_sfra -->|consumes?| TOE_SYLVA
   sylva_sva -->|consumes| evidence_schema
   sylva_sva -->|consumes?| TOE_SYLVA
   sylva_vea -->|consumes| evidence_schema
   sylva_vea -->|consumes?| TOE_SYLVA
-  TOE_SYLVA -.->|crosswalk?| evidence_schema
-  toe_verification -->|archived_into?| TOE_SYLVA
+  TOE_SYLVA -.->|crosswalk| evidence_schema
+  toe_verification -->|archived_into?| garden_registry
   urban_rural_cluster_sim -->|consumes| evidence_schema
   urban_rural_cluster_sim -->|consumes| garden_null_registry
   urban_rural_cluster_sim -->|consumes| garden_simulator

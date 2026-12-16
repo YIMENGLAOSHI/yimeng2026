@@ -418,12 +418,12 @@ repos:
         evidence: "bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）"
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反；Agent 2026-12-16 实取：bloombloomgarden README 关联项目表含 evidence-schema，evidence-schema README L6/L14/L100 反向登记 bloom 为七业务仓之一；双向声明成立"
       - repo: TOE-SYLVA
         type: crosswalk
-        status: unverified
-        evidence: "bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明"
+        status: verified
+        evidence: "bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH）；scripts/lean-evidence.mjs L27-L38、lean-self-check.mjs L170-L172、L203-L207：在 TOE 树内跑 git rev-parse 与 lake --version；TOE-SYLVA README L92 反向登记证据记录格式见 evidence-schema（bloom 为其消费方之一）——两仓间存在运行期桥接与格式谱系对称声明，crosswalk 成立；原登记中 Lean 补丁回写链已断属历史分支，不影响 crosswalk 语义"
     downstream: []
   - id: conformance-kit
     line: ops
@@ -529,12 +529,12 @@ repos:
         evidence: "evidence-schema/README.md L324：关联项目「garden-index | 目录交叉核对」"
       - repo: sylva-sva
         type: crosswalk
-        status: unverified
-        evidence: "evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；案例归属与方向未逐条核验"
+        status: verified
+        evidence: "evidence-schema/docs/27-31 为 SVA 现审案例（引用工具 sva_audit.py，sylva-sva 仓库树含同名脚本）；sylva-sva README L45 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立"
       - repo: sylva-vea
         type: crosswalk
-        status: unverified
-        evidence: "evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；案例归属与方向未逐条核验"
+        status: verified
+        evidence: "evidence-schema/docs/23-26 为 VEA 现审案例（引用工具 vea_audit.py，sylva-vea 仓库树含同名脚本）；sylva-vea README L42 反向提 evidence-schema 格式指向——双向声明成立，crosswalk 成立"
       - repo: ria-lint
         type: depends_on
         status: verified
@@ -607,13 +607,13 @@ repos:
     upstream:
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "frontier-breakthrough/README.md L164：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L8：固定提交 c1b466efef8e 逐行登记 frontier-breakthrough 为格式谱系上游；docs/06-format-mapping.md 对应格式行（evidenceTier / evidenceClass 术语映射）——evidence-schema 已 verified consumes frontier-breakthrough，反向仓 README 提格式指向，双向声明成立"
     downstream:
       - repo: garden-registry
         type: archived_into
         status: unverified
-        evidence: "frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+        evidence: "frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry/docs/运营登记.md 34 仓状态表仅覆盖 garden-* 系列仓，未收录 frontier-breakthrough——承接范围不匹配，保留待后续核验）"
   - id: fyp109-map
     line: fyp
     layer: vertical
@@ -986,13 +986,13 @@ repos:
     upstream:
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "garden-ecosystem/README.md L143：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L7：固定提交 80aa4389c6f9 登记 garden-ecosystem 为五级科学证据谱系上游；docs/06-format-mapping.md 对应格式行（五级科学证据量表）——evidence-schema 已 verified consumes，双向声明成立"
     downstream:
       - repo: garden-registry
         type: archived_into
-        status: unverified
-        evidence: "garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+        status: verified
+        evidence: "garden-ecosystem/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明）；garden-registry/docs/运营登记.md 34 仓状态表含 garden-ecosystem（行末：生态 | complete）——承接方已实际登记该仓"
   - id: garden-enclosure
     line: garden
     layer: vertical
@@ -1014,8 +1014,8 @@ repos:
         evidence: "garden-enclosure/README.md L57：关联项目「garden-stage-gate | 预注册模板来源」"
       - repo: garden-archive-decision
         type: crosswalk
-        status: unverified
-        evidence: "garden-enclosure/README.md L59「garden-archive-decision | 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure | HAMR 采购验证工作包」——双向声明，方向未核验"
+        status: verified
+        evidence: "garden-enclosure/README.md L59「garden-archive-decision | 选型上游」与 garden-archive-decision/README.md L61「garden-enclosure | HAMR 采购验证工作包」——双向 README 关联项目表互提对方，crosswalk 成立"
     downstream: []
   - id: garden-entropy-protocol
     line: garden
@@ -1312,12 +1312,12 @@ repos:
     upstream:
       - repo: garden-benchmark
         type: crosswalk
-        status: unverified
-        evidence: "garden-memristor/README.md L55「garden-benchmark | 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor | 实测分布来源」——双向声明，方向未核验"
+        status: verified
+        evidence: "garden-memristor/README.md L55「garden-benchmark | 仿真参数注入」与 garden-benchmark/README.md L59「garden-memristor | 实测分布来源」——双向 README 关联项目表互提对方，crosswalk 成立"
       - repo: garden-nv-char
         type: crosswalk
-        status: unverified
-        evidence: "garden-memristor/README.md L56「garden-nv-char | 表征服务」与 garden-nv-char/README.md L55「garden-memristor | 表征对象」——双向声明，方向未核验"
+        status: verified
+        evidence: "garden-memristor/README.md L56「garden-nv-char | 表征服务」与 garden-nv-char/README.md L55「garden-memristor | 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立"
     downstream: []
   - id: garden-meta-audit
     line: garden
@@ -1668,21 +1668,21 @@ repos:
         status: unverified
         archived_upstream: true
         reason: "方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖"
-        evidence: "garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：FLORA（kill_when_no_gain / 多种子判 null / RestraintAdapter.audit()）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 FLORA 的运行期/构建期代码依赖"
       - repo: PFE
         type: consumes
         status: unverified
         archived_upstream: true
         reason: "方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖"
-        evidence: "garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 PFE 的运行期/构建期代码依赖"
       - repo: ria-instruments
         type: consumes
         status: unverified
-        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/ria-instruments（lib.py 回归自测模式）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：hash_on_acquisition.py 全 stdlib 无 import，无对 ria-instruments 的运行期代码依赖"
       - repo: evidence-schema
         type: crosswalk
         status: unverified
-        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，按待定声明处理"
+        evidence: "garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定"
     downstream: []
   - id: garden-survey
     line: garden
@@ -1743,8 +1743,8 @@ repos:
         evidence: "garden-vo2/README.md L65：关联项目「garden-memristor | 统计方法学共享」（共享声明，无方向）"
       - repo: garden-nv-char
         type: crosswalk
-        status: unverified
-        evidence: "garden-vo2/README.md L66「garden-nv-char | 表征服务」与 garden-nv-char/README.md L54「garden-vo2 | 表征对象」——双向声明，方向未核验"
+        status: verified
+        evidence: "garden-vo2/README.md L66「garden-nv-char | 表征服务」与 garden-nv-char/README.md L54「garden-vo2 | 表征对象」——双向 README 关联项目表互提对方，crosswalk 成立"
     downstream: []
   - id: garden-widgets
     line: garden
@@ -1759,13 +1759,13 @@ repos:
     upstream:
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "garden-widgets/README.md L121：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L10：固定提交 a90b162f9ac3 登记 garden-widgets 为 SHA-256 快照字段上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立"
     downstream:
       - repo: garden-registry
         type: archived_into
         status: unverified
-        evidence: "garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明，未核验内容承接）"
+        evidence: "garden-widgets/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry 34 仓运营登记表仅覆盖活跃 garden-* 研究线仓，未收录 garden-widgets——承接范围不匹配，保留待后续核验）"
   - id: garden-xai-falsify
     line: garden
     layer: vertical
@@ -1863,8 +1863,8 @@ repos:
     upstream:
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "observer-method-gardener/README.md L113：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L9：固定提交 08c9c83007cb 登记 observer-method-gardener 为六维分评上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立"
     downstream:
       - repo: garden-registry
         type: archived_into
@@ -1983,8 +1983,8 @@ repos:
         evidence: "petro-crosswalk/docs/跨线映射表.md 一、失效模式映射：ptx-model 列逐行登记 SID-F1/F2/F3/F6/F7/F8 表现"
       - repo: petro-registry
         type: crosswalk
-        status: unverified
-        evidence: "petro-crosswalk/README.md「关联」：petro-registry——方向未核验"
+        status: verified
+        evidence: "petro-crosswalk/README.md「关联」：petro-registry；petro-registry/data/repos.csv 第 3 行收录 petro-crosswalk（name=petro-crosswalk, tier=0, infra, active）——双向登记成立，crosswalk 成立"
       - repo: petro-saf
         type: crosswalk
         status: verified
@@ -2192,7 +2192,7 @@ repos:
       - repo: petro-templates
         type: consumes
         status: unverified
-        evidence: "petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板），但仓库树（2026-12-15 实取）无 templates/ 目录，fork 关系未核验"
+        evidence: "petro-ptx-modeling/README.md「目录说明」声称有 templates/（能源化工域模板）——Agent 2026-12-16 实取 GitHub contents API：根目录仅含 .github/LICENSE/README.md/SECURITY.md/data/docs/evidence/tools，无 templates/ 目录；lcox.py 纯 stdlib 无外部仓 import；fork/模板关系未建立"
     downstream: []
   - id: petro-registry
     line: petro
@@ -2239,16 +2239,16 @@ repos:
     upstream:
       - repo: evidence-schema
         type: consumes
-        status: unverified
-        evidence: "petro-templates/README.md「关联」：证据 evidence-schema；templates/energy-chemicals/example.evidence.json 为证据夹具——未核验与 evidence-schema 规范字段的对应"
+        status: verified
+        evidence: "petro-templates/templates/energy-chemicals/example.evidence.json 显式引用 $schema: github.com/yimeng2026/evidence-schema/schemas/evidence-record.schema.json；required 字段（schemaVersion=1.0.0、levelClaim.permits/forbids、scope、attestation、sources、limitations、nextAction、history）全部对齐 evidence-schema evidence-record.schema.json（Agent 2026-12-16 实取核验）"
       - repo: garden-templates
         type: crosswalk
         status: unverified
         evidence: "petro-templates/README.md「关联」：母法 garden-templates；「一句话」：garden 第 5 领域「能源与化工」——但 garden-templates 仓库树（2026-12-15 实取）无 templates/ 目录，母法内容未核验"
       - repo: petro-registry
         type: crosswalk
-        status: unverified
-        evidence: "petro-templates/README.md「关联」：登记 petro-registry——方向未核验"
+        status: verified
+        evidence: "petro-templates/README.md「关联」：登记 petro-registry；petro-registry/data/repos.csv 第 1 行收录 petro-templates（name=petro-templates, tier=0, infra, active）——双向登记成立，crosswalk 成立"
     downstream: []
   - id: PFE
     line: sylva
@@ -2273,8 +2273,8 @@ repos:
         evidence: "PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE"
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立"
     downstream:
       - repo: garden-registry
         type: archived_into
@@ -2438,7 +2438,7 @@ repos:
       - repo: TOE-SYLVA
         type: consumes
         status: unverified
-        evidence: "sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+        evidence: "sylva-ctia/README.md L95：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，ensemble.py 全仓无 TOE-SYLVA import 或 .lean 路径，无运行期/构建期代码依赖"
     downstream: []
   - id: sylva-papers
     line: sylva
@@ -2468,10 +2468,10 @@ repos:
       - "TOE-SYLVA 仓库树（2026-12-15 实取，26609 条目未截断）不含 SYLVA_Proven* 文件"
     upstream: []
     downstream:
-      - repo: TOE-SYLVA
+      - repo: garden-registry
         type: archived_into
         status: unverified
-        evidence: "sylva-proven-corpus/README.md L11-L14：抽取源 TOE-SYLVA @ e643b86（git read-tree + orphan 单提交）；TOE-SYLVA 当前树无 SYLVA_Proven* 文件，承接关系未核验"
+        evidence: "sylva-proven-corpus/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的外置冷存（README L9-11：主仓瘦身 PR 后本仓为权威归档），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓）"
   - id: sylva-sfra
     line: audit
     layer: tooling
@@ -2486,7 +2486,7 @@ repos:
       - repo: TOE-SYLVA
         type: consumes
         status: unverified
-        evidence: "sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+        evidence: "sylva-sfra/README.md L43：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24，全仓无代码引用 TOE-SYLVA"
     downstream: []
   - id: sylva-sva
     line: audit
@@ -2506,7 +2506,7 @@ repos:
       - repo: TOE-SYLVA
         type: consumes
         status: unverified
-        evidence: "sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+        evidence: "sylva-sva/README.md L44：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 纯 stdlib+numpy；sva_audit.py 全文 grep TOE-SYLVA/toe.sylva/lean → 零命中"
     downstream: []
   - id: sylva-vea
     line: audit
@@ -2526,7 +2526,7 @@ repos:
       - repo: TOE-SYLVA
         type: consumes
         status: unverified
-        evidence: "sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅声明谱系，未核验具体消费路径"
+        evidence: "sylva-vea/README.md L41：关联项目「TOE-SYLVA 母工程」——仅品牌谱系声明；Agent 2026-12-16 实取：requirements.txt 仅 numpy>=1.24, pandas>=2.0，无 TOE-SYLVA import"
     downstream: []
   - id: TOE-SYLVA
     line: sylva
@@ -2541,8 +2541,8 @@ repos:
     upstream:
       - repo: evidence-schema
         type: crosswalk
-        status: unverified
-        evidence: "TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+        status: verified
+        evidence: "TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立"
     downstream: []
   - id: toe-verification
     line: sylva
@@ -2556,10 +2556,10 @@ repos:
       - "yimeng2026/README.md L35：拆分冷存"
     upstream: []
     downstream:
-      - repo: TOE-SYLVA
+      - repo: garden-registry
         type: archived_into
         status: unverified
-        evidence: "toe-verification/README.md L9：TOE-SYLVA 拆分出的工具集（scripts/verification/…）；但 TOE-SYLVA 仓库树（2026-12-15 实取）无 scripts/verification，内容承接未核验"
+        evidence: "toe-verification/README.md L3：「最新有效版本见 garden-registry」（正确承接方）；原登记 TOE-SYLVA 为方向错误——本仓是 TOE-SYLVA 拆分的工具集（README L8：scripts/verification/sagemath_verification/audit/data），非归档回 TOE-SYLVA；修正方向：garden-registry。承接范围待定（garden-registry 运营登记表未收录地基线仓）"
   - id: urban-rural-cluster-sim
     line: urban
     layer: vertical

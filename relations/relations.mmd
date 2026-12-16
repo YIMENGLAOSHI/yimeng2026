@@ -110,8 +110,8 @@ graph LR
   ai_capsule -->|consumes| score_universal_ir
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
-  bloombloomgarden -.->|crosswalk?| evidence_schema
-  bloombloomgarden -.->|crosswalk?| TOE_SYLVA
+  bloombloomgarden -.->|crosswalk| evidence_schema
+  bloombloomgarden -.->|crosswalk| TOE_SYLVA
   bloombloomgarden -->|depends_on| TOE_SYLVA
   drug_line -.->|crosswalk?| evidence_schema
   drug_line -->|depends_on| ria_lint
@@ -124,8 +124,8 @@ graph LR
   evidence_schema -->|consumes| PFE
   evidence_schema -->|consumes| TOE_SYLVA
   evidence_schema -.->|crosswalk| garden_index
-  evidence_schema -.->|crosswalk?| sylva_sva
-  evidence_schema -.->|crosswalk?| sylva_vea
+  evidence_schema -.->|crosswalk| sylva_sva
+  evidence_schema -.->|crosswalk| sylva_vea
   evidence_schema -->|depends_on| ria_lint
   evidence_schema -.->|mirror| materials_ria_audit
   FLORA -->|archived_into?| garden_registry
@@ -135,7 +135,7 @@ graph LR
   flora_vcell_audit -.->|crosswalk| garden_audit_live
   flora_vcell_audit -->|produces| garden_null_registry
   frontier_breakthrough -->|archived_into?| garden_registry
-  frontier_breakthrough -.->|crosswalk?| evidence_schema
+  frontier_breakthrough -.->|crosswalk| evidence_schema
   garden_audit_live -->|consumes| garden_baserate
   garden_audit_live -->|consumes| garden_benchmark
   garden_audit_live -->|consumes| garden_medfalsify
@@ -189,11 +189,11 @@ graph LR
   garden_device_briefs -->|consumes| garden_claimcheck
   garden_device_briefs -->|consumes?| garden_templates
   garden_device_briefs -->|consumes?| PFE
-  garden_ecosystem -->|archived_into?| garden_registry
-  garden_ecosystem -.->|crosswalk?| evidence_schema
+  garden_ecosystem -->|archived_into| garden_registry
+  garden_ecosystem -.->|crosswalk| evidence_schema
   garden_enclosure -->|consumes| garden_forecast_null
   garden_enclosure -->|consumes| garden_stage_gate
-  garden_enclosure -.->|crosswalk?| garden_archive_decision
+  garden_enclosure -.->|crosswalk| garden_archive_decision
   garden_entropy_protocol -.->|crosswalk| garden_vo2
   garden_evidence_chain -->|archived_into| garden_registry
   garden_fcf -->|consumes| garden_stage_gate
@@ -230,8 +230,8 @@ graph LR
   garden_medfalsify -->|consumes| garden_baserate
   garden_medfalsify -->|consumes| garden_stage_gate
   garden_medfalsify -.->|crosswalk?| garden_cea
-  garden_memristor -.->|crosswalk?| garden_benchmark
-  garden_memristor -.->|crosswalk?| garden_nv_char
+  garden_memristor -.->|crosswalk| garden_benchmark
+  garden_memristor -.->|crosswalk| garden_nv_char
   garden_meta_audit -->|consumes| garden_cases
   garden_meta_audit -->|consumes| garden_fcf
   garden_meta_audit -->|consumes| garden_gatekeeper
@@ -284,9 +284,9 @@ graph LR
   garden_templates -->|consumes| garden_stage_gate
   garden_vo2 -.->|crosswalk?| garden_matfalsify
   garden_vo2 -.->|crosswalk| garden_memristor
-  garden_vo2 -.->|crosswalk?| garden_nv_char
+  garden_vo2 -.->|crosswalk| garden_nv_char
   garden_widgets -->|archived_into?| garden_registry
-  garden_widgets -.->|crosswalk?| evidence_schema
+  garden_widgets -.->|crosswalk| evidence_schema
   garden_xai_falsify -->|consumes| garden_gatekeeper
   garden_xai_falsify -->|consumes| garden_memristor
   materials_ria_audit -->|consumes| evidence_schema
@@ -297,7 +297,7 @@ graph LR
   node_fatigue_surrogate -->|archived_into?| garden_registry
   node_fatigue_surrogate -.->|crosswalk?| evidence_schema
   observer_method_gardener -->|archived_into?| garden_registry
-  observer_method_gardener -.->|crosswalk?| evidence_schema
+  observer_method_gardener -.->|crosswalk| evidence_schema
   onefact -->|depends_on| ai_capsule
   petro_bio_platform -->|consumes| petro_templates
   petro_co2_utilization -->|consumes| petro_templates
@@ -314,7 +314,7 @@ graph LR
   petro_crosswalk -.->|crosswalk| petro_metal_fuel
   petro_crosswalk -.->|crosswalk| petro_plastic_recycling
   petro_crosswalk -.->|crosswalk| petro_ptx_modeling
-  petro_crosswalk -.->|crosswalk?| petro_registry
+  petro_crosswalk -.->|crosswalk| petro_registry
   petro_crosswalk -.->|crosswalk| petro_saf
   petro_crosswalk -.->|crosswalk| petro_templates
   petro_dac_cu -->|consumes| petro_templates
@@ -339,12 +339,12 @@ graph LR
   petro_ptx_modeling -->|consumes?| petro_templates
   petro_registry -.->|crosswalk| garden_registry
   petro_saf -->|consumes| petro_templates
-  petro_templates -->|consumes?| evidence_schema
+  petro_templates -->|consumes| evidence_schema
   petro_templates -.->|crosswalk?| garden_templates
-  petro_templates -.->|crosswalk?| petro_registry
+  petro_templates -.->|crosswalk| petro_registry
   PFE -->|archived_into?| garden_registry
   PFE -->|consumes| bloombloomgarden
-  PFE -.->|crosswalk?| evidence_schema
+  PFE -.->|crosswalk| evidence_schema
   PFE -->|fork_of| TOE_SYLVA
   product_forge -.->|crosswalk| ai_revit_refactored
   ria_instruments -->|consumes| TOE_SYLVA
@@ -360,14 +360,14 @@ graph LR
   sylva_ctia -->|consumes| evidence_schema
   sylva_ctia -->|consumes?| TOE_SYLVA
   sylva_papers -->|archived_into| TOE_SYLVA
-  sylva_proven_corpus -->|archived_into?| TOE_SYLVA
+  sylva_proven_corpus -->|archived_into?| garden_registry
   sylva_sfra -->|consumes?| TOE_SYLVA
   sylva_sva -->|consumes| evidence_schema
   sylva_sva -->|consumes?| TOE_SYLVA
   sylva_vea -->|consumes| evidence_schema
   sylva_vea -->|consumes?| TOE_SYLVA
-  TOE_SYLVA -.->|crosswalk?| evidence_schema
-  toe_verification -->|archived_into?| TOE_SYLVA
+  TOE_SYLVA -.->|crosswalk| evidence_schema
+  toe_verification -->|archived_into?| garden_registry
   urban_rural_cluster_sim -->|consumes| evidence_schema
   urban_rural_cluster_sim -->|consumes| garden_null_registry
   urban_rural_cluster_sim -->|consumes| garden_simulator
