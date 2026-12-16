@@ -2347,7 +2347,7 @@
 |---|---|---|---|
 | `bloombloomgarden` | `consumes` | verified | PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE |
 | `evidence-schema` | `crosswalk` | verified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L11：固定提交 eea60642e75a 登记 PFE 为八要素策略块上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
-| `TOE-SYLVA` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接 |
+| `TOE-SYLVA` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接；last_verified: 2026-12-16（季度巡检脚本 tools/quarterly_toe_pfe_bloom_check.py 定期复核） |
 
 **下游**（6）
 
@@ -2723,7 +2723,7 @@
 | `evidence-schema` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-registry` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 | `bloombloomgarden` | `depends_on` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603） |
-| `PFE` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接 |
+| `PFE` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接；last_verified: 2026-12-16（季度巡检脚本 tools/quarterly_toe_pfe_bloom_check.py 定期复核） |
 
 **仓级证据**
 

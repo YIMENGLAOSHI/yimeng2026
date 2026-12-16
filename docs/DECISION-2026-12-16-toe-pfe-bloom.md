@@ -185,3 +185,71 @@ git revert <本次提交>        # 或恢复 relations.yaml / docs/ 后重跑 py
 4. **bloom 的 PFE 同步分支是否被实际调用**未核验（`src/app/api/research/sync/route.ts` L16-L31 存在 `PFE_PATH` 分支，但无运行证据）。按 2026-12-16 口径**不登记为边**，图谱只保留 `PFE → bloombloomgarden` 的已核验方向；此处留档，避免后续把它误当作已核验关系。
 5. **契约漂移未修复**：两端分属归档仓与运行中枢纽，本次只登记不改动；如需对齐，另立任务。
 6. 顺带发现（未修）：`tools/build_index.py` 的 `GROUPS` 含 `scholar-ip-kit`，但 `relations.yaml` 未登记该仓，R010 告警 1 条；不在本次范围，已记入规范 §7。
+
+---
+
+## 7. 演化方向执行登记（2026-12-16 第二轮）
+
+论文 7.3 四条演化方向逐条拆解为动作清单，**区分为"本轮直接做"（全在 yimeng2026 仓内，不碰归档仓，不碰 bloom 活跃仓）、"待拍板"（涉及归档/活跃仓的不可逆操作）、"禁止执行"**。
+
+### 7.1 四条演化方向原文与动作映射
+
+#### 7.3.1 PFE 归档不再演进
+
+| 动作 | 仓 | 改什么 | 风险 | 判定 |
+|---|---|---|---|---|
+| relations.yaml PFE 主条目补 `note:` 字段 | yimeng2026 | `note: "fork_of TOE-SYLVA（187 共享 + 65 自有，分叉边界 2026-06-30）；历史快照，不再同步"` | P2 | **本轮已做** |
+| fork_of 边 evidence 末尾补 `last_verified: 2026-12-16` | yimeng2026 | 现有 evidence 追加尾注 | P3 | **本轮已做** |
+| PFE README 加政策说明 | PFE（归档仓） | README 追加 | P1 归档仓禁动 | **待拍板** |
+| 从 TOE 清理 PFE 独有代码 | TOE | 删文件/删目录 | P0 不可逆 | **禁止** |
+
+#### 7.3.2 bloom 契约对齐
+
+| 动作 | 仓 | 改什么 | 风险 | 判定 |
+|---|---|---|---|---|
+| bloom 侧 `src/lib/research-llm.ts` / `.env.example` / `启动说明.md` 加注释"TOE 侧默认 Zhipu 未对齐" | bloom（活跃） | 3 处代码注释 | P1 活跃仓 | **待拍板** |
+| TOE 侧 `framework/paper_screen/run_pipeline.py` L212 加注释"bloom 已 Kimi-only" | TOE（归档仓） | 归档仓代码注释 | P2 归档仓 | **待拍板** |
+| 改 bloom/TOE 运行时 provider 默认值 | bloom + TOE | 运行时行为 | P0 不可逆 | **禁止** |
+
+#### 7.3.3 季度巡检脚本
+
+| 动作 | 仓 | 改什么 | 风险 | 判定 |
+|---|---|---|---|---|
+| 新建 `tools/quarterly_toe_pfe_bloom_check.py`（blobless clone + sparse-checkout bloom/research/formalization） | yimeng2026 | 新增只读巡检脚本 | P2 | **本轮已做** |
+| 新建 `.github/workflows/quarterly-check.yml`（每周五 UTC 23:00 Cron，commit 快照到 `artifacts/toe_pfe_bloom_snapshot_YYYY-MM-DD.json`，commit message 含 `[skip ci]`） | yimeng2026 | 新增 Cron 工作流 | P2 | **本轮已做** |
+
+#### 7.3.4 清理 bloom 审计中不存在的提交引用
+
+**本巡检实取**：bloom `research/formalization/` 下 **14 份文件、18 处**仍引用 `06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b`（三仓均不存在）。具体分布：
+
+| 文件 | 引用数 |
+|---|---|
+| `reaction-lean-history-diff.json` | 2 |
+| `reaction-network-lean-audit.json` | 1 |
+| `reaction-lake-self-check.json` | 4 |
+| 其他 11 份 `*-lean-audit.json` | 各 1 |
+| `REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md` | 1 |
+
+改法为**逐文件替换**：`06cb70e…` → `"local-only-not-public"`（保留字段结构，不改 schema），`TOE-SYLVA-pull` → 公开 `TOE-SYLVA` + 旁注"见本决策记录 §1.1"。**涉及仓 bloom 活跃仓的 14 个文件**，属批量修改但字段值替换可完全回滚。判定：**待拍板**。
+
+### 7.2 本轮已做变更（全在 yimeng2026）
+
+- `relations/relations.yaml`：PFE 主条目补 `note:`，fork_of 边 evidence 补 `last_verified` 尾注
+- `tools/quarterly_toe_pfe_bloom_check.py`：新建，blobless clone 三仓 + sparse-checkout bloom research/formalization，输出 JSON 快照
+- `.github/workflows/quarterly-check.yml`：新建每周五 Cron 工作流，commit 快照（`[skip ci]`）
+- `artifacts/toe_pfe_bloom_snapshot_2026-12-16.json`：首次快照，含 187/65/0 交集、fork 边界、bloom 18 处失踪提交引用、TOE 三处基线哈希
+- 本文件追加 §7 演化方向执行登记
+
+本轮**未触碰**：PFE / TOE-SYLVA / bloombloomgarden 任何工作区文件；未触碰 bloom 的 `src/lib/research-llm.ts` 等业务代码。
+
+### 7.3 待拍板清单（需用户显式确认）
+
+1. **7.3.1** 是否允许在 PFE（归档仓）README 追加"fork_of TOE-SYLVA，历史快照，不再同步"的政策说明？
+2. **7.3.2** 是否允许在 bloom（活跃仓）三处代码文件加"TOE 侧契约未对齐"的注释？
+3. **7.3.2** 是否允许在 TOE（归档仓）`run_pipeline.py` L212 加"bloom 已 Kimi-only"的注释？
+4. **7.3.4** 是否允许对 bloom（活跃仓）`research/formalization/` 下 14 个文件执行批量字段值替换（18 处 `06cb70e…` → `local-only-not-public`）？替换完全回滚（git revert 单文件或批量），但属于活跃仓改动。
+
+### 7.4 禁止执行（不可逆）
+
+- 从 TOE-SYLVA 清理 PFE 独有代码（删文件/删目录）
+- 改 bloom 或 TOE 的运行时 provider 默认值（Zhipu ↔ Kimi）

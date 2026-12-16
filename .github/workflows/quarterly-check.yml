@@ -1,0 +1,32 @@
+name: quarterly-toe-pfe-bloom-check
+# 每周五 UTC 23:00 巡检 TOE-SYLVA / PFE / bloombloomgarden 三仓提交集合 + 关键哈希漂移。
+# 输出 JSON 快照到 artifacts/toe_pfe_bloom_snapshot_YYYY-MM-DD.json 并 commit 到 main。
+# commit message 含 [skip ci] 以避免触发 ci.yml（这是快照留存，不是代码变更）。
+on:
+  schedule:
+    - cron: "0 23 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: quarterly snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run quarterly check (blobless clone + sparse-checkout, read-only on target repos)
+        run: python tools/quarterly_toe_pfe_bloom_check.py
+      - name: commit snapshot (skip main CI)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/
+          # --quiet: 无改动则退出码 0 且不报错
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "[skip ci] quarterly TOE/PFE/bloom snapshot $(date -u +%Y-%m-%d)"
+          git push
