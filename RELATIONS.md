@@ -8,7 +8,7 @@
 | 项 | 数值 |
 |---|---|
 | 登记仓库 | 97（83 活跃 / 14 归档） |
-| 关系（边） | 269（verified 216 / unverified 53） |
+| 关系（边） | 268（verified 216 / unverified 52） |
 | unverified 仓库 | 37 |
 | 归档谱系豁免（archived_upstream） | 18 |
 | 命名例外 | 25 条（涉及 21 个仓） |
@@ -89,7 +89,7 @@
 |---|---|---|---|---|---|
 | `archived_into` | 14 | downstream | none | 否 | A 已归档，其内容并入或冷存进 B；承接方必须活跃且唯一 |
 | `consumes` | 156 | upstream | object | 否 | A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import） |
-| `crosswalk` | 73 | upstream | none | 是 | A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定） |
+| `crosswalk` | 72 | upstream | none | 是 | A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定） |
 | `depends_on` | 7 | upstream | object | 否 | A 的运行/复算/构建需要 B（代码、引擎、运行环境） |
 | `fork_of` | 1 | upstream | object | 否 | A 是 B 的历史复制分叉：共享提交历史并叠加自有提交，内容自 B 复制而来；不表示运行期桥接 |
 | `mirror` | 2 | upstream | object | 是 | A 是 B 的派生镜像/只读快照（generate-don't-author） |
@@ -207,24 +207,22 @@
 - 定位：工程枢纽：Kimi 驱动的无界面研究工程控制系统（Next 16 + Express + Prisma）
 - 登记的关系类型：`consumes`、`crosswalk`、`depends_on`
 
-**上游**（5）
+**上游**（4）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `FLORA` | `consumes` | verified | （归档谱系豁免：运行期依赖已归档仓：部署时需挂载 FLORA engine/，属已知例外，迁移到活跃仓前保持登记）bloombloomgarden/docs/FLORA-INTEGRATION.md「本 PR 已自动完成」「部署」：从 github.com/yimeng2026/FLORA 引入闭环；把 FLORA engine/ 挂到 BIO_SERVICE_URL |
 | `evidence-schema` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `PFE` | `crosswalk` | unverified | 反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明 |
 | `TOE-SYLVA` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
 | `TOE-SYLVA` | `depends_on` | verified | bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603） |
 
-**下游**（5）
+**下游**（4）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | evidence-schema/UPSTREAM.md L12：固定提交 49c1551fd758，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（law package + ProtocolEvidence，低保真映射） |
 | `PFE` | `consumes` | verified | PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE |
 | `evidence-schema` | `crosswalk` | unverified | bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
-| `PFE` | `crosswalk` | unverified | 反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明 |
 | `TOE-SYLVA` | `crosswalk` | unverified | bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明 |
 
 **仓级证据**
@@ -2341,16 +2339,15 @@
 - 定位：精密拟合工程（代理模型工程方法论），TOE-SYLVA 的历史复制分叉（非桥接）；已归档只读
 - 登记的关系类型：`archived_into`、`consumes`、`crosswalk`、`fork_of`
 
-**上游**（4）
+**上游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `bloombloomgarden` | `consumes` | verified | PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE |
-| `bloombloomgarden` | `crosswalk` | unverified | 反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明 |
 | `evidence-schema` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
 | `TOE-SYLVA` | `fork_of` | verified | git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接 |
 
-**下游**（7）
+**下游**（6）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
@@ -2359,7 +2356,6 @@
 | `garden-device-briefs` | `consumes` | unverified | （归档谱系豁免：判据谱系引用（性能目标须过 PFE 口径），非运行期依赖）garden-crosswalk/docs/跨线映射表.md「新线条目」：garden-device-briefs…PFE 拟合判据——未核验具体消费路径 |
 | `garden-gatekeeper` | `consumes` | verified | （归档谱系豁免：方法谱系：五维表出处引用，非运行期依赖）garden-gatekeeper/docs/复用矩阵.md：PFE 五维表（原始出处，已归档仓） |
 | `garden-stage-gate` | `consumes` | unverified | （归档谱系豁免：方法谱系候选：复用矩阵登记为待定采纳，非运行期依赖）garden-stage-gate/docs/复用矩阵.md：PFE（五维验收表、五态证据记录）——采纳方式「待定」 |
-| `bloombloomgarden` | `crosswalk` | unverified | 反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明 |
 | `evidence-schema` | `crosswalk` | unverified | PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理 |
 
 **仓级证据**
@@ -2946,7 +2942,6 @@ graph LR
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
   bloombloomgarden -.->|crosswalk?| evidence_schema
-  bloombloomgarden -.->|crosswalk?| PFE
   bloombloomgarden -.->|crosswalk?| TOE_SYLVA
   bloombloomgarden -->|depends_on| TOE_SYLVA
   drug_line -.->|crosswalk?| evidence_schema

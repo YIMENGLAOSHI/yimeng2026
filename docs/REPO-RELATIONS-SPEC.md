@@ -97,7 +97,7 @@
 
 - 仓级 `status` 是**保守口径**：只要该仓登记的边里有任意一条 `unverified`，整仓记 `unverified`（默认 Suspended，不自动升级）。因此 `evidence-schema` 这类证据最全的仓，也会因为个别方向待定的边而记 `unverified`——这是刻意的，不做「多数表决」。
 - 证据写法：`<仓>/<文件> L<行号>：<原文要点>`；跨仓证据写清双方文件；代码证据写文件路径与关键行；哈希证据写 sha256 与取值日期。**不写「整个仓库」**。
-- 典型 `unverified` 来源（当前 53 条边）：README 指针式归档 8 条、拆分承接未核验 2 条、双向/冲突声明 10 条、方向未核验或「同风格/能力声明」8 条、「证据记录格式见 evidence-schema」口径指向 7 条、案例/条目同源未逐条核验 4 条、采纳方式「待定」4 条、路径未核验 5 条、谱系声明（`母工程`）4 条、药品线口径对齐意向 1 条。
+- 典型 `unverified` 来源（当前 52 条边）：README 指针式归档 8 条、拆分承接未核验 2 条、双向/冲突声明 9 条、方向未核验或「同风格/能力声明」8 条、「证据记录格式见 evidence-schema」口径指向 7 条、案例/条目同源未逐条核验 4 条、采纳方式「待定」4 条、路径未核验 5 条、谱系声明（`母工程`）4 条、药品线口径对齐意向 1 条。
 
 ### 2.4 归档仓被当上游（R005）
 
@@ -108,7 +108,7 @@
 
 ### 2.5 双向或冲突声明的处理
 
-当两端（或同一仓内）对同一对仓声明**相反方向**时，**登记为 `crosswalk` + `unverified`**，并把两条原文都写进 `evidence`。当前 10 处：
+当两端（或同一仓内）对同一对仓声明**相反方向**时，**登记为 `crosswalk` + `unverified`**，并把两条原文都写进 `evidence`。当前 9 处：
 
 | 仓对 | 冲突声明 |
 |---|---|
@@ -121,9 +121,8 @@
 | `garden-claimcheck` ↔ `garden-fcf` | 「claimcheck 字段内嵌」vs 复用「I2 claimcheck 字段」 |
 | `evidence-schema` ↔ 7 个格式来源仓 | 「证据记录格式见 evidence-schema」vs `UPSTREAM.md` 的固定提交格式谱系 |
 | `bloombloomgarden` ↔ `TOE-SYLVA` | bloom 运行时读 TOE 源树（`depends_on`，已核验）vs bloom→TOE 的 Lean 补丁回写链（源提交 `06cb70e…` 在公开 TOE 不存在、三处 sha256 不符）与 TOE 侧按 Zhipu key 调用 bloom |
-| `bloombloomgarden` ↔ `PFE` | 概念与模式迁移 bloom→PFE（`consumes`，已核验）vs bloom sync 路由可对 PFE 检出执行 `git pull`、PFE 声称回传结果到千界花园 |
 
-> 最后两处同时存在**已核验**的单向流向边：反向声明要么证据不足、要么链路已断，只登记 `crosswalk` + `unverified`，**不另立反向流向边**——同一对仓登记两条方向相反的流向边会构成二元环（R003/R004）。取舍与证据见 `docs/DECISION-2026-12-16-toe-pfe-bloom.md`。
+> 最后一处同时存在**已核验**的单向流向边：反向声明要么证据不足、要么链路已断，只登记 `crosswalk` + `unverified`，**不另立反向流向边**——同一对仓登记两条方向相反的流向边会构成二元环（R003/R004）。取舍与证据见 `docs/DECISION-2026-12-16-toe-pfe-bloom.md`。
 
 ---
 
@@ -335,7 +334,7 @@ python3 -m unittest discover -s tests -v    # 关系校验 / 生成一致性 / �
 3. **三个空仓**：`conformance-kit`、`delivery-os`、`fyp109-map` 无提交、无 README、无代码（`git/trees` 返回 HTTP 409）。仅凭仓库描述登记，`status: unverified`，**零关系边**——不编关系。
 4. **README 声称但仓库树没有的路径**：`garden-templates` 的 `templates/<领域>/` 与 `patents/`、`petro-ptx-modeling` 的 `templates/`。依赖它们的边（`garden-device-briefs → garden-templates`、`petro-ptx-modeling → petro-templates` 等）记 `unverified`。
 5. **索引生成口径**：`garden-index` 并不读 `garden-registry`（其 `tools/build_index.py` 直接收割 GitHub API，按 `garden` 前缀 + `qianjie-garden` 主题收编）；只有 `petro-index` 读 `../petro-registry/data/repos.csv`。此前「两个索引都从 registry 派生」的说法不成立，已按代码证据登记。
-6. **双向/冲突声明 10 处**按 §2.5 处理为 `crosswalk` + `unverified`；其中 `bloombloomgarden ↔ TOE-SYLVA`、`bloombloomgarden ↔ PFE` 两处同时保留已核验的单向流向边（见 §2.5 注与决策记录）。
+6. **双向/冲突声明 9 处**按 §2.5 处理为 `crosswalk` + `unverified`；其中 `bloombloomgarden ↔ TOE-SYLVA` 一处同时保留已核验的单向流向边（见 §2.5 注与决策记录）。
 7. **归档谱系豁免 18 条**（§2.4），其中 `bloombloomgarden → FLORA` 是**运行期依赖已归档仓**的已知例外，迁移到活跃仓前必须保持登记。
 8. **未核验的仓级 status 37 个**：按保守口径，只要含一条 `unverified` 边即整仓 `unverified`；其中 3 个是空仓。
 9. **`ai-revit-refactored`** 缺 Windows + Revit 实机：相关验证一律 `NOT_VERIFIED`，本规范不声称其通过。

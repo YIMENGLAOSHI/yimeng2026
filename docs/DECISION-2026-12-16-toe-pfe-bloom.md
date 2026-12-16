@@ -119,9 +119,10 @@ bloom 在 TOE 检出目录内执行 git/lake，缺配置即抛错：
 | `PFE` | `consumes` | `bloombloomgarden` | `verified` | 概念/模式迁移 bloom→PFE；共享提交 0 |
 | `bloombloomgarden` | `depends_on` | `TOE-SYLVA` | `verified` | 运行期依赖；证据写明契约漂移 |
 | `bloombloomgarden` | `crosswalk` | `TOE-SYLVA` | `unverified` | 补丁回写链已断 + TOE 侧反向调用声明，按 §2.5 记为双向声明 |
-| `bloombloomgarden` | `crosswalk` | `PFE` | `unverified` | bloom sync 路由的 PFE 分支与 PFE「回传结果」声明，与概念迁移方向相反 |
 
-仓级 `status` 未变（`PFE`、`bloombloomgarden`、`TOE-SYLVA` 仍为 `unverified`）。统计：边 265 → 269，verified 214 → 216，unverified 51 → 53，关系类型 8 → 9。
+仓级 `status` 未变（`PFE`、`bloombloomgarden`、`TOE-SYLVA` 仍为 `unverified`）。统计：边 265 → 268，verified 214 → 216，unverified 51 → 52，关系类型 8 → 9。
+
+> 口径修订（2026-12-16）：初版曾登记 `bloombloomgarden ↔ PFE` 的 `crosswalk` + `unverified`（bloom sync 路由的 PFE 分支与 PFE「回传结果」声明）。复核后按「只保留已核验方向」的口径删除该边，`PFE → bloombloomgarden` 的 `consumes` 保持不变；相关代码证据留在本记录 §1.5 与 §6，不进图谱。
 
 ### 2.1 为什么补丁链与反向调用不登记为流向边
 
@@ -181,6 +182,6 @@ git revert <本次提交>        # 或恢复 relations.yaml / docs/ 后重跑 py
 1. **共享/自有提交数随时钟漂移**：187 / 65 / 0 是 2026-12-16 的快照；PFE 已归档、TOE 仍在推送，TOE 侧新增提交不会改变交集，但复核时需重新取数。
 2. **源提交 `06cb70e…` 不可复现**：它属于未公开的本地检出，无法判断该检出与公开 TOE 的差异范围；只能判定「公开链路上不可验证」。
 3. **两处 originalSha256 可在更早公开修订的 CRLF 口径下复现**（`0e2c830b`、`45bfc774`），说明 bloom 审计基线大致对应 2026-06/08 的公开 TOE；但登记的提交号本身不在公开历史中，链路仍判为断裂。
-4. **bloom 的 PFE 同步分支是否被实际调用**未核验（代码存在、无运行证据），故 `bloombloomgarden ↔ PFE` 只记 `crosswalk` + `unverified`。
+4. **bloom 的 PFE 同步分支是否被实际调用**未核验（`src/app/api/research/sync/route.ts` L16-L31 存在 `PFE_PATH` 分支，但无运行证据）。按 2026-12-16 口径**不登记为边**，图谱只保留 `PFE → bloombloomgarden` 的已核验方向；此处留档，避免后续把它误当作已核验关系。
 5. **契约漂移未修复**：两端分属归档仓与运行中枢纽，本次只登记不改动；如需对齐，另立任务。
 6. 顺带发现（未修）：`tools/build_index.py` 的 `GROUPS` 含 `scholar-ip-kit`，但 `relations.yaml` 未登记该仓，R010 告警 1 条；不在本次范围，已记入规范 §7。

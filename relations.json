@@ -107,16 +107,6 @@
     },
     {
       "archived_upstream": false,
-      "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-      "flow": null,
-      "object": "PFE",
-      "reason": null,
-      "status": "unverified",
-      "subject": "bloombloomgarden",
-      "type": "crosswalk"
-    },
-    {
-      "archived_upstream": false,
       "evidence": "bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明",
       "flow": null,
       "object": "TOE-SYLVA",
@@ -3384,12 +3374,6 @@
           "type": "crosswalk"
         },
         {
-          "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-          "repo": "PFE",
-          "status": "unverified",
-          "type": "crosswalk"
-        },
-        {
           "evidence": "bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明",
           "repo": "TOE-SYLVA",
           "status": "unverified",
@@ -3438,14 +3422,6 @@
             "repo": "TOE-SYLVA",
             "status": "unverified",
             "type": "crosswalk"
-          },
-          {
-            "archived_upstream": false,
-            "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-            "reason": null,
-            "repo": "PFE",
-            "status": "unverified",
-            "type": "crosswalk"
           }
         ]
       },
@@ -3466,12 +3442,6 @@
         {
           "evidence": "bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理",
           "repo": "evidence-schema",
-          "status": "unverified",
-          "type": "crosswalk"
-        },
-        {
-          "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-          "repo": "PFE",
           "status": "unverified",
           "type": "crosswalk"
         },
@@ -10628,12 +10598,6 @@
           "type": "consumes"
         },
         {
-          "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-          "repo": "bloombloomgarden",
-          "status": "unverified",
-          "type": "crosswalk"
-        },
-        {
           "evidence": "PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理",
           "repo": "evidence-schema",
           "status": "unverified",
@@ -10701,12 +10665,6 @@
           "repo": "bloombloomgarden",
           "status": "verified",
           "type": "consumes"
-        },
-        {
-          "evidence": "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明",
-          "repo": "bloombloomgarden",
-          "status": "unverified",
-          "type": "crosswalk"
         },
         {
           "evidence": "PFE/README.md L193：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理",
@@ -11838,11 +11796,11 @@
     "archived_repos": 14,
     "archived_upstream_exemptions": 18,
     "chains": 6,
-    "edges": 269,
+    "edges": 268,
     "edges_by_type": {
       "archived_into": 14,
       "consumes": 156,
-      "crosswalk": 73,
+      "crosswalk": 72,
       "depends_on": 7,
       "fork_of": 1,
       "mirror": 2,
@@ -11853,7 +11811,7 @@
     "naming_exception_repos": 21,
     "naming_exceptions": 25,
     "repos": 97,
-    "unverified_edges": 53,
+    "unverified_edges": 52,
     "unverified_repos": 37,
     "verified_edges": 216,
     "verified_repos": 60
