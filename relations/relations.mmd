@@ -111,6 +111,9 @@ graph LR
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
   bloombloomgarden -.->|crosswalk?| evidence_schema
+  bloombloomgarden -.->|crosswalk?| PFE
+  bloombloomgarden -.->|crosswalk?| TOE_SYLVA
+  bloombloomgarden -->|depends_on| TOE_SYLVA
   drug_line -.->|crosswalk?| evidence_schema
   drug_line -->|depends_on| ria_lint
   evidence_schema -->|consumes| bloombloomgarden
@@ -341,8 +344,9 @@ graph LR
   petro_templates -.->|crosswalk?| garden_templates
   petro_templates -.->|crosswalk?| petro_registry
   PFE -->|archived_into?| garden_registry
-  PFE -->|consumes| TOE_SYLVA
+  PFE -->|consumes| bloombloomgarden
   PFE -.->|crosswalk?| evidence_schema
+  PFE -->|fork_of| TOE_SYLVA
   product_forge -.->|crosswalk| ai_revit_refactored
   ria_instruments -->|consumes| TOE_SYLVA
   ria_instruments -->|produces| evidence_schema

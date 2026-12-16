@@ -1,8 +1,9 @@
 # 仓库关系与命名规范书（REPO-RELATIONS-SPEC）
 
-- 版本：v1.0（2026-12-15）
+- 版本：v1.1（2026-12-16）
 - 适用范围：`yimeng2026` 名下全部公开仓库（登记时点 97 个：83 活跃 / 14 归档）
 - 事实源：`relations/relations.yaml`（手写）　校验与生成：`tools/repo_graph.py`
+- 决策记录：`docs/DECISION-2026-12-16-toe-pfe-bloom.md`（TOE-PFE-BLOOM 关系判定：分叉非桥、运行期依赖与契约漂移、补丁回写链断裂）
 - 生成物：`RELATIONS.md`、`relations.json`、`relations/relations.mmd`（禁止手改）
 - 边界：**不改仓库名、不删仓、不手改生成表体；归档仓只读；任何位置不出现访问令牌。**
 
@@ -21,6 +22,7 @@
 | 工具 | `tools/repo_graph.py` | 零依赖校验（R001–R010）+ 生成三份产物 + `--check` 一致性 |
 | 产物 | `RELATIONS.md` / `relations.json` / `relations/relations.mmd` | 人读表、机器读图、Mermaid 关系图 |
 | 门禁 | `tests/test_repo_graph.py` + `.github/workflows/ci.yml` | 关系校验、生成一致性、命名规则 |
+| 决策记录 | `docs/DECISION-2026-12-16-toe-pfe-bloom.md` | 单次关系判定的实证依据、证据命令、取舍与回滚 |
 
 一句话口径：**判定与生成分离**——`relations.yaml` 是人写的唯一事实源，表体与图由脚本生成；**拿不准的标 `unverified`，不编关系**。
 
@@ -61,24 +63,26 @@
 | `produces` | 产出方 | 承接方 | subject | `downstream` | 否 | A 的脚本/流程产出 B 的表体、条目或上游原料口径 |
 | `publishes` | 发布方 | 被发布内容仓 | subject | `downstream` | 否 | A 把 B 的内容对外发布/暴露（站点、跳转、在线入口） |
 | `supersedes` | 新仓 | 旧仓 | 无 | `upstream` | 否 | A 取代 B（B 为被替代的旧版本） |
+| `fork_of` | 分叉仓 | 源仓 | object | `upstream` | 否 | A 是 B 的历史复制分叉（共享提交历史 + 自有提交），内容自 B 复制而来；不表示运行期桥接 |
 | `archived_into` | 已归档仓 | 承接方 | 无 | `downstream` | 否 | A 已归档，内容并入或冷存进 B；承接方必须活跃且唯一 |
 | `mirror` | 镜像仓 | 权威源 | object | `upstream` | **是** | A 是 B 的派生镜像/只读快照（generate-don't-author） |
 | `crosswalk` | 声明方 | 被映射仓 | 无 | `upstream` | **是** | A 与 B 之间存在跨线映射或同构/姊妹关系（对称） |
 
 ### 2.1 逐类型示例（均取自当前 `relations.yaml`）
 
-- `depends_on`：`evidence-schema → ria-lint`（10 条通用判据委托给 ria-lint，运行前 `pip install "ria-lint==0.5.0"`）；`onefact → ai-capsule`（`snapshot` 复用 ai-capsule 内核，replay 需 `PYTHONPATH=/path/to/ai-capsule`）；`drug-line → ria-lint`（`env/requirements-dev.txt` 含 `ria-lint==0.6.0`）。
-- `consumes`：`PFE → TOE-SYLVA`（门户 README L237：PFE 的 `sylva-release/` 只读引用 TOE-SYLVA）；`garden-null-registry → garden-matfalsify`（null 来源）；`petro-saf → petro-templates`（`templates/预注册模板.md` 与母版 sha256 逐字节一致）；`petro-index → petro-registry`（`gen_index.py` 读 `../petro-registry/data/repos.csv`）。
+- `depends_on`：`evidence-schema → ria-lint`（10 条通用判据委托给 ria-lint，运行前 `pip install "ria-lint==0.5.0"`）；`onefact → ai-capsule`（`snapshot` 复用 ai-capsule 内核，replay 需 `PYTHONPATH=/path/to/ai-capsule`）；`drug-line → ria-lint`（`env/requirements-dev.txt` 含 `ria-lint==0.6.0`）；`bloombloomgarden → TOE-SYLVA`（sync/lean 自检在 TOE 检出目录内跑 `git pull`、`rev-parse`、`lake`）。
+- `consumes`：`PFE → bloombloomgarden`（千界花园架构模式与 API 口径迁入 PFE，方向 bloom→PFE，与 bloom 共享提交 0 个）；`garden-null-registry → garden-matfalsify`（null 来源）；`petro-saf → petro-templates`（`templates/预注册模板.md` 与母版 sha256 逐字节一致）；`petro-index → petro-registry`（`gen_index.py` 读 `../petro-registry/data/repos.csv`）。
 - `produces`：`score-universal-ir → bloom-scores`（`compositions/*.py` 的产出仓）；`ria-instruments → evidence-schema`（产出已发布数字的生成器）；`petro-co2-utilization → petro-saf`（P 系数据流映射 P1）；`flora-vcell-audit → garden-null-registry`（`NR-2026-vcia-g1-null` 登记）。
 - `publishes`：`yimeng2026.github.io → urban-rural-cluster-sim`（`index.html` 重定向）。
 - `supersedes`：当前无登记（拆分/替代关系已由 `archived_into` 表达；未来出现「新版仓取代旧版活跃仓」时使用）。
+- `fork_of`：`PFE → TOE-SYLVA`（与 TOE-SYLVA 共享 187 个提交、恰为 PFE 最旧的 187 条历史，另加 65 个自有提交；PFE∩bloombloomgarden=0，判定为历史复制分叉而非桥接，见决策记录）。
 - `archived_into`：`sylva-papers → TOE-SYLVA`（拆分冷存，TOE-SYLVA 树中仍含 `papers/`、`sylva_papers/`、`academic/`）；`garden-evidence-chain → garden-registry`（已合并，三仓 Jaccard=1.00 同构）；`PFE → garden-registry`（仅 README 指针，记 `unverified`）。
 - `mirror`：`ria-lint → materials-ria-audit`（`scripts/sync_anchor.py` 从权威源同步 `registry/anchors.json`、`criteria.json`，「派生镜像，勿手改」）；`evidence-schema → materials-ria-audit`（`tools/sync_anchors.py`）。
 - `crosswalk`：`garden-crosswalk → garden-memristor`（失效模式映射列）；`petro-crosswalk → petro-lignin-aromatics`；`garden-openbim-adapter ↔ score-universal-ir`（同构先例）；`product-forge ↔ ai-revit-refactored`（借鉴思路、独立实现）。
 
 ### 2.2 方向与成环规则
 
-1. **流向图**：把 `depends_on / consumes / produces / publishes / supersedes / archived_into` 按「供给方 → 消费方」展开（`supersedes`、`archived_into` 为 `subject → object`），得到有向图。该图**必须无环**（R004）。
+1. **流向图**：把 `depends_on / consumes / produces / publishes / supersedes / archived_into / fork_of` 按「供给方 → 消费方」展开（`supersedes`、`archived_into` 为 `subject → object`；`fork_of` 由源仓流向分叉仓），得到有向图。该图**必须无环**（R004）。
 2. `mirror` 与 `crosswalk` **不进入流向图**，允许双向；`mirror` 与反向 `depends_on/consumes` 共存时给 `W001` 提醒（数据与引擎方向相反，属已知双向关系，如 `materials-ria-audit ↔ ria-lint`）。
 3. 同一对仓**不得**登记两条方向相反的流向边（构成二元环，R003）；同一 `(subject, type, object)` 不得重复登记。
 4. `archived_into`：主体必须是归档仓、承接方不得归档、**每个归档仓恰好一条**（R006）。
@@ -93,7 +97,7 @@
 
 - 仓级 `status` 是**保守口径**：只要该仓登记的边里有任意一条 `unverified`，整仓记 `unverified`（默认 Suspended，不自动升级）。因此 `evidence-schema` 这类证据最全的仓，也会因为个别方向待定的边而记 `unverified`——这是刻意的，不做「多数表决」。
 - 证据写法：`<仓>/<文件> L<行号>：<原文要点>`；跨仓证据写清双方文件；代码证据写文件路径与关键行；哈希证据写 sha256 与取值日期。**不写「整个仓库」**。
-- 典型 `unverified` 来源（当前 51 条边）：README 指针式归档 8 条、拆分承接未核验 2 条、双向/冲突声明 8 条、方向未核验或「同风格/能力声明」8 条、「证据记录格式见 evidence-schema」口径指向 7 条、案例/条目同源未逐条核验 4 条、采纳方式「待定」4 条、路径未核验 5 条、谱系声明（`母工程`）4 条、药品线口径对齐意向 1 条。
+- 典型 `unverified` 来源（当前 53 条边）：README 指针式归档 8 条、拆分承接未核验 2 条、双向/冲突声明 10 条、方向未核验或「同风格/能力声明」8 条、「证据记录格式见 evidence-schema」口径指向 7 条、案例/条目同源未逐条核验 4 条、采纳方式「待定」4 条、路径未核验 5 条、谱系声明（`母工程`）4 条、药品线口径对齐意向 1 条。
 
 ### 2.4 归档仓被当上游（R005）
 
@@ -104,7 +108,7 @@
 
 ### 2.5 双向或冲突声明的处理
 
-当两端（或同一仓内）对同一对仓声明**相反方向**时，**登记为 `crosswalk` + `unverified`**，并把两条原文都写进 `evidence`。当前 8 处：
+当两端（或同一仓内）对同一对仓声明**相反方向**时，**登记为 `crosswalk` + `unverified`**，并把两条原文都写进 `evidence`。当前 10 处：
 
 | 仓对 | 冲突声明 |
 |---|---|
@@ -116,6 +120,10 @@
 | `garden-opt-baseline` / `garden-sim2real` ↔ `garden-gatekeeper` | 复用矩阵「H10 五维表」vs C3 契约「H2/K3 → H10」 |
 | `garden-claimcheck` ↔ `garden-fcf` | 「claimcheck 字段内嵌」vs 复用「I2 claimcheck 字段」 |
 | `evidence-schema` ↔ 7 个格式来源仓 | 「证据记录格式见 evidence-schema」vs `UPSTREAM.md` 的固定提交格式谱系 |
+| `bloombloomgarden` ↔ `TOE-SYLVA` | bloom 运行时读 TOE 源树（`depends_on`，已核验）vs bloom→TOE 的 Lean 补丁回写链（源提交 `06cb70e…` 在公开 TOE 不存在、三处 sha256 不符）与 TOE 侧按 Zhipu key 调用 bloom |
+| `bloombloomgarden` ↔ `PFE` | 概念与模式迁移 bloom→PFE（`consumes`，已核验）vs bloom sync 路由可对 PFE 检出执行 `git pull`、PFE 声称回传结果到千界花园 |
+
+> 最后两处同时存在**已核验**的单向流向边：反向声明要么证据不足、要么链路已断，只登记 `crosswalk` + `unverified`，**不另立反向流向边**——同一对仓登记两条方向相反的流向边会构成二元环（R003/R004）。取舍与证据见 `docs/DECISION-2026-12-16-toe-pfe-bloom.md`。
 
 ---
 
@@ -322,13 +330,16 @@ python3 -m unittest discover -s tests -v    # 关系校验 / 生成一致性 / �
 
 ## 7. 已知问题与未核验项（诚实清单）
 
-1. **门户索引漂移（已由上游修复，保留为回归提醒）**：本规范起草时 GitHub 有 97 个公开仓，而 `tools/build_index.py` 的 `GROUPS` 与 `README.md` 索引只有 93 个（缺 `conformance-kit`、`delivery-os`、`drug-line`、`fyp109-map`），`build_index.py` 会因「未分组」直接 `SystemExit`。上游提交 `cd4df79`（2026-12-15）已重建索引并把 4 个新仓补进 `GROUPS`，R010 现无警告。**回归风险**：新增仓若未同步 `GROUPS`，R010 会再次告警，`build_index.py` 也会拒绝运行。
+1. **门户索引漂移（已由上游修复，保留为回归提醒）**：本规范起草时 GitHub 有 97 个公开仓，而 `tools/build_index.py` 的 `GROUPS` 与 `README.md` 索引只有 93 个（缺 `conformance-kit`、`delivery-os`、`drug-line`、`fyp109-map`），`build_index.py` 会因「未分组」直接 `SystemExit`。上游提交 `cd4df79`（2026-12-15）已重建索引并把 4 个新仓补进 `GROUPS`，R010 现无警告。**回归风险**：新增仓若未同步 `GROUPS`，R010 会再次告警，`build_index.py` 也会拒绝运行。**2026-12-16 复核**：`GROUPS` 已含 `scholar-ip-kit` 但 `relations.yaml` 未登记该仓，R010 再次告警 1 条；本次不扩范围补登记，另立任务处理。
 2. **门户分组与产线是两个维度**：`drug-line` 在门户索引里被归入「千界花园 · 研究线」分组，本规范按产线把它的 `line` 记为 `drug`、`layer` 记为 `vertical`；两者不冲突，但评审时不要把分组当产线。
 3. **三个空仓**：`conformance-kit`、`delivery-os`、`fyp109-map` 无提交、无 README、无代码（`git/trees` 返回 HTTP 409）。仅凭仓库描述登记，`status: unverified`，**零关系边**——不编关系。
 4. **README 声称但仓库树没有的路径**：`garden-templates` 的 `templates/<领域>/` 与 `patents/`、`petro-ptx-modeling` 的 `templates/`。依赖它们的边（`garden-device-briefs → garden-templates`、`petro-ptx-modeling → petro-templates` 等）记 `unverified`。
 5. **索引生成口径**：`garden-index` 并不读 `garden-registry`（其 `tools/build_index.py` 直接收割 GitHub API，按 `garden` 前缀 + `qianjie-garden` 主题收编）；只有 `petro-index` 读 `../petro-registry/data/repos.csv`。此前「两个索引都从 registry 派生」的说法不成立，已按代码证据登记。
-6. **双向/冲突声明 8 处**按 §2.5 处理为 `crosswalk` + `unverified`。
+6. **双向/冲突声明 10 处**按 §2.5 处理为 `crosswalk` + `unverified`；其中 `bloombloomgarden ↔ TOE-SYLVA`、`bloombloomgarden ↔ PFE` 两处同时保留已核验的单向流向边（见 §2.5 注与决策记录）。
 7. **归档谱系豁免 18 条**（§2.4），其中 `bloombloomgarden → FLORA` 是**运行期依赖已归档仓**的已知例外，迁移到活跃仓前必须保持登记。
 8. **未核验的仓级 status 37 个**：按保守口径，只要含一条 `unverified` 边即整仓 `unverified`；其中 3 个是空仓。
 9. **`ai-revit-refactored`** 缺 Windows + Revit 实机：相关验证一律 `NOT_VERIFIED`，本规范不声称其通过。
 10. **关系图不是依赖清单**：`consumes` 表示产物/口径复用，不等于运行期 import；`evidence-schema/UPSTREAM.md` 亦自述「不是依赖清单，也不表示认可上游的科学主张」。
+11. **PFE 是 TOE-SYLVA 的历史复制分叉，不是桥**：`PFE → TOE-SYLVA` 由 `consumes` 改登记为 `fork_of`（187 个共享提交恰为 PFE 最旧的 187 条历史，另加 65 个自有提交；`PFE∩bloombloomgarden=0`）。原 `consumes` 证据引用的门户 README 行号已漂移（L237 → L252），且 `sylva-release/` 实为历史副本，故不再按运行期消费登记。概念迁移方向为 bloom→PFE（`PFE → bloombloomgarden` `consumes`，已核验）。
+12. **TOE→bloom 的运行期依赖契约已漂移**：bloom 在 TOE 检出目录内执行 `git pull` / `rev-parse` / `lake`（`depends_on`，已核验）；但 bloom 现为 Kimi-only，TOE 侧仍按 `provider=zhipu` + `ZHIPU_API_KEY` 调用。两端均为只读对象，本次只登记不改代码。
+13. **bloom 回写 TOE 的 Lean 补丁链已断**：`research/formalization/` 下 13 份 JSON 与 `REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md` 登记的 `source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b` 在公开 TOE-SYLVA / PFE / bloom 的全 ref 均不存在；三处 `originalSha256` 与公开 TOE-SYLVA main 不符（其中两处在 CRLF 口径下与更早的公开修订一致，第三处在公开历史中无法复现）。bloom 侧 6 个 patch/proof 文件的登记哈希等于仓库内 LF 文件的 CRLF 口径哈希（Windows 生成 + `.gitattributes` 的 `* text=auto` 归一），**不计入断链**。

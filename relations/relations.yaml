@@ -107,6 +107,13 @@ relation_types:
     provider: none
     acyclic: true
     description: "A 取代 B（B 为被替代的旧版本）"
+  fork_of:
+    stored_in: upstream
+    subject: "分叉仓"
+    object: "源仓"
+    provider: object
+    acyclic: true
+    description: "A 是 B 的历史复制分叉：共享提交历史并叠加自有提交，内容自 B 复制而来；不表示运行期桥接"
   archived_into:
     stored_in: downstream
     subject: "已归档仓"
@@ -393,10 +400,11 @@ repos:
     role: "工程枢纽：Kimi 驱动的无界面研究工程控制系统（Next 16 + Express + Prisma）"
     status: unverified
     archived: false
-    relation_type: [consumes, crosswalk]
+    relation_type: [consumes, crosswalk, depends_on]
     evidence:
       - "bloombloomgarden/README.md L21：证据记录格式见 evidence-schema"
       - "yimeng2026/README.md L57：枢纽地位，卫星仓互不依赖、不反向控制枢纽"
+      - "bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：sync 接口只接受 TOE-SYLVA/PFE 两个仓，并在其检出目录内执行 git pull 与 rev-parse"
     upstream:
       - repo: FLORA
         type: consumes
@@ -404,10 +412,22 @@ repos:
         archived_upstream: true
         reason: "运行期依赖已归档仓：部署时需挂载 FLORA engine/，属已知例外，迁移到活跃仓前保持登记"
         evidence: "bloombloomgarden/docs/FLORA-INTEGRATION.md「本 PR 已自动完成」「部署」：从 github.com/yimeng2026/FLORA 引入闭环；把 FLORA engine/ 挂到 BIO_SERVICE_URL"
+      - repo: TOE-SYLVA
+        type: depends_on
+        status: verified
+        evidence: "bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：对 TOE-SYLVA 检出执行 git pull 与 rev-parse（TOE_SYLVA_PATH，缺省 ../TOE-SYLVA）；scripts/lean-evidence.mjs L27-L38：必须设 TOE_SYLVA_LEAN_PROJECT 与 TOE_SYLVA_PATH，运行时在 TOE 树内跑 git rev-parse 与 lake --version 并对选定 .lean 取 sha256；scripts/lean-self-check.mjs L170-L172、L203-L207：读 TOE_SYLVA_PATH 且要求该目录含 lakefile；src/app/api/research/sylva-sync/route.ts L19-L21：未配置 TOE_SYLVA_PATH 即抛错。契约已漂移：bloom 现为 Kimi-only（.env.example L1、L5；README.md L30；src/lib/research-llm.ts L1、L35-L38、L69），TOE 侧仍按 Zhipu key 调用（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）"
       - repo: evidence-schema
         type: crosswalk
         status: unverified
         evidence: "bloombloomgarden/README.md L21：「证据记录格式见 yimeng2026/evidence-schema」——口径指向，与 evidence-schema 登记的上游格式谱系方向相反，按双向声明处理"
+      - repo: TOE-SYLVA
+        type: crosswalk
+        status: unverified
+        evidence: "bloom→TOE 的 Lean 补丁回写链已断：research/formalization 下 13 份 JSON（11 个 *-lean-audit.json、reaction-lake-self-check.json、reaction-lean-history-diff.json）与 REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md 登记 source.commit=06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b（公开 TOE-SYLVA、PFE、bloom 全 ref 均无此提交）；三处 originalSha256 与公开 TOE-SYLVA main（d85d1d68，2026-12-15）不符——BerryConnection.lean 登记 2e0066e9063e3639ba16ce6105aaf965685e54a7a7c12f6ebef55ae6c5fc0ee8 / 实际 b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617，BerryCurvature.lean 登记 de9bcbd15cecc346b2a9135b8b44cb21cc3db4422775506d08928b94a8f5958d / 实际 b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7，TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean 登记 902c7e400e061bbac6d9c2955b463ba6adca4b3e12bd98e3b117524432df62c8 / 实际 e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a；bloom 自述「没有回写外部项目」（research/formalization/BERRY_CURVATURE_LEAN_AUDIT_2026-11-08.md L28）。反向声明：TOE 侧按 provider=zhipu 与 ZHIPU_API_KEY 调用 bloom（TOE-SYLVA/framework/paper_screen/run_pipeline.py L212、L258、L603）。按 §2.5 记为双向声明"
+      - repo: PFE
+        type: crosswalk
+        status: unverified
+        evidence: "反向运行期声明：bloombloomgarden/src/app/api/research/sync/route.ts L16-L31 允许 repo=PFE 并对 PFE_PATH（缺省 ../PFE）执行 git pull；PFE/PFE_ROADMAP.md L93 声称「自动回传 PFE 验证结果到千界花园」，但同文件 L131 端到端管道未勾选，PFE 自有提交 2026-07-02 记「qianjie sync (local JSON)」；与「概念迁移 bloom→PFE」方向相反且 PFE 已归档，按 §2.5 记为双向声明"
     downstream: []
   - id: conformance-kit
     line: ops
@@ -2237,18 +2257,24 @@ repos:
   - id: PFE
     line: sylva
     layer: foundation
-    role: "精密拟合工程（代理模型工程方法论），TOE-SYLVA 的工程应用主线；已归档只读"
+    role: "精密拟合工程（代理模型工程方法论），TOE-SYLVA 的历史复制分叉（非桥接）；已归档只读"
     status: unverified
     archived: true
-    relation_type: [archived_into, consumes, crosswalk]
+    relation_type: [archived_into, consumes, crosswalk, fork_of]
     evidence:
       - "PFE/README.md L5-L11：归档声明 + 与 TOE-SYLVA 的关系"
       - "GitHub 仓库描述（2026-12-15 实取）"
+      - "git 提交集合比对（2026-12-16 实取，git clone --filter=blob:none）：PFE 252 = 与 TOE-SYLVA 共享 187 + 自有 65；PFE∩bloombloomgarden=0；TOE-SYLVA∩bloombloomgarden=0"
+      - "PFE/README.md L35：sylva-release/ 为「TOE-SYLVA 发布引用（只读；历史副本待收敛）」；L161：sylva-release/ 不直接修改"
     upstream:
       - repo: TOE-SYLVA
+        type: fork_of
+        status: verified
+        evidence: "git rev-list 比对（2026-12-16 实取）：PFE 与 TOE-SYLVA 共享 187 个提交（2026-06-03 至 2026-06-29，恰为 PFE 最旧的 187 条历史），自有 65 个提交自 fe3b035（2026-06-30，父提交 f1c0b0fc 为共享提交）起，其中 41 条标题为 sync from TOE-SYLVA@…；PFE∩bloombloomgarden=0，PFE 未在 TOE 与 bloom 之间转发提交或产物，故为历史复制分叉而非桥接"
+      - repo: bloombloomgarden
         type: consumes
         status: verified
-        evidence: "PFE/README.md L11：SYLVA 是学术总纲（严格形式化），PFE 是工程应用（数值验证与工程部署）；yimeng2026/README.md L237：PFE 的 sylva-release/ 只读引用 TOE-SYLVA"
+        evidence: "PFE/docs/qianjie-garden-pattern.md L1、L10：千界花园架构模式「已学习并固化」；PFE/PFE_ROADMAP.md L87-L93：qianjie_bridge.py 为千界花园 API 客户端；PFE/docs/TOE_REPOSITORY_GOVERNANCE.md L60：研究调度与多模型工作流由 bloombloomgarden 承载；PFE 自有提交 2026-07-02「v4.10: pfe-bridges 千界花园集成线完成」与 2026-07-03「v4.13: 千界花园架构整合」；与 bloom 共享提交 0 个，迁移发生在概念与模式层，方向 bloom→PFE"
       - repo: evidence-schema
         type: crosswalk
         status: unverified

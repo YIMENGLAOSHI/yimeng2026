@@ -52,7 +52,7 @@ class TestYamlSubset(unittest.TestCase):
         data = load()
         self.assertEqual(data["owner"], "yimeng2026")
         self.assertEqual(len(data["repos"]), 97)
-        self.assertEqual(len(data["relation_types"]), 8)
+        self.assertEqual(len(data["relation_types"]), 9)
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("yaml"),
                          "PyYAML 未安装，跳过等价性测试")
