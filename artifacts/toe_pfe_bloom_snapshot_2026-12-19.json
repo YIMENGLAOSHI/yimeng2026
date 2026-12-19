@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-19",
+  "timestamp_utc": "2026-12-19T01:46:03.236014+00:00",
+  "owner": "yimeng2026",
+  "commit_sets": {
+    "repos": {
+      "PFE": {
+        "total_commits_all": 252,
+        "total_commits_main": 252,
+        "origin_main": "26f86be4877d07881786f6c499dec384634fbafe"
+      },
+      "TOE-SYLVA": {
+        "total_commits_all": 988,
+        "total_commits_main": 894,
+        "origin_main": "270b165bfc45adeebfb2626030fdf5793f7aae31"
+      },
+      "bloombloomgarden": {
+        "total_commits_all": 408,
+        "total_commits_main": 386,
+        "origin_main": "bf4bcee5f902451313a854a6fba674eb0d8dc851"
+      }
+    },
+    "intersections": {
+      "PFE∩TOE": 187,
+      "PFE自有": 65,
+      "PFE∩bloom": 0,
+      "TOE∩bloom": 0,
+      "PFE自有且有sync标记": 1,
+      "共享段恰为 PFE 最旧历史": true
+    }
+  },
+  "fork_boundary": {
+    "fe3b035_exists_in_pfe": true,
+    "fe3b035_parent_exists_in_toe": true,
+    "fe3b035_parent_sha": "f1c0b0fc3dafb4da65b5a28f7dfdf82c4cf21d30"
+  },
+  "bloom_missing_source_commit": {
+    "sha": "06cb70e503f60bd0c4a5bcadd4e9a0e837fcd01b",
+    "exists_in_toe": false,
+    "exists_in_pfe": false,
+    "exists_in_bloom": false,
+    "files_with_refs": {
+      "research/formalization/REACTION_NETWORK_LEAN_AUDIT_2026-11-08.md": 1,
+      "research/formalization/berry-connection-composition-lean-audit.json": 1,
+      "research/formalization/berry-connection-gauge-law-lean-audit.json": 1,
+      "research/formalization/berry-connection-identity-lean-audit.json": 1,
+      "research/formalization/berry-curvature-3d-lean-audit.json": 1,
+      "research/formalization/berry-curvature-integration-lean-audit.json": 1,
+      "research/formalization/berry-curvature-lean-audit.json": 1,
+      "research/formalization/berry-independent-models-lean-audit.json": 1,
+      "research/formalization/bloch-l2-instance-lean-audit.json": 1,
+      "research/formalization/bloch-l2-state-lean-audit.json": 1,
+      "research/formalization/first-chern-number-lean-audit.json": 1,
+      "research/formalization/reaction-lake-self-check.json": 4,
+      "research/formalization/reaction-lean-history-diff.json": 2,
+      "research/formalization/reaction-network-lean-audit.json": 1
+    },
+    "total_occurrences": 18,
+    "expected_to_be_zero": false
+  },
+  "toe_baseline_hashes": {
+    "sylva_formalization/SylvaFormalization/BerryConnection.lean": "b0b4d2dc04b1c56bf9a254c063d09347f7299ba42f6e6ea88b9b21988e584617",
+    "sylva_formalization/SylvaFormalization/BerryCurvature.lean": "b63c02e5a3c1b25fb68e67bdc40491414a2151e8cc77d6feed2194a313eeadf7",
+    "sylva_formalization/SylvaFormalization/TOE_SYLVA_Solutions/BerryCurvature_GaugeInvariance.lean": "e6d689600c121899bb7a5d77019c485494cb7e878ff80af92bf090236158984a"
+  }
+}
