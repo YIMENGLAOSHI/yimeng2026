@@ -12,6 +12,29 @@
 
 </div>
 
+<a id="njmu"></a>
+## 文献研究：njmu-literature
+
+[**njmu-literature**](https://github.com/yimeng2026/njmu-literature) — 南京医科大学、康达学院及直属附属医院的文献研究：师资名册、论文元数据、开放获取全文索引与三遍批判，以及教师 / 科室 / 院校三级画像。
+
+| 维度 | 现状（据仓库 README，2026-12-19） |
+|---|---|
+| 师资名册 | 4,174 条 / 3,831 人 / 22 个单位 |
+| 论文元数据 | 20,853 篇（开放获取 11,031 · 付费墙 9,822） |
+| 开放获取全文 | 531 个 PDF（1.66 GiB），全部通过 `%PDF` 头与 SHA-256 校验 |
+| 三遍批判 | 280 篇，每篇 3 遍 + `verdict` |
+| 代表作清单 | 6,730 条（2,761 位教师） |
+
+- **三遍批判**：每篇论文分三遍独立成文——方法 / 统计、证据与结论边界、写作与可复现性——`verdict.md` 只做汇总与评级，不重复正文。
+- **三级画像**：院校 → 科室 → 教师逐层落表（`hospital_metrics.csv` / `department_metrics.csv` / `person_metrics.csv`），含发文量、年份分布、OA 比例、Top 期刊与合作者。
+- **可追溯**：`PROVENANCE.csv` 逐文件登记 path / sha256 / DOI / license / 可否再分发，配合 `RIGHTS.md` 与 `DATA_POLICY.md` 说明口径。
+- **边界**：只取开放获取全文，付费墙论文仅留元数据、不落文件；名册只覆盖可核实单位的人，不代表学校全部论文；匹配校准样本高 / 中置信层准确率 96.7%，不用于个人考核、职称等强判断场景。
+
+→ 仓库入口：[github.com/yimeng2026/njmu-literature](https://github.com/yimeng2026/njmu-literature)
+
+---
+
+
 ---
 
 <a id="nav"></a>
