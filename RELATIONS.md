@@ -7,11 +7,11 @@
 
 | 项 | 数值 |
 |---|---|
-| 登记仓库 | 97（83 活跃 / 14 归档） |
-| 关系（边） | 268（verified 234 / unverified 34） |
+| 登记仓库 | 99（85 活跃 / 14 归档） |
+| 关系（边） | 276（verified 242 / unverified 34） |
 | unverified 仓库 | 37 |
 | 归档谱系豁免（archived_upstream） | 18 |
-| 命名例外 | 25 条（涉及 21 个仓） |
+| 命名例外 | 27 条（涉及 23 个仓） |
 | 产业链 | 5 条产业链 + 1 条地基线 |
 
 ## 分层分布
@@ -19,10 +19,10 @@
 | 层 | 仓数 | 判定 |
 |---|---|---|
 | `foundation` 地基/基础设施 | 13 | 被多条产线共同依赖、自身不产出业务结论：形式化地基、跨仓证据规范、公共契约层、运行时枢纽 |
-| `vertical` 垂直产线 | 43 | 产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等） |
+| `vertical` 垂直产线 | 44 | 产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等） |
 | `tooling` 工具与审计 | 24 | 可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算 |
 | `portal` 门户与治理 | 11 | 目录、注册表、映射表、状态机、评分与案例等治理件；只放目录/状态/锚点 |
-| `template` 模板与索引 | 6 | 可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果 |
+| `template` 模板与索引 | 7 | 可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果 |
 
 ## 产线分布
 
@@ -39,7 +39,7 @@
 | `garden` | 44 | 千界花园 |
 | `music` | 2 | 音乐线 |
 | `node` | 2 | SID 金标准节点 |
-| `ops` | 2 | 交付与标准 |
+| `ops` | 4 | 交付与标准 |
 | `petro` | 16 | P 系能源化工 |
 | `portal` | 2 | 组织门户 |
 | `sylva` | 9 | 形式化地基线 |
@@ -88,7 +88,7 @@
 | 类型 | 条数 | 登记位置 | 供给方 | 允许成环 | 定义 |
 |---|---|---|---|---|---|
 | `archived_into` | 14 | downstream | none | 否 | A 已归档，其内容并入或冷存进 B；承接方必须活跃且唯一 |
-| `consumes` | 156 | upstream | object | 否 | A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import） |
+| `consumes` | 164 | upstream | object | 否 | A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import） |
 | `crosswalk` | 72 | upstream | none | 是 | A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定） |
 | `depends_on` | 7 | upstream | object | 否 | A 的运行/复算/构建需要 B（代码、引擎、运行环境） |
 | `fork_of` | 1 | upstream | object | 否 | A 是 B 的历史复制分叉：共享提交历史并叠加自有提交，内容自 B 复制而来；不表示运行期桥接 |
@@ -101,6 +101,8 @@
 
 | 仓 | 规则 | 原因 | 迁移建议 |
 |---|---|---|---|
+| `research-os` | `prefix` | 跨线方法层底座仓，非单一产线；使用 research- 作为方法层前缀 | 保持不变；后续方法层仓沿用 research- 前缀 |
+| `flow-topological-storage` | `prefix` | research-os 第一个项目仓，描述性全名，无产线前缀 | 保持不变；后续项目仓优先使用产线前缀 |
 | `TOE-SYLVA` | `charset` | 地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀 | 保持不变；新仓一律小写 kebab-case，不得再用全大写品牌名 |
 | `TOE-SYLVA` | `prefix` | 品牌名无产线前缀 | 保持不变；后续拆出的仓使用 sylva- 前缀 |
 | `PFE` | `charset` | 地基线品牌仓，全大写 | 保持不变；不得在新仓复用 |
@@ -241,9 +243,11 @@
 
 （无）
 
-**下游**（0）
+**下游**（1）
 
-（无）
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `research-os` | `consumes` | verified | research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用 |
 
 **仓级证据**
 
@@ -329,7 +333,7 @@
 | `materials-ria-audit` | `mirror` | verified | evidence-schema/README.md L296-L304：registry/anchors.json 为派生镜像，由 tools/sync_anchors.py 从 materials-ria-audit 同步，绝不手改 verified |
 | `ria-instruments` | `produces` | verified | ria-instruments/README.md L87：关联项目「evidence-schema \| 复算脚本服务对象」；仓库描述：产出 evidence-schema 中每个已发布数字的生成器 |
 
-**下游**（28）
+**下游**（29）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
@@ -343,6 +347,7 @@
 | `garden-openbim-adapter` | `consumes` | verified | garden-openbim-adapter/README.md L30：关联项目「evidence-schema \| 判定五态口径」 |
 | `materials-ria-audit` | `consumes` | verified | materials-ria-audit/README.md L6：继承自 evidence-schema 的 8 条判据（ANCHOR / HEADLINE / BENCHLEAK / ENDPOINT / LICENSE / COUNTERFACTUAL / REGSTATUS / MODELTRANSPARENCY），新增 2 条面向材料 |
 | `petro-templates` | `consumes` | verified | petro-templates/templates/energy-chemicals/example.evidence.json 显式引用 $schema: github.com/yimeng2026/evidence-schema/schemas/evidence-record.schema.json；required 字段（schemaVersion=1.0.0、levelClaim.permits/forbids、scope、attestation、sources、limitations、nextAction、history）全部对齐 evidence-schema evidence-record.schema.json（Agent 2026-12-16 实取核验） |
+| `research-os` | `consumes` | verified | research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用 |
 | `sylva-ctia` | `consumes` | verified | sylva-ctia/README.md L96：关联项目「evidence-schema \| 证据格式」 |
 | `sylva-sva` | `consumes` | verified | sylva-sva/README.md L45：关联项目「evidence-schema \| 证据格式」 |
 | `sylva-vea` | `consumes` | verified | sylva-vea/README.md L42：关联项目「evidence-schema \| 证据格式」 |
@@ -423,6 +428,29 @@
 
 - flora-vcell-audit/README.md L1：VCIA - Virtual-Cell Integrity Audit (FLORA upgrade arm)
 - flora-vcell-audit/README.md L31-L33：关联项目表
+
+### flow-topological-storage
+
+- 产线 `ops` ｜ 层 `vertical` ｜ 状态 `verified`
+- 定位：research-os 第一个项目：流动拓扑存储的谱指纹码本与抗抽取验证
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `research-os` | `consumes` | verified | flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成 |
+| `TOE-SYLVA` | `consumes` | verified | flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- flow-topological-storage/README.md：以全局不变量编码、可流动、抗抽取为定位；C-1/C-1b 零硬件实验可复跑
+- 回写 garden-feasibility：scouting/cases/18 与 news/18 已登记（文字证据，不登记为图边以避免与 research-os consumes garden-feasibility 成环）
+- flow-topological-storage/docs/立项说明书.md：四门评审 GO、S5–S6 已执行、C-2 外协待办
 
 ### frontier-breakthrough
 
@@ -957,11 +985,12 @@
 | `garden-stage-gate` | `consumes` | verified | garden-feasibility/docs/复用矩阵.md：G0 模板（复用对象编号→仓库映射取自 garden-index） |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：N1 可行性评分「唯一贡献」行 |
 
-**下游**（2）
+**下游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `garden-cea` | `consumes` | verified | garden-cea/README.md L71：关联项目「garden-feasibility \| 可行性评分方法可复用于本线各迁移方案」；garden-feasibility/README.md L81：garden-cea 为「本仓评分方法的使用方」 |
+| `research-os` | `consumes` | verified | research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：N1 可行性评分「唯一贡献」行 |
 
 **仓级证据**
@@ -1600,7 +1629,7 @@
 | `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G0 预注册锁定机制「唯一贡献」行 |
 
-**下游**（24）
+**下游**（25）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
@@ -1625,6 +1654,7 @@
 | `garden-sim2real` | `consumes` | verified | garden-sim2real/docs/复用矩阵.md：G0 模板 |
 | `garden-sindy-null` | `consumes` | verified | garden-sindy-null/docs/复用矩阵.md：G0 数据纪律 |
 | `garden-templates` | `consumes` | verified | garden-templates/docs/领域模板说明.md：每个领域模板包含「数据纪律（继承 G0）」 |
+| `research-os` | `consumes` | verified | research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用 |
 | `evidence-schema` | `crosswalk` | unverified | garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：G0 预注册锁定机制「唯一贡献」行 |
 | `garden-demo` | `depends_on` | verified | garden-demo/README.md L14：依赖——C1-C5 契约见 garden-stage-gate |
@@ -2390,6 +2420,34 @@
 - product-forge/README.md L12-L14：17 个行业垂直 +「设计思路借鉴 ai-revit-refactored，代码为独立实现」
 - product-forge/pyproject.toml：forge CLI 入口
 
+### research-os
+
+- 产线 `ops` ｜ 层 `template` ｜ 状态 `verified`
+- 定位：科研+产品流水线底座：S0–S9、猜想登记册、模板与 append-only 台账
+- 登记的关系类型：`consumes`
+
+**上游**（6）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `conformance-kit` | `consumes` | verified | research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用 |
+| `evidence-schema` | `consumes` | verified | research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用 |
+| `garden-feasibility` | `consumes` | verified | research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用 |
+| `garden-stage-gate` | `consumes` | verified | research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用 |
+| `TOE-SYLVA` | `consumes` | verified | research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单 |
+| `yimeng2026` | `consumes` | verified | research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记 |
+
+**下游**（1）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `flow-topological-storage` | `consumes` | verified | flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成 |
+
+**仓级证据**
+
+- research-os/README.md：定位为把挖理论→找局限→造猜想→做实验→立项目→出产品→回流固化成可复用流程
+- research-os/METHOD.md §0：从 garden-stage-gate、garden-feasibility/scouting、scholar-ip-kit、evidence-schema、conformance-kit、yimeng2026、TOE-SYLVA 抽取机制
+
 ### ria-instruments
 
 - 产线 `audit` ｜ 层 `tooling` ｜ 状态 `verified`
@@ -2705,13 +2763,15 @@
 | `evidence-schema` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-registry` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 
-**下游**（15）
+**下游**（17）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
 | `evidence-schema` | `consumes` | verified | evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（证明状态 / 公理登记 / 模块健康度，低保真映射） |
 | `FLORA` | `consumes` | verified | FLORA/README.md L90：TOE-SYLVA 在 FLORA 里不是「另一个模型」，而是契约层的可审计地基（把 L1 schema 的硬不变量写死） |
+| `flow-topological-storage` | `consumes` | verified | flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用 |
 | `materials-ria-audit` | `consumes` | verified | materials-ria-audit/README.md L3：把 TOE-SYLVA 形式化审计中提炼的「替身对象/前提偷渡」教训外推到材料榜单与超导主张；L10：RIA-J-SHADOWDEF 判据案例 TOE-SYLVA riemannZeta |
+| `research-os` | `consumes` | verified | research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单 |
 | `ria-instruments` | `consumes` | verified | ria-instruments/README.md L40：被审对象 yimeng2026/TOE-SYLVA @ dfc8b037475d0487c2966b3afd03f0c473cb9f10；ria-instruments/instruments/toe_sylva_markers.py |
 | `scale-origination-killtest` | `consumes` | verified | scale-origination-killtest/README.md L73：关联项目「framework/09 窄可证伪 pilot」；仓库描述：把 TOE-SYLVA framework/09 的 M_W「涌现推导」判成拟合 |
 | `sylva-compile-baseline` | `consumes` | verified | sylva-compile-baseline/README.md：Machine-verifiable compile baseline for the TOE-SYLVA Lean corpus；TOE-SYLVA/README.md L172：关联项目「可编译基线」 |
@@ -2793,10 +2853,11 @@
 | `garden-index` | `crosswalk` | verified | yimeng2026/README.md L88 与 garden-index/README.md：门户「全仓索引」与花园「全花园目录」为两套同源目录（均由 GitHub API 生成，收录口径不同） |
 | `garden-registry` | `crosswalk` | verified | yimeng2026/README.md L89、L238：门户登记 garden-registry 为运营登记入口；归档仓以 garden-registry 为最新有效版本指针 |
 
-**下游**（2）
+**下游**（3）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
+| `research-os` | `consumes` | verified | research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记 |
 | `garden-index` | `crosswalk` | verified | yimeng2026/README.md L88 与 garden-index/README.md：门户「全仓索引」与花园「全花园目录」为两套同源目录（均由 GitHub API 生成，收录口径不同） |
 | `garden-registry` | `crosswalk` | verified | yimeng2026/README.md L89、L238：门户登记 garden-registry 为运营登记入口；归档仓以 garden-registry 为最新有效版本指针 |
 
@@ -2850,6 +2911,7 @@ graph LR
     ai_revit_refactored["ai-revit-refactored"]
     bloom_scores["bloom-scores"]
     drug_line["drug-line"]
+    flow_topological_storage["flow-topological-storage"]
     frontier_breakthrough["frontier-breakthrough（归档）"]
     fyp109_map["fyp109-map"]
     garden_archive_decision["garden-archive-decision"]
@@ -2937,6 +2999,7 @@ graph LR
     garden_templates["garden-templates"]
     petro_index["petro-index"]
     petro_templates["petro-templates"]
+    research_os["research-os"]
   end
   ai_capsule -->|consumes| score_universal_ir
   bloom_scores -->|consumes| garden_widgets
@@ -2965,6 +3028,8 @@ graph LR
   flora_vcell_audit -->|consumes| FLORA
   flora_vcell_audit -.->|crosswalk| garden_audit_live
   flora_vcell_audit -->|produces| garden_null_registry
+  flow_topological_storage -->|consumes| research_os
+  flow_topological_storage -->|consumes| TOE_SYLVA
   frontier_breakthrough -->|archived_into?| garden_registry
   frontier_breakthrough -.->|crosswalk| evidence_schema
   garden_audit_live -->|consumes| garden_baserate
@@ -3178,6 +3243,12 @@ graph LR
   PFE -.->|crosswalk| evidence_schema
   PFE -->|fork_of| TOE_SYLVA
   product_forge -.->|crosswalk| ai_revit_refactored
+  research_os -->|consumes| conformance_kit
+  research_os -->|consumes| evidence_schema
+  research_os -->|consumes| garden_feasibility
+  research_os -->|consumes| garden_stage_gate
+  research_os -->|consumes| TOE_SYLVA
+  research_os -->|consumes| yimeng2026
   ria_instruments -->|consumes| TOE_SYLVA
   ria_instruments -->|produces| evidence_schema
   ria_instruments -->|produces| garden_meta_audit

@@ -337,6 +337,26 @@
     },
     {
       "archived_upstream": false,
+      "evidence": "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成",
+      "flow": "research-os->flow-topological-storage",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "flow-topological-storage",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用",
+      "flow": "TOE-SYLVA->flow-topological-storage",
+      "object": "TOE-SYLVA",
+      "reason": null,
+      "status": "verified",
+      "subject": "flow-topological-storage",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
       "evidence": "frontier-breakthrough/README.md L6：内容保留作历史追溯；最新有效版本见 garden-registry（指针声明存在，但 garden-registry/docs/运营登记.md 34 仓状态表仅覆盖 garden-* 系列仓，未收录 frontier-breakthrough——承接范围不匹配，保留待后续核验）",
       "flow": "frontier-breakthrough->garden-registry",
       "object": "garden-registry",
@@ -2467,6 +2487,66 @@
     },
     {
       "archived_upstream": false,
+      "evidence": "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用",
+      "flow": "conformance-kit->research-os",
+      "object": "conformance-kit",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用",
+      "flow": "evidence-schema->research-os",
+      "object": "evidence-schema",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用",
+      "flow": "garden-feasibility->research-os",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用",
+      "flow": "garden-stage-gate->research-os",
+      "object": "garden-stage-gate",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单",
+      "flow": "TOE-SYLVA->research-os",
+      "object": "TOE-SYLVA",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记",
+      "flow": "yimeng2026->research-os",
+      "object": "yimeng2026",
+      "reason": null,
+      "status": "verified",
+      "subject": "research-os",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
       "evidence": "ria-instruments/README.md L40：被审对象 yimeng2026/TOE-SYLVA @ dfc8b037475d0487c2966b3afd03f0c473cb9f10；ria-instruments/instruments/toe_sylva_markers.py",
       "flow": "TOE-SYLVA->ria-instruments",
       "object": "TOE-SYLVA",
@@ -2747,6 +2827,18 @@
     }
   ],
   "exceptions": [
+    {
+      "migration": "保持不变；后续方法层仓沿用 research- 前缀",
+      "reason": "跨线方法层底座仓，非单一产线；使用 research- 作为方法层前缀",
+      "repo": "research-os",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；后续项目仓优先使用产线前缀",
+      "reason": "research-os 第一个项目仓，描述性全名，无产线前缀",
+      "repo": "flow-topological-storage",
+      "rule": "prefix"
+    },
     {
       "migration": "保持不变；新仓一律小写 kebab-case，不得再用全大写品牌名",
       "reason": "地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀",
@@ -3461,7 +3553,14 @@
     },
     {
       "archived": false,
-      "downstream": [],
+      "downstream": [
+        {
+          "evidence": "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ],
       "evidence": [
         "GitHub 仓库描述（2026-12-15 实取）：Standards as code: cross-domain conformance kits and evidence receipts",
         "GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）"
@@ -3616,6 +3715,12 @@
         {
           "evidence": "petro-templates/templates/energy-chemicals/example.evidence.json 显式引用 $schema: github.com/yimeng2026/evidence-schema/schemas/evidence-record.schema.json；required 字段（schemaVersion=1.0.0、levelClaim.permits/forbids、scope、attestation、sources、limitations、nextAction、history）全部对齐 evidence-schema evidence-record.schema.json（Agent 2026-12-16 实取核验）",
           "repo": "petro-templates",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用",
+          "repo": "research-os",
           "status": "verified",
           "type": "consumes"
         },
@@ -4188,6 +4293,58 @@
           "repo": "garden-audit-live",
           "status": "verified",
           "type": "crosswalk"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "flow-topological-storage/README.md：以全局不变量编码、可流动、抗抽取为定位；C-1/C-1b 零硬件实验可复跑",
+        "回写 garden-feasibility：scouting/cases/18 与 news/18 已登记（文字证据，不登记为图边以避免与 research-os consumes garden-feasibility 成环）",
+        "flow-topological-storage/docs/立项说明书.md：四门评审 GO、S5–S6 已执行、C-2 外协待办"
+      ],
+      "id": "flow-topological-storage",
+      "layer": "vertical",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用",
+            "reason": null,
+            "repo": "TOE-SYLVA",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "research-os 第一个项目：流动拓扑存储的谱指纹码本与抗抽取验证",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用",
+          "repo": "TOE-SYLVA",
+          "status": "verified",
+          "type": "consumes"
         }
       ]
     },
@@ -5993,6 +6150,12 @@
         {
           "evidence": "garden-cea/README.md L71：关联项目「garden-feasibility | 可行性评分方法可复用于本线各迁移方案」；garden-feasibility/README.md L81：garden-cea 为「本仓评分方法的使用方」",
           "repo": "garden-cea",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用",
+          "repo": "research-os",
           "status": "verified",
           "type": "consumes"
         },
@@ -8374,6 +8537,12 @@
           "type": "consumes"
         },
         {
+          "evidence": "research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "garden-stage-gate/docs/复用矩阵.md：yimeng2026/evidence-schema（provenance 四元组、generate-don't-author、写后回读断言）——采纳方式标注为「待定（直接依赖/fork模板/只读参考）」；Agent 2026-12-16 实取：无直接 import evidence-schema；与 evidence-schema consumes garden-fcf、garden-fcf consumes garden-stage-gate 构成三元环，crosswalk 方向待定",
           "repo": "evidence-schema",
           "status": "unverified",
@@ -10740,6 +10909,120 @@
       "archived": false,
       "downstream": [
         {
+          "evidence": "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成",
+          "repo": "flow-topological-storage",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ],
+      "evidence": [
+        "research-os/README.md：定位为把挖理论→找局限→造猜想→做实验→立项目→出产品→回流固化成可复用流程",
+        "research-os/METHOD.md §0：从 garden-stage-gate、garden-feasibility/scouting、scholar-ip-kit、evidence-schema、conformance-kit、yimeng2026、TOE-SYLVA 抽取机制"
+      ],
+      "id": "research-os",
+      "layer": "template",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用",
+            "reason": null,
+            "repo": "garden-stage-gate",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用",
+            "reason": null,
+            "repo": "evidence-schema",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用",
+            "reason": null,
+            "repo": "conformance-kit",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单",
+            "reason": null,
+            "repo": "TOE-SYLVA",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记",
+            "reason": null,
+            "repo": "yimeng2026",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "科研+产品流水线底座：S0–S9、猜想登记册、模板与 append-only 台账",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用",
+          "repo": "conformance-kit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用",
+          "repo": "evidence-schema",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用",
+          "repo": "garden-stage-gate",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单",
+          "repo": "TOE-SYLVA",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记",
+          "repo": "yimeng2026",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [
+        {
           "evidence": "garden-gatekeeper/docs/复用矩阵.md：ria-instruments 的 lib.py 回归自测模式（把已知失效模式写成断言）",
           "repo": "garden-gatekeeper",
           "status": "verified",
@@ -11410,8 +11693,20 @@
           "type": "consumes"
         },
         {
+          "evidence": "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用",
+          "repo": "flow-topological-storage",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "materials-ria-audit/README.md L3：把 TOE-SYLVA 形式化审计中提炼的「替身对象/前提偷渡」教训外推到材料榜单与超导主张；L10：RIA-J-SHADOWDEF 判据案例 TOE-SYLVA riemannZeta",
           "repo": "materials-ria-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单",
+          "repo": "research-os",
           "status": "verified",
           "type": "consumes"
         },
@@ -11692,6 +11987,12 @@
       "archived": false,
       "downstream": [
         {
+          "evidence": "research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "yimeng2026/README.md L88 与 garden-index/README.md：门户「全仓索引」与花园「全花园目录」为两套同源目录（均由 GitHub API 生成，收录口径不同）",
           "repo": "garden-index",
           "status": "verified",
@@ -11792,14 +12093,14 @@
   ],
   "source": "relations/relations.yaml",
   "stats": {
-    "active_repos": 83,
+    "active_repos": 85,
     "archived_repos": 14,
     "archived_upstream_exemptions": 18,
     "chains": 6,
-    "edges": 268,
+    "edges": 276,
     "edges_by_type": {
       "archived_into": 14,
-      "consumes": 156,
+      "consumes": 164,
       "crosswalk": 72,
       "depends_on": 7,
       "fork_of": 1,
@@ -11808,13 +12109,13 @@
       "publishes": 1
     },
     "industry_chains": 5,
-    "naming_exception_repos": 21,
-    "naming_exceptions": 25,
-    "repos": 97,
+    "naming_exception_repos": 23,
+    "naming_exceptions": 27,
+    "repos": 99,
     "unverified_edges": 34,
     "unverified_repos": 37,
-    "verified_edges": 234,
-    "verified_repos": 60
+    "verified_edges": 242,
+    "verified_repos": 62
   },
   "version": 1
 }

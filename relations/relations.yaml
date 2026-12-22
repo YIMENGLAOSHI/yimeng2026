@@ -214,6 +214,14 @@ naming:
       reason: "SID 命题二：自称统一/终极的命名默认 Suspended"
 
 exceptions:
+  - repo: research-os
+    rule: prefix
+    reason: "跨线方法层底座仓，非单一产线；使用 research- 作为方法层前缀"
+    migration: "保持不变；后续方法层仓沿用 research- 前缀"
+  - repo: flow-topological-storage
+    rule: prefix
+    reason: "research-os 第一个项目仓，描述性全名，无产线前缀"
+    migration: "保持不变；后续项目仓优先使用产线前缀"
   - repo: TOE-SYLVA
     rule: charset
     reason: "地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀"
@@ -436,6 +444,63 @@ repos:
       - "GitHub 仓库描述（2026-12-15 实取）：Standards as code: cross-domain conformance kits and evidence receipts"
       - "GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）"
     upstream: []
+    downstream: []
+  - id: research-os
+    line: ops
+    layer: template
+    role: "科研+产品流水线底座：S0–S9、猜想登记册、模板与 append-only 台账"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "research-os/README.md：定位为把挖理论→找局限→造猜想→做实验→立项目→出产品→回流固化成可复用流程"
+      - "research-os/METHOD.md §0：从 garden-stage-gate、garden-feasibility/scouting、scholar-ip-kit、evidence-schema、conformance-kit、yimeng2026、TOE-SYLVA 抽取机制"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用"
+      - repo: garden-stage-gate
+        type: consumes
+        status: verified
+        evidence: "research-os/METHOD.md §0：预注册、阶段门、五态判定、append-only 台账沿用"
+      - repo: evidence-schema
+        type: consumes
+        status: verified
+        evidence: "research-os/METHOD.md §0：证据格式单一事实源、生成表体不手改、不可自动升级硬边界沿用"
+      - repo: conformance-kit
+        type: consumes
+        status: verified
+        evidence: "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单"
+      - repo: yimeng2026
+        type: consumes
+        status: verified
+        evidence: "research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记"
+    downstream: []
+  - id: flow-topological-storage
+    line: ops
+    layer: vertical
+    role: "research-os 第一个项目：流动拓扑存储的谱指纹码本与抗抽取验证"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "flow-topological-storage/README.md：以全局不变量编码、可流动、抗抽取为定位；C-1/C-1b 零硬件实验可复跑"
+      - "回写 garden-feasibility：scouting/cases/18 与 news/18 已登记（文字证据，不登记为图边以避免与 research-os consumes garden-feasibility 成环）"
+      - "flow-topological-storage/docs/立项说明书.md：四门评审 GO、S5–S6 已执行、C-2 外协待办"
+    upstream:
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用"
     downstream: []
   - id: delivery-os
     line: ops

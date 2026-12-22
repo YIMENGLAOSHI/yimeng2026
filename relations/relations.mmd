@@ -19,6 +19,7 @@ graph LR
     ai_revit_refactored["ai-revit-refactored"]
     bloom_scores["bloom-scores"]
     drug_line["drug-line"]
+    flow_topological_storage["flow-topological-storage"]
     frontier_breakthrough["frontier-breakthrough（归档）"]
     fyp109_map["fyp109-map"]
     garden_archive_decision["garden-archive-decision"]
@@ -106,6 +107,7 @@ graph LR
     garden_templates["garden-templates"]
     petro_index["petro-index"]
     petro_templates["petro-templates"]
+    research_os["research-os"]
   end
   ai_capsule -->|consumes| score_universal_ir
   bloom_scores -->|consumes| garden_widgets
@@ -134,6 +136,8 @@ graph LR
   flora_vcell_audit -->|consumes| FLORA
   flora_vcell_audit -.->|crosswalk| garden_audit_live
   flora_vcell_audit -->|produces| garden_null_registry
+  flow_topological_storage -->|consumes| research_os
+  flow_topological_storage -->|consumes| TOE_SYLVA
   frontier_breakthrough -->|archived_into?| garden_registry
   frontier_breakthrough -.->|crosswalk| evidence_schema
   garden_audit_live -->|consumes| garden_baserate
@@ -347,6 +351,12 @@ graph LR
   PFE -.->|crosswalk| evidence_schema
   PFE -->|fork_of| TOE_SYLVA
   product_forge -.->|crosswalk| ai_revit_refactored
+  research_os -->|consumes| conformance_kit
+  research_os -->|consumes| evidence_schema
+  research_os -->|consumes| garden_feasibility
+  research_os -->|consumes| garden_stage_gate
+  research_os -->|consumes| TOE_SYLVA
+  research_os -->|consumes| yimeng2026
   ria_instruments -->|consumes| TOE_SYLVA
   ria_instruments -->|produces| evidence_schema
   ria_instruments -->|produces| garden_meta_audit
