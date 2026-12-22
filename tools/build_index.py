@@ -90,6 +90,16 @@ GROUPS = [
     ("横向基础设施", [
         "conformance-kit", "delivery-os", "fyp109-map", "scholar-ip-kit",
     ]),
+    ("research-os 方法与执行线", [
+        "research-os", "flow-topological-storage",
+        "axiom-debt-dashboard", "claim-proof-graph", "degeneracy-phase-study",
+        "hoptether", "cave-slam-bench", "cavegs-audit", "cavewire",
+        "solid-state-audit", "ai-compute-audit", "hopto-audit", "caveofdr-sim",
+        "minilidar-supply-audit", "hop-damping-sweep", "semi-equip-audit",
+        "humanoid-joint-bench", "hydrogen-lcoh", "surgical-robot-audit",
+        "medimaging-audit", "evtol-cost-audit", "leo-constellation-audit",
+        "eda-coverage-audit",
+    ]),
 ]
 
 

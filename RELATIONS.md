@@ -7,11 +7,11 @@
 
 | 项 | 数值 |
 |---|---|
-| 登记仓库 | 99（85 活跃 / 14 归档） |
-| 关系（边） | 276（verified 242 / unverified 34） |
+| 登记仓库 | 120（106 活跃 / 14 归档） |
+| 关系（边） | 319（verified 285 / unverified 34） |
 | unverified 仓库 | 37 |
 | 归档谱系豁免（archived_upstream） | 18 |
-| 命名例外 | 27 条（涉及 23 个仓） |
+| 命名例外 | 47 条（涉及 43 个仓） |
 | 产业链 | 5 条产业链 + 1 条地基线 |
 
 ## 分层分布
@@ -20,7 +20,7 @@
 |---|---|---|
 | `foundation` 地基/基础设施 | 13 | 被多条产线共同依赖、自身不产出业务结论：形式化地基、跨仓证据规范、公共契约层、运行时枢纽 |
 | `vertical` 垂直产线 | 44 | 产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等） |
-| `tooling` 工具与审计 | 24 | 可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算 |
+| `tooling` 工具与审计 | 45 | 可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算 |
 | `portal` 门户与治理 | 11 | 目录、注册表、映射表、状态机、评分与案例等治理件；只放目录/状态/锚点 |
 | `template` 模板与索引 | 7 | 可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果 |
 
@@ -39,7 +39,7 @@
 | `garden` | 44 | 千界花园 |
 | `music` | 2 | 音乐线 |
 | `node` | 2 | SID 金标准节点 |
-| `ops` | 4 | 交付与标准 |
+| `ops` | 25 | 交付与标准 |
 | `petro` | 16 | P 系能源化工 |
 | `portal` | 2 | 组织门户 |
 | `sylva` | 9 | 形式化地基线 |
@@ -88,8 +88,8 @@
 | 类型 | 条数 | 登记位置 | 供给方 | 允许成环 | 定义 |
 |---|---|---|---|---|---|
 | `archived_into` | 14 | downstream | none | 否 | A 已归档，其内容并入或冷存进 B；承接方必须活跃且唯一 |
-| `consumes` | 164 | upstream | object | 否 | A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import） |
-| `crosswalk` | 72 | upstream | none | 是 | A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定） |
+| `consumes` | 206 | upstream | object | 否 | A 读取或复用 B 的产物、数据、模板、口径（不含运行期 import） |
+| `crosswalk` | 73 | upstream | none | 是 | A 与 B 之间存在跨线映射或同构/姊妹关系（对称，不进入成环判定） |
 | `depends_on` | 7 | upstream | object | 否 | A 的运行/复算/构建需要 B（代码、引擎、运行环境） |
 | `fork_of` | 1 | upstream | object | 否 | A 是 B 的历史复制分叉：共享提交历史并叠加自有提交，内容自 B 复制而来；不表示运行期桥接 |
 | `mirror` | 2 | upstream | object | 是 | A 是 B 的派生镜像/只读快照（generate-don't-author） |
@@ -103,6 +103,26 @@
 |---|---|---|---|
 | `research-os` | `prefix` | 跨线方法层底座仓，非单一产线；使用 research- 作为方法层前缀 | 保持不变；后续方法层仓沿用 research- 前缀 |
 | `flow-topological-storage` | `prefix` | research-os 第一个项目仓，描述性全名，无产线前缀 | 保持不变；后续项目仓优先使用产线前缀 |
+| `axiom-debt-dashboard` | `prefix` | research-os S9 涌现的方法层审计仓，描述性全名 | 保持不变；后续 S9 涌现仓沿用描述性全名 + exceptions 登记 |
+| `claim-proof-graph` | `prefix` | research-os S9 涌现的方法层工具仓，描述性全名 | 保持不变 |
+| `degeneracy-phase-study` | `prefix` | research-os S9 涌现的研究仓，描述性全名 | 保持不变 |
+| `eda-coverage-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `evtol-cost-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `hop-damping-sweep` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `hoptether` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `hopto-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `humanoid-joint-bench` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `hydrogen-lcoh` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `leo-constellation-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `medimaging-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `minilidar-supply-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `semi-equip-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `solid-state-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `surgical-robot-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `cave-slam-bench` | `prefix` | garden-feasibility 地下簇执行仓，领域描述性全名 | 保持不变；执行仓统一走 exceptions 登记 |
+| `cavegs-audit` | `prefix` | garden-feasibility 地下簇执行仓，领域描述性全名 | 保持不变；执行仓统一走 exceptions 登记 |
+| `caveofdr-sim` | `prefix` | garden-feasibility 地下簇执行仓，领域描述性全名 | 保持不变；执行仓统一走 exceptions 登记 |
+| `cavewire` | `prefix` | garden-feasibility 地下簇执行仓，领域描述性全名 | 保持不变；执行仓统一走 exceptions 登记 |
 | `TOE-SYLVA` | `charset` | 地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀 | 保持不变；新仓一律小写 kebab-case，不得再用全大写品牌名 |
 | `TOE-SYLVA` | `prefix` | 品牌名无产线前缀 | 保持不变；后续拆出的仓使用 sylva- 前缀 |
 | `PFE` | `charset` | 地基线品牌仓，全大写 | 保持不变；不得在新仓复用 |
@@ -157,6 +177,28 @@
 - ai-capsule/README.md L129：从 score-universal-ir 里抽象出来
 - ai-capsule/README.md L21：零外部依赖，Python 3.10+
 
+### ai-compute-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：16 AI 算力：四项边界声明 + PUE 检查器（执行线，garden-feasibility 16）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16 |
+| `research-os` | `consumes` | verified | ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- ai-compute-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 16 execution 字段登记
+
 ### ai-revit-refactored
 
 - 产线 `building` ｜ 层 `vertical` ｜ 状态 `verified`
@@ -180,6 +222,31 @@
 
 - ai-revit-refactored/README.md L145：关联项目「garden-openbim-adapter（T1 后端消费本仓 IR）」
 - 团队约定：缺 Windows + Revit 实机时一律记 NOT_VERIFIED
+
+### axiom-debt-dashboard
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：S9 涌现 #19：公理债务台账 + 仪表盘生成器，检验 C-002 占位公理可清偿
+- 登记的关系类型：`consumes`
+
+**上游**（3）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `research-os` | `consumes` | verified | axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目 |
+| `TOE-SYLVA` | `consumes` | verified | axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字 |
+| `claim-proof-graph` | `crosswalk` | verified | claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接 |
+
+**下游**（1）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `claim-proof-graph` | `crosswalk` | verified | claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接 |
+
+**仓级证据**
+
+- axiom-debt-dashboard/README.md：C-002 样本级检验口径与一键复现
+- axiom-debt-dashboard/docs/RESULTS.md：30 条样本 15 条可清偿 >=5，SUPPORTED（样本级）
 
 ### bloom-scores
 
@@ -233,6 +300,119 @@
 - yimeng2026/README.md L57：枢纽地位，卫星仓互不依赖、不反向控制枢纽
 - bloombloomgarden/src/app/api/research/sync/route.ts L16-L31：sync 接口只接受 TOE-SYLVA/PFE 两个仓，并在其检出目录内执行 git pull 与 rev-parse
 
+### cave-slam-bench
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：03 地下 SLAM 基准：断点分割 CSM，J1 否定（执行线，garden-feasibility 03）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03 |
+| `research-os` | `consumes` | verified | cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- cave-slam-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 03 execution 字段登记
+
+### cavegs-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：04 3DGS 几何审计器：Chamfer/p95/内点率（执行线，garden-feasibility 04）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04 |
+| `research-os` | `consumes` | verified | cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- cavegs-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 04 execution 字段登记
+
+### caveofdr-sim
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：02 OFDR 形状传感全链仿真（执行线，garden-feasibility 02）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02 |
+| `research-os` | `consumes` | verified | caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- caveofdr-sim/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 02 execution 字段登记
+
+### cavewire
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：06 系留绳四约束：50m 可行 200m 全灭（执行线，garden-feasibility 06）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06 |
+| `research-os` | `consumes` | verified | cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- cavewire/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 06 execution 字段登记
+
+### claim-proof-graph
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：S9 涌现 #20：主张—证明双向可追图谱 schema + 覆盖率校验器，检验 C-003
+- 登记的关系类型：`consumes`、`crosswalk`
+
+**上游**（3）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `research-os` | `consumes` | verified | claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目 |
+| `TOE-SYLVA` | `consumes` | verified | claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向 |
+| `axiom-debt-dashboard` | `crosswalk` | verified | claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接 |
+
+**下游**（1）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `axiom-debt-dashboard` | `crosswalk` | verified | claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接 |
+
+**仓级证据**
+
+- claim-proof-graph/README.md：图模型 schema v0.1 与 C-003 预注册阈值
+- claim-proof-graph/docs/RESULTS.md：15 主张覆盖率 0.8667 样本级 SUPPORTED
+
 ### conformance-kit
 
 - 产线 `ops` ｜ 层 `tooling` ｜ 状态 `unverified`
@@ -253,6 +433,28 @@
 
 - GitHub 仓库描述（2026-12-15 实取）：Standards as code: cross-domain conformance kits and evidence receipts
 - GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）
+
+### degeneracy-phase-study
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：S9 涌现 #21：容量-丢失率相图普适性交叉扫参，C-010 加固与 C-011 涌现
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `flow-topological-storage` | `consumes` | verified | degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁 |
+| `research-os` | `consumes` | verified | degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- degeneracy-phase-study/README.md：H-U1/U2/U3 预注册与 networkx atlas 方法
+- degeneracy-phase-study/docs/RESULTS.md：H-U1/U3 SUPPORTED、H-U2 REFUTED（码本边界差 0.164）
 
 ### delivery-os
 
@@ -296,6 +498,28 @@
 
 - drug-line/README.md「方法论」「RIA 主张审计层」「验证状态」
 - drug-line 仓库树（2026-12-15 实取）：prereg/、data/snapshots/、eval/、claims/、tools/ria_check.py
+
+### eda-coverage-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：17 国产 EDA 覆盖率分级（执行线，garden-feasibility 17）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17 |
+| `research-os` | `consumes` | verified | eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- eda-coverage-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 17 execution 字段登记
 
 ### evidence-schema
 
@@ -373,6 +597,28 @@
 - evidence-schema/UPSTREAM.md L7-L13：7 个上游仓的固定提交与读取范围
 - evidence-schema/docs/06-format-mapping.md L19-L25：七套格式映射总览
 
+### evtol-cost-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：14 eVTOL payload-range + opex（执行线，garden-feasibility 14）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14 |
+| `research-os` | `consumes` | verified | evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- evtol-cost-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 14 execution 字段登记
+
 ### FLORA
 
 - 产线 `sylva` ｜ 层 `foundation` ｜ 状态 `unverified` ｜ 🔒 归档
@@ -442,9 +688,11 @@
 | `research-os` | `consumes` | verified | flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成 |
 | `TOE-SYLVA` | `consumes` | verified | flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用 |
 
-**下游**（0）
+**下游**（1）
 
-（无）
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `degeneracy-phase-study` | `consumes` | verified | degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁 |
 
 **仓级证据**
 
@@ -985,12 +1233,30 @@
 | `garden-stage-gate` | `consumes` | verified | garden-feasibility/docs/复用矩阵.md：G0 模板（复用对象编号→仓库映射取自 garden-index） |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：N1 可行性评分「唯一贡献」行 |
 
-**下游**（3）
+**下游**（21）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
+| `ai-compute-audit` | `consumes` | verified | ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16 |
+| `cave-slam-bench` | `consumes` | verified | cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03 |
+| `cavegs-audit` | `consumes` | verified | cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04 |
+| `caveofdr-sim` | `consumes` | verified | caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02 |
+| `cavewire` | `consumes` | verified | cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06 |
+| `eda-coverage-audit` | `consumes` | verified | eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17 |
+| `evtol-cost-audit` | `consumes` | verified | evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14 |
 | `garden-cea` | `consumes` | verified | garden-cea/README.md L71：关联项目「garden-feasibility \| 可行性评分方法可复用于本线各迁移方案」；garden-feasibility/README.md L81：garden-cea 为「本仓评分方法的使用方」 |
+| `hop-damping-sweep` | `consumes` | verified | hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07 |
+| `hoptether` | `consumes` | verified | hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01 |
+| `hopto-audit` | `consumes` | verified | hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00 |
+| `humanoid-joint-bench` | `consumes` | verified | humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09 |
+| `hydrogen-lcoh` | `consumes` | verified | hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11 |
+| `leo-constellation-audit` | `consumes` | verified | leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15 |
+| `medimaging-audit` | `consumes` | verified | medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13 |
+| `minilidar-supply-audit` | `consumes` | verified | minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05 |
 | `research-os` | `consumes` | verified | research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用 |
+| `semi-equip-audit` | `consumes` | verified | semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08 |
+| `solid-state-audit` | `consumes` | verified | solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10 |
+| `surgical-robot-audit` | `consumes` | verified | surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12 |
 | `garden-crosswalk` | `crosswalk` | verified | garden-crosswalk/docs/跨线映射表.md 四、分工矩阵：N1 可行性评分「唯一贡献」行 |
 
 **仓级证据**
@@ -1797,6 +2063,138 @@
 - garden-xai-falsify/README.md L47-L48：关联项目表
 - garden-xai-falsify/docs/复用矩阵.md
 
+### hop-damping-sweep
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：07 跳跃 slack 减振扫参（执行线，garden-feasibility 07）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07 |
+| `research-os` | `consumes` | verified | hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- hop-damping-sweep/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 07 execution 字段登记
+
+### hoptether
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：01 系留跳跃：摆振仿真 360 格点 + 外协五件套（执行线，garden-feasibility 01）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01 |
+| `research-os` | `consumes` | verified | hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- hoptether/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 01 execution 字段登记
+
+### hopto-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：00 HopTo 场景外推审计（执行线，garden-feasibility 00）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00 |
+| `research-os` | `consumes` | verified | hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- hopto-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 00 execution 字段登记
+
+### humanoid-joint-bench
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：09 人形关节力矩密度口径审计（执行线，garden-feasibility 09）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09 |
+| `research-os` | `consumes` | verified | humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- humanoid-joint-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 09 execution 字段登记
+
+### hydrogen-lcoh
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：11 绿氢 LCOH 统一模型（执行线，garden-feasibility 11）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11 |
+| `research-os` | `consumes` | verified | hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- hydrogen-lcoh/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 11 execution 字段登记
+
+### leo-constellation-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：15 低轨星座核数对账（执行线，garden-feasibility 15）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15 |
+| `research-os` | `consumes` | verified | leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- leo-constellation-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 15 execution 字段登记
+
 ### materials-ria-audit
 
 - 产线 `audit` ｜ 层 `tooling` ｜ 状态 `verified`
@@ -1822,6 +2220,50 @@
 
 - materials-ria-audit/README.md L3-L10：定位与判据继承
 - materials-ria-audit/README.md L47-L56：L0 锚点图谱与对外接口
+
+### medimaging-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：13 能谱 CT 测量链基准（执行线，garden-feasibility 13）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13 |
+| `research-os` | `consumes` | verified | medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- medimaging-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 13 execution 字段登记
+
+### minilidar-supply-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：05 微小型雷达供应链三硬约束（执行线，garden-feasibility 05）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05 |
+| `research-os` | `consumes` | verified | minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- minilidar-supply-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 05 execution 字段登记
 
 ### node-chwirut-holdout
 
@@ -2437,11 +2879,32 @@
 | `TOE-SYLVA` | `consumes` | verified | research-os/TOE-MAPPING.md：因果网络→拉普拉斯谱→拓扑不变量机制链与自身局限清单 |
 | `yimeng2026` | `consumes` | verified | research-os/METHOD.md §0：门户索引与关系规范沿用；新仓须在 relations.yaml 登记 |
 
-**下游**（1）
+**下游**（22）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
+| `ai-compute-audit` | `consumes` | verified | ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `axiom-debt-dashboard` | `consumes` | verified | axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目 |
+| `cave-slam-bench` | `consumes` | verified | cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `cavegs-audit` | `consumes` | verified | cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `caveofdr-sim` | `consumes` | verified | caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `cavewire` | `consumes` | verified | cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `claim-proof-graph` | `consumes` | verified | claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目 |
+| `degeneracy-phase-study` | `consumes` | verified | degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目 |
+| `eda-coverage-audit` | `consumes` | verified | eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `evtol-cost-audit` | `consumes` | verified | evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
 | `flow-topological-storage` | `consumes` | verified | flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成 |
+| `hop-damping-sweep` | `consumes` | verified | hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `hoptether` | `consumes` | verified | hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `hopto-audit` | `consumes` | verified | hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `humanoid-joint-bench` | `consumes` | verified | humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `hydrogen-lcoh` | `consumes` | verified | hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `leo-constellation-audit` | `consumes` | verified | leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `medimaging-audit` | `consumes` | verified | medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `minilidar-supply-audit` | `consumes` | verified | minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `semi-equip-audit` | `consumes` | verified | semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `solid-state-audit` | `consumes` | verified | solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+| `surgical-robot-audit` | `consumes` | verified | surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
 
 **仓级证据**
 
@@ -2567,6 +3030,72 @@
 
 - seam-audit/README.md L9-L14：源自 Score Universal IR 的气口工程并泛化
 - seam-audit/README.md L98：可选依赖 ai-capsule
+
+### semi-equip-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：08 半导体设备 R0-R4 可复现性阶梯（执行线，garden-feasibility 08）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08 |
+| `research-os` | `consumes` | verified | semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- semi-equip-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 08 execution 字段登记
+
+### solid-state-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：10 固态电池：GB/T 43568-2026 判定器（执行线，garden-feasibility 10）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10 |
+| `research-os` | `consumes` | verified | solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- solid-state-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 10 execution 字段登记
+
+### surgical-robot-audit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
+- 定位：12 手术机器人 DL Meta + 台账审计（执行线，garden-feasibility 12）
+- 登记的关系类型：`consumes`
+
+**上游**（2）
+
+| 对方仓 | 关系 | 状态 | 证据 |
+|---|---|---|---|
+| `garden-feasibility` | `consumes` | verified | surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12 |
+| `research-os` | `consumes` | verified | surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律 |
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- surgical-robot-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
+- garden-feasibility/scouting/registry.yaml：garden-feasibility 12 execution 字段登记
 
 ### sylva-cnf-theory
 
@@ -2763,10 +3292,12 @@
 | `evidence-schema` | `crosswalk` | verified | TOE-SYLVA/README.md L92：「证据记录格式见 yimeng2026/evidence-schema」——口径指向；evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c 登记 TOE-SYLVA 为证明状态/公理登记/模块健康度上游；docs/06-format-mapping.md 对应格式行——evidence-schema 已 verified consumes，双向声明成立 |
 | `garden-registry` | `crosswalk` | verified | garden-registry/README.md L82：TOE-SYLVA 旗舰 Zenodo DOI 登记行；garden-registry/evidence/anchors.json：commits 段登记 yimeng2026/TOE-SYLVA @ dfc8b037… 与 zenodo DOI 锚点 |
 
-**下游**（17）
+**下游**（19）
 
 | 对方仓 | 关系 | 状态 | 证据 |
 |---|---|---|---|
+| `axiom-debt-dashboard` | `consumes` | verified | axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字 |
+| `claim-proof-graph` | `consumes` | verified | claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向 |
 | `evidence-schema` | `consumes` | verified | evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（证明状态 / 公理登记 / 模块健康度，低保真映射） |
 | `FLORA` | `consumes` | verified | FLORA/README.md L90：TOE-SYLVA 在 FLORA 里不是「另一个模型」，而是契约层的可审计地基（把 L1 schema 的硬不变量写死） |
 | `flow-topological-storage` | `consumes` | verified | flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用 |
@@ -2955,7 +3486,17 @@ graph LR
   end
   subgraph L_tooling["工具与审计"]
     ai_capsule["ai-capsule"]
+    ai_compute_audit["ai-compute-audit"]
+    axiom_debt_dashboard["axiom-debt-dashboard"]
+    cave_slam_bench["cave-slam-bench"]
+    cavegs_audit["cavegs-audit"]
+    caveofdr_sim["caveofdr-sim"]
+    cavewire["cavewire"]
+    claim_proof_graph["claim-proof-graph"]
     conformance_kit["conformance-kit"]
+    degeneracy_phase_study["degeneracy-phase-study"]
+    eda_coverage_audit["eda-coverage-audit"]
+    evtol_cost_audit["evtol-cost-audit"]
     flora_vcell_audit["flora-vcell-audit"]
     garden_baserate["garden-baserate"]
     garden_claimcheck["garden-claimcheck"]
@@ -2968,12 +3509,23 @@ graph LR
     garden_self_audit["garden-self-audit（归档）"]
     garden_simulator["garden-simulator"]
     garden_widgets["garden-widgets（归档）"]
+    hop_damping_sweep["hop-damping-sweep"]
+    hoptether["hoptether"]
+    hopto_audit["hopto-audit"]
+    humanoid_joint_bench["humanoid-joint-bench"]
+    hydrogen_lcoh["hydrogen-lcoh"]
+    leo_constellation_audit["leo-constellation-audit"]
     materials_ria_audit["materials-ria-audit"]
+    medimaging_audit["medimaging-audit"]
+    minilidar_supply_audit["minilidar-supply-audit"]
     observer_method_gardener["observer-method-gardener（归档）"]
     onefact["onefact"]
     ria_instruments["ria-instruments"]
     ria_lint["ria-lint"]
     seam_audit["seam-audit"]
+    semi_equip_audit["semi-equip-audit"]
+    solid_state_audit["solid-state-audit"]
+    surgical_robot_audit["surgical-robot-audit"]
     sylva_ctia["sylva-ctia"]
     sylva_sfra["sylva-sfra"]
     sylva_sva["sylva-sva"]
@@ -3002,13 +3554,32 @@ graph LR
     research_os["research-os"]
   end
   ai_capsule -->|consumes| score_universal_ir
+  ai_compute_audit -->|consumes| garden_feasibility
+  ai_compute_audit -->|consumes| research_os
+  axiom_debt_dashboard -->|consumes| research_os
+  axiom_debt_dashboard -->|consumes| TOE_SYLVA
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
   bloombloomgarden -.->|crosswalk| evidence_schema
   bloombloomgarden -.->|crosswalk| TOE_SYLVA
   bloombloomgarden -->|depends_on| TOE_SYLVA
+  cave_slam_bench -->|consumes| garden_feasibility
+  cave_slam_bench -->|consumes| research_os
+  cavegs_audit -->|consumes| garden_feasibility
+  cavegs_audit -->|consumes| research_os
+  caveofdr_sim -->|consumes| garden_feasibility
+  caveofdr_sim -->|consumes| research_os
+  cavewire -->|consumes| garden_feasibility
+  cavewire -->|consumes| research_os
+  claim_proof_graph -->|consumes| research_os
+  claim_proof_graph -->|consumes| TOE_SYLVA
+  claim_proof_graph -.->|crosswalk| axiom_debt_dashboard
+  degeneracy_phase_study -->|consumes| flow_topological_storage
+  degeneracy_phase_study -->|consumes| research_os
   drug_line -.->|crosswalk?| evidence_schema
   drug_line -->|depends_on| ria_lint
+  eda_coverage_audit -->|consumes| garden_feasibility
+  eda_coverage_audit -->|consumes| research_os
   evidence_schema -->|consumes| bloombloomgarden
   evidence_schema -->|consumes| frontier_breakthrough
   evidence_schema -->|consumes| garden_ecosystem
@@ -3022,6 +3593,8 @@ graph LR
   evidence_schema -.->|crosswalk| sylva_vea
   evidence_schema -->|depends_on| ria_lint
   evidence_schema -.->|mirror| materials_ria_audit
+  evtol_cost_audit -->|consumes| garden_feasibility
+  evtol_cost_audit -->|consumes| research_os
   FLORA -->|archived_into?| garden_registry
   FLORA -->|consumes| TOE_SYLVA
   flora_vcell_audit -->|consumes| evidence_schema
@@ -3185,9 +3758,25 @@ graph LR
   garden_widgets -.->|crosswalk| evidence_schema
   garden_xai_falsify -->|consumes| garden_gatekeeper
   garden_xai_falsify -->|consumes| garden_memristor
+  hop_damping_sweep -->|consumes| garden_feasibility
+  hop_damping_sweep -->|consumes| research_os
+  hoptether -->|consumes| garden_feasibility
+  hoptether -->|consumes| research_os
+  hopto_audit -->|consumes| garden_feasibility
+  hopto_audit -->|consumes| research_os
+  humanoid_joint_bench -->|consumes| garden_feasibility
+  humanoid_joint_bench -->|consumes| research_os
+  hydrogen_lcoh -->|consumes| garden_feasibility
+  hydrogen_lcoh -->|consumes| research_os
+  leo_constellation_audit -->|consumes| garden_feasibility
+  leo_constellation_audit -->|consumes| research_os
   materials_ria_audit -->|consumes| evidence_schema
   materials_ria_audit -->|consumes| TOE_SYLVA
   materials_ria_audit -->|depends_on| ria_lint
+  medimaging_audit -->|consumes| garden_feasibility
+  medimaging_audit -->|consumes| research_os
+  minilidar_supply_audit -->|consumes| garden_feasibility
+  minilidar_supply_audit -->|consumes| research_os
   node_chwirut_holdout -->|archived_into?| garden_registry
   node_chwirut_holdout -.->|crosswalk?| evidence_schema
   node_fatigue_surrogate -->|archived_into?| garden_registry
@@ -3257,6 +3846,12 @@ graph LR
   score_universal_ir -->|produces| bloom_scores
   seam_audit -->|consumes| score_universal_ir
   seam_audit -->|depends_on| ai_capsule
+  semi_equip_audit -->|consumes| garden_feasibility
+  semi_equip_audit -->|consumes| research_os
+  solid_state_audit -->|consumes| garden_feasibility
+  solid_state_audit -->|consumes| research_os
+  surgical_robot_audit -->|consumes| garden_feasibility
+  surgical_robot_audit -->|consumes| research_os
   sylva_cnf_theory -->|archived_into| TOE_SYLVA
   sylva_compile_baseline -->|consumes| TOE_SYLVA
   sylva_ctia -->|consumes| evidence_schema

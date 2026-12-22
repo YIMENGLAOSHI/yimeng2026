@@ -222,6 +222,86 @@ exceptions:
     rule: prefix
     reason: "research-os 第一个项目仓，描述性全名，无产线前缀"
     migration: "保持不变；后续项目仓优先使用产线前缀"
+  - repo: axiom-debt-dashboard
+    rule: prefix
+    reason: "research-os S9 涌现的方法层审计仓，描述性全名"
+    migration: "保持不变；后续 S9 涌现仓沿用描述性全名 + exceptions 登记"
+  - repo: claim-proof-graph
+    rule: prefix
+    reason: "research-os S9 涌现的方法层工具仓，描述性全名"
+    migration: "保持不变"
+  - repo: degeneracy-phase-study
+    rule: prefix
+    reason: "research-os S9 涌现的研究仓，描述性全名"
+    migration: "保持不变"
+  - repo: eda-coverage-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: evtol-cost-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: hop-damping-sweep
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: hoptether
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: hopto-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: humanoid-joint-bench
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: hydrogen-lcoh
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: leo-constellation-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: medimaging-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: minilidar-supply-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: semi-equip-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: solid-state-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: surgical-robot-audit
+    rule: prefix
+    reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: cave-slam-bench
+    rule: prefix
+    reason: "garden-feasibility 地下簇执行仓，领域描述性全名"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: cavegs-audit
+    rule: prefix
+    reason: "garden-feasibility 地下簇执行仓，领域描述性全名"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: caveofdr-sim
+    rule: prefix
+    reason: "garden-feasibility 地下簇执行仓，领域描述性全名"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: cavewire
+    rule: prefix
+    reason: "garden-feasibility 地下簇执行仓，领域描述性全名"
+    migration: "保持不变；执行仓统一走 exceptions 登记"
   - repo: TOE-SYLVA
     rule: charset
     reason: "地基线品牌仓，2026-11 前建立，全大写 + 无连字符前缀"
@@ -501,6 +581,70 @@ repos:
         type: consumes
         status: verified
         evidence: "flow-topological-storage/docs/TOE推导与猜想.md：机制链取自 framework/03、26 与张量网络综述；关系标记 STRUCTURAL_ANALOGY，137 不用"
+    downstream: []
+  - id: axiom-debt-dashboard
+    line: ops
+    layer: tooling
+    role: "S9 涌现 #19：公理债务台账 + 仪表盘生成器，检验 C-002 占位公理可清偿"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "axiom-debt-dashboard/README.md：C-002 样本级检验口径与一键复现"
+      - "axiom-debt-dashboard/docs/RESULTS.md：30 条样本 15 条可清偿 >=5，SUPPORTED（样本级）"
+    upstream:
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字"
+    downstream: []
+  - id: claim-proof-graph
+    line: ops
+    layer: tooling
+    role: "S9 涌现 #20：主张—证明双向可追图谱 schema + 覆盖率校验器，检验 C-003"
+    status: verified
+    archived: false
+    relation_type: [consumes, crosswalk]
+    evidence:
+      - "claim-proof-graph/README.md：图模型 schema v0.1 与 C-003 预注册阈值"
+      - "claim-proof-graph/docs/RESULTS.md：15 主张覆盖率 0.8667 样本级 SUPPORTED"
+    upstream:
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目"
+      - repo: TOE-SYLVA
+        type: consumes
+        status: verified
+        evidence: "claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向"
+      - repo: axiom-debt-dashboard
+        type: crosswalk
+        status: verified
+        evidence: "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接"
+    downstream: []
+  - id: degeneracy-phase-study
+    line: ops
+    layer: tooling
+    role: "S9 涌现 #21：容量-丢失率相图普适性交叉扫参，C-010 加固与 C-011 涌现"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "degeneracy-phase-study/README.md：H-U1/U2/U3 预注册与 networkx atlas 方法"
+      - "degeneracy-phase-study/docs/RESULTS.md：H-U1/U3 SUPPORTED、H-U2 REFUTED（码本边界差 0.164）"
+    upstream:
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目"
+      - repo: flow-topological-storage
+        type: consumes
+        status: verified
+        evidence: "degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁"
     downstream: []
   - id: delivery-os
     line: ops
@@ -2653,6 +2797,366 @@ repos:
         type: crosswalk
         status: verified
         evidence: "urban-rural-cluster-sim/README.md L60：关联项目「garden-registry | 运营登记与开工判定」（登记口径对齐，无产物消费）"
+    downstream: []
+  - id: hoptether
+    line: ops
+    layer: tooling
+    role: "01 系留跳跃：摆振仿真 360 格点 + 外协五件套（执行线，garden-feasibility 01）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "hoptether/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 01 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: cave-slam-bench
+    line: ops
+    layer: tooling
+    role: "03 地下 SLAM 基准：断点分割 CSM，J1 否定（执行线，garden-feasibility 03）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "cave-slam-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 03 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: cavegs-audit
+    line: ops
+    layer: tooling
+    role: "04 3DGS 几何审计器：Chamfer/p95/内点率（执行线，garden-feasibility 04）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "cavegs-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 04 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: cavewire
+    line: ops
+    layer: tooling
+    role: "06 系留绳四约束：50m 可行 200m 全灭（执行线，garden-feasibility 06）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "cavewire/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 06 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: solid-state-audit
+    line: ops
+    layer: tooling
+    role: "10 固态电池：GB/T 43568-2026 判定器（执行线，garden-feasibility 10）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "solid-state-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 10 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: ai-compute-audit
+    line: ops
+    layer: tooling
+    role: "16 AI 算力：四项边界声明 + PUE 检查器（执行线，garden-feasibility 16）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "ai-compute-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 16 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: hopto-audit
+    line: ops
+    layer: tooling
+    role: "00 HopTo 场景外推审计（执行线，garden-feasibility 00）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "hopto-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 00 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: caveofdr-sim
+    line: ops
+    layer: tooling
+    role: "02 OFDR 形状传感全链仿真（执行线，garden-feasibility 02）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "caveofdr-sim/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 02 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: minilidar-supply-audit
+    line: ops
+    layer: tooling
+    role: "05 微小型雷达供应链三硬约束（执行线，garden-feasibility 05）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "minilidar-supply-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 05 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: hop-damping-sweep
+    line: ops
+    layer: tooling
+    role: "07 跳跃 slack 减振扫参（执行线，garden-feasibility 07）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "hop-damping-sweep/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 07 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: semi-equip-audit
+    line: ops
+    layer: tooling
+    role: "08 半导体设备 R0-R4 可复现性阶梯（执行线，garden-feasibility 08）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "semi-equip-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 08 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: humanoid-joint-bench
+    line: ops
+    layer: tooling
+    role: "09 人形关节力矩密度口径审计（执行线，garden-feasibility 09）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "humanoid-joint-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 09 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: hydrogen-lcoh
+    line: ops
+    layer: tooling
+    role: "11 绿氢 LCOH 统一模型（执行线，garden-feasibility 11）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "hydrogen-lcoh/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 11 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: surgical-robot-audit
+    line: ops
+    layer: tooling
+    role: "12 手术机器人 DL Meta + 台账审计（执行线，garden-feasibility 12）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "surgical-robot-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 12 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: medimaging-audit
+    line: ops
+    layer: tooling
+    role: "13 能谱 CT 测量链基准（执行线，garden-feasibility 13）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "medimaging-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 13 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: evtol-cost-audit
+    line: ops
+    layer: tooling
+    role: "14 eVTOL payload-range + opex（执行线，garden-feasibility 14）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "evtol-cost-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 14 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: leo-constellation-audit
+    line: ops
+    layer: tooling
+    role: "15 低轨星座核数对账（执行线，garden-feasibility 15）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "leo-constellation-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 15 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
+    downstream: []
+  - id: eda-coverage-audit
+    line: ops
+    layer: tooling
+    role: "17 国产 EDA 覆盖率分级（执行线，garden-feasibility 17）"
+    status: verified
+    archived: false
+    relation_type: [consumes]
+    evidence:
+      - "eda-coverage-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现"
+      - "garden-feasibility/scouting/registry.yaml：garden-feasibility 17 execution 字段登记"
+    upstream:
+      - repo: garden-feasibility
+        type: consumes
+        status: verified
+        evidence: "eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17"
+      - repo: research-os
+        type: consumes
+        status: verified
+        evidence: "eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律"
     downstream: []
   - id: yimeng2026
     line: portal

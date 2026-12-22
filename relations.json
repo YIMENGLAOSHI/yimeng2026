@@ -76,6 +76,46 @@
       "type": "consumes"
     },
     {
+      "archived_upstream": false,
+      "evidence": "ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16",
+      "flow": "garden-feasibility->ai-compute-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "ai-compute-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->ai-compute-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "ai-compute-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目",
+      "flow": "research-os->axiom-debt-dashboard",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "axiom-debt-dashboard",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字",
+      "flow": "TOE-SYLVA->axiom-debt-dashboard",
+      "object": "TOE-SYLVA",
+      "reason": null,
+      "status": "verified",
+      "subject": "axiom-debt-dashboard",
+      "type": "consumes"
+    },
+    {
       "archived_upstream": true,
       "evidence": "garden-crosswalk/docs/跨线映射表.md「新线条目」：bloom-scores…widgets 展示层",
       "flow": "garden-widgets->bloom-scores",
@@ -127,6 +167,136 @@
     },
     {
       "archived_upstream": false,
+      "evidence": "cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03",
+      "flow": "garden-feasibility->cave-slam-bench",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "cave-slam-bench",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->cave-slam-bench",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "cave-slam-bench",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04",
+      "flow": "garden-feasibility->cavegs-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "cavegs-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->cavegs-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "cavegs-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02",
+      "flow": "garden-feasibility->caveofdr-sim",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "caveofdr-sim",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->caveofdr-sim",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "caveofdr-sim",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06",
+      "flow": "garden-feasibility->cavewire",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "cavewire",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->cavewire",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "cavewire",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目",
+      "flow": "research-os->claim-proof-graph",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "claim-proof-graph",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向",
+      "flow": "TOE-SYLVA->claim-proof-graph",
+      "object": "TOE-SYLVA",
+      "reason": null,
+      "status": "verified",
+      "subject": "claim-proof-graph",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+      "flow": null,
+      "object": "axiom-debt-dashboard",
+      "reason": null,
+      "status": "verified",
+      "subject": "claim-proof-graph",
+      "type": "crosswalk"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁",
+      "flow": "flow-topological-storage->degeneracy-phase-study",
+      "object": "flow-topological-storage",
+      "reason": null,
+      "status": "verified",
+      "subject": "degeneracy-phase-study",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目",
+      "flow": "research-os->degeneracy-phase-study",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "degeneracy-phase-study",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
       "evidence": "drug-line/README.md「方法论」第 4 条：本仓暂用下表（后续与 evidence-schema 对齐）——对齐意向，尚未核验字段对应",
       "flow": null,
       "object": "evidence-schema",
@@ -144,6 +314,26 @@
       "status": "verified",
       "subject": "drug-line",
       "type": "depends_on"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17",
+      "flow": "garden-feasibility->eda-coverage-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "eda-coverage-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->eda-coverage-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "eda-coverage-audit",
+      "type": "consumes"
     },
     {
       "archived_upstream": false,
@@ -274,6 +464,26 @@
       "status": "verified",
       "subject": "evidence-schema",
       "type": "mirror"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14",
+      "flow": "garden-feasibility->evtol-cost-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "evtol-cost-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->evtol-cost-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "evtol-cost-audit",
+      "type": "consumes"
     },
     {
       "archived_upstream": false,
@@ -1907,6 +2117,126 @@
     },
     {
       "archived_upstream": false,
+      "evidence": "hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07",
+      "flow": "garden-feasibility->hop-damping-sweep",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "hop-damping-sweep",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->hop-damping-sweep",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "hop-damping-sweep",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01",
+      "flow": "garden-feasibility->hoptether",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "hoptether",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->hoptether",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "hoptether",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00",
+      "flow": "garden-feasibility->hopto-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "hopto-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->hopto-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "hopto-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09",
+      "flow": "garden-feasibility->humanoid-joint-bench",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "humanoid-joint-bench",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->humanoid-joint-bench",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "humanoid-joint-bench",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11",
+      "flow": "garden-feasibility->hydrogen-lcoh",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "hydrogen-lcoh",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->hydrogen-lcoh",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "hydrogen-lcoh",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15",
+      "flow": "garden-feasibility->leo-constellation-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "leo-constellation-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->leo-constellation-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "leo-constellation-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
       "evidence": "materials-ria-audit/README.md L6：继承自 evidence-schema 的 8 条判据（ANCHOR / HEADLINE / BENCHLEAK / ENDPOINT / LICENSE / COUNTERFACTUAL / REGSTATUS / MODELTRANSPARENCY），新增 2 条面向材料",
       "flow": "evidence-schema->materials-ria-audit",
       "object": "evidence-schema",
@@ -1934,6 +2264,46 @@
       "status": "verified",
       "subject": "materials-ria-audit",
       "type": "depends_on"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13",
+      "flow": "garden-feasibility->medimaging-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "medimaging-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->medimaging-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "medimaging-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05",
+      "flow": "garden-feasibility->minilidar-supply-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "minilidar-supply-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->minilidar-supply-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "minilidar-supply-audit",
+      "type": "consumes"
     },
     {
       "archived_upstream": false,
@@ -2627,6 +2997,66 @@
     },
     {
       "archived_upstream": false,
+      "evidence": "semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08",
+      "flow": "garden-feasibility->semi-equip-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "semi-equip-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->semi-equip-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "semi-equip-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10",
+      "flow": "garden-feasibility->solid-state-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "solid-state-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->solid-state-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "solid-state-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12",
+      "flow": "garden-feasibility->surgical-robot-audit",
+      "object": "garden-feasibility",
+      "reason": null,
+      "status": "verified",
+      "subject": "surgical-robot-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
+      "evidence": "surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+      "flow": "research-os->surgical-robot-audit",
+      "object": "research-os",
+      "reason": null,
+      "status": "verified",
+      "subject": "surgical-robot-audit",
+      "type": "consumes"
+    },
+    {
+      "archived_upstream": false,
       "evidence": "sylva-cnf-theory/README.md L9-L11：从 TOE-SYLVA/framework/ 拆出；TOE-SYLVA 仓库树（2026-12-15 实取）仍含 framework/；yimeng2026/README.md L35：拆分冷存",
       "flow": "sylva-cnf-theory->TOE-SYLVA",
       "object": "TOE-SYLVA",
@@ -2837,6 +3267,126 @@
       "migration": "保持不变；后续项目仓优先使用产线前缀",
       "reason": "research-os 第一个项目仓，描述性全名，无产线前缀",
       "repo": "flow-topological-storage",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；后续 S9 涌现仓沿用描述性全名 + exceptions 登记",
+      "reason": "research-os S9 涌现的方法层审计仓，描述性全名",
+      "repo": "axiom-debt-dashboard",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变",
+      "reason": "research-os S9 涌现的方法层工具仓，描述性全名",
+      "repo": "claim-proof-graph",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变",
+      "reason": "research-os S9 涌现的研究仓，描述性全名",
+      "repo": "degeneracy-phase-study",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "eda-coverage-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "evtol-cost-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "hop-damping-sweep",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "hoptether",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "hopto-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "humanoid-joint-bench",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "hydrogen-lcoh",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "leo-constellation-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "medimaging-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "minilidar-supply-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "semi-equip-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "solid-state-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
+      "repo": "surgical-robot-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility 地下簇执行仓，领域描述性全名",
+      "repo": "cave-slam-bench",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility 地下簇执行仓，领域描述性全名",
+      "repo": "cavegs-audit",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility 地下簇执行仓，领域描述性全名",
+      "repo": "caveofdr-sim",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；执行仓统一走 exceptions 登记",
+      "reason": "garden-feasibility 地下簇执行仓，领域描述性全名",
+      "repo": "cavewire",
       "rule": "prefix"
     },
     {
@@ -3364,6 +3914,57 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "ai-compute-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 16 execution 字段登记"
+      ],
+      "id": "ai-compute-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "16 AI 算力：四项边界声明 + PUE 检查器（执行线，garden-feasibility 16）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "ai-revit-refactored/README.md L145：关联项目「garden-openbim-adapter | Revit 侧对接的 IR/IFC 多后端层（T1 后端消费本仓 IR）」；garden-openbim-adapter/README.md L28：ai-revit-refactored 为「Revit 侧既有实现（T1 后端对接对象）」",
@@ -3396,6 +3997,70 @@
         {
           "evidence": "product-forge/README.md L14：设计思路借鉴了 ai-revit-refactored 的「单一几何真相」和「证据门禁」，代码为独立实现",
           "repo": "product-forge",
+          "status": "verified",
+          "type": "crosswalk"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [
+        {
+          "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+          "repo": "claim-proof-graph",
+          "status": "verified",
+          "type": "crosswalk"
+        }
+      ],
+      "evidence": [
+        "axiom-debt-dashboard/README.md：C-002 样本级检验口径与一键复现",
+        "axiom-debt-dashboard/docs/RESULTS.md：30 条样本 15 条可清偿 >=5，SUPPORTED（样本级）"
+      ],
+      "id": "axiom-debt-dashboard",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字",
+            "reason": null,
+            "repo": "TOE-SYLVA",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "S9 涌现 #19：公理债务台账 + 仪表盘生成器，检验 C-002 占位公理可清偿",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字",
+          "repo": "TOE-SYLVA",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+          "repo": "claim-proof-graph",
           "status": "verified",
           "type": "crosswalk"
         }
@@ -3553,6 +4218,283 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "cave-slam-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 03 execution 字段登记"
+      ],
+      "id": "cave-slam-bench",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "03 地下 SLAM 基准：断点分割 CSM，J1 否定（执行线，garden-feasibility 03）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "cavegs-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 04 execution 字段登记"
+      ],
+      "id": "cavegs-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "04 3DGS 几何审计器：Chamfer/p95/内点率（执行线，garden-feasibility 04）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "caveofdr-sim/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 02 execution 字段登记"
+      ],
+      "id": "caveofdr-sim",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "02 OFDR 形状传感全链仿真（执行线，garden-feasibility 02）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "cavewire/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 06 execution 字段登记"
+      ],
+      "id": "cavewire",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "06 系留绳四约束：50m 可行 200m 全灭（执行线，garden-feasibility 06）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [
+        {
+          "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+          "repo": "axiom-debt-dashboard",
+          "status": "verified",
+          "type": "crosswalk"
+        }
+      ],
+      "evidence": [
+        "claim-proof-graph/README.md：图模型 schema v0.1 与 C-003 预注册阈值",
+        "claim-proof-graph/docs/RESULTS.md：15 主张覆盖率 0.8667 样本级 SUPPORTED"
+      ],
+      "id": "claim-proof-graph",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向",
+            "reason": null,
+            "repo": "TOE-SYLVA",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+            "reason": null,
+            "repo": "axiom-debt-dashboard",
+            "status": "verified",
+            "type": "crosswalk"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes",
+        "crosswalk"
+      ],
+      "role": "S9 涌现 #20：主张—证明双向可追图谱 schema + 覆盖率校验器，检验 C-003",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向",
+          "repo": "TOE-SYLVA",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
+          "repo": "axiom-debt-dashboard",
+          "status": "verified",
+          "type": "crosswalk"
+        }
+      ]
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "research-os/METHOD.md §0：标准即代码、NOT_VERIFIED 回执模式沿用",
@@ -3576,6 +4518,57 @@
       "role": "Standards as code：跨域 conformance kits 与 evidence receipts（空仓，仅仓库描述）",
       "status": "unverified",
       "upstream": []
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "degeneracy-phase-study/README.md：H-U1/U2/U3 预注册与 networkx atlas 方法",
+        "degeneracy-phase-study/docs/RESULTS.md：H-U1/U3 SUPPORTED、H-U2 REFUTED（码本边界差 0.164）"
+      ],
+      "id": "degeneracy-phase-study",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁",
+            "reason": null,
+            "repo": "flow-topological-storage",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "S9 涌现 #21：容量-丢失率相图普适性交叉扫参，C-010 加固与 C-011 涌现",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁",
+          "repo": "flow-topological-storage",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
     },
     {
       "archived": false,
@@ -3652,6 +4645,57 @@
           "repo": "ria-lint",
           "status": "verified",
           "type": "depends_on"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "eda-coverage-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 17 execution 字段登记"
+      ],
+      "id": "eda-coverage-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "17 国产 EDA 覆盖率分级（执行线，garden-feasibility 17）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
         }
       ]
     },
@@ -4112,6 +5156,57 @@
       ]
     },
     {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "evtol-cost-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 14 execution 字段登记"
+      ],
+      "id": "evtol-cost-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "14 eVTOL payload-range + opex（执行线，garden-feasibility 14）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
       "archived": true,
       "downstream": [
         {
@@ -4298,7 +5393,14 @@
     },
     {
       "archived": false,
-      "downstream": [],
+      "downstream": [
+        {
+          "evidence": "degeneracy-phase-study/README.md：复用 C-9 atlas 方法与 C-009 健康度门禁",
+          "repo": "degeneracy-phase-study",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ],
       "evidence": [
         "flow-topological-storage/README.md：以全局不变量编码、可流动、抗抽取为定位；C-1/C-1b 零硬件实验可复跑",
         "回写 garden-feasibility：scouting/cases/18 与 news/18 已登记（文字证据，不登记为图边以避免与 research-os consumes garden-feasibility 成环）",
@@ -6148,14 +7250,122 @@
       "archived": false,
       "downstream": [
         {
+          "evidence": "ai-compute-audit/README.md：来源 garden-feasibility scouting garden-feasibility 16",
+          "repo": "ai-compute-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cave-slam-bench/README.md：来源 garden-feasibility scouting garden-feasibility 03",
+          "repo": "cave-slam-bench",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavegs-audit/README.md：来源 garden-feasibility scouting garden-feasibility 04",
+          "repo": "cavegs-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "caveofdr-sim/README.md：来源 garden-feasibility scouting garden-feasibility 02",
+          "repo": "caveofdr-sim",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavewire/README.md：来源 garden-feasibility scouting garden-feasibility 06",
+          "repo": "cavewire",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "eda-coverage-audit/README.md：来源 garden-feasibility scouting garden-feasibility 17",
+          "repo": "eda-coverage-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "evtol-cost-audit/README.md：来源 garden-feasibility scouting garden-feasibility 14",
+          "repo": "evtol-cost-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "garden-cea/README.md L71：关联项目「garden-feasibility | 可行性评分方法可复用于本线各迁移方案」；garden-feasibility/README.md L81：garden-cea 为「本仓评分方法的使用方」",
           "repo": "garden-cea",
           "status": "verified",
           "type": "consumes"
         },
         {
+          "evidence": "hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07",
+          "repo": "hop-damping-sweep",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01",
+          "repo": "hoptether",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00",
+          "repo": "hopto-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09",
+          "repo": "humanoid-joint-bench",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11",
+          "repo": "hydrogen-lcoh",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15",
+          "repo": "leo-constellation-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13",
+          "repo": "medimaging-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05",
+          "repo": "minilidar-supply-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "research-os/METHOD.md §0 与 garden-feasibility/scouting/METHOD.md：E0–E4、G1–G4、R1–R4、三门评审、S1–S6 沿用",
           "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08",
+          "repo": "semi-equip-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10",
+          "repo": "solid-state-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12",
+          "repo": "surgical-robot-audit",
           "status": "verified",
           "type": "consumes"
         },
@@ -9022,6 +10232,312 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "hop-damping-sweep/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 07 execution 字段登记"
+      ],
+      "id": "hop-damping-sweep",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "07 跳跃 slack 减振扫参（执行线，garden-feasibility 07）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "hop-damping-sweep/README.md：来源 garden-feasibility scouting garden-feasibility 07",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "hoptether/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 01 execution 字段登记"
+      ],
+      "id": "hoptether",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "01 系留跳跃：摆振仿真 360 格点 + 外协五件套（执行线，garden-feasibility 01）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "hoptether/README.md：来源 garden-feasibility scouting garden-feasibility 01",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "hopto-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 00 execution 字段登记"
+      ],
+      "id": "hopto-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "00 HopTo 场景外推审计（执行线，garden-feasibility 00）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "hopto-audit/README.md：来源 garden-feasibility scouting garden-feasibility 00",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "humanoid-joint-bench/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 09 execution 字段登记"
+      ],
+      "id": "humanoid-joint-bench",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "09 人形关节力矩密度口径审计（执行线，garden-feasibility 09）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "humanoid-joint-bench/README.md：来源 garden-feasibility scouting garden-feasibility 09",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "hydrogen-lcoh/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 11 execution 字段登记"
+      ],
+      "id": "hydrogen-lcoh",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "11 绿氢 LCOH 统一模型（执行线，garden-feasibility 11）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "hydrogen-lcoh/README.md：来源 garden-feasibility scouting garden-feasibility 11",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "leo-constellation-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 15 execution 字段登记"
+      ],
+      "id": "leo-constellation-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "15 低轨星座核数对账（执行线，garden-feasibility 15）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "leo-constellation-audit/README.md：来源 garden-feasibility scouting garden-feasibility 15",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "evidence-schema/README.md L296-L304：registry/anchors.json 为派生镜像，由 tools/sync_anchors.py 从 materials-ria-audit 同步，绝不手改 verified",
@@ -9096,6 +10612,108 @@
           "repo": "ria-lint",
           "status": "verified",
           "type": "depends_on"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "medimaging-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 13 execution 字段登记"
+      ],
+      "id": "medimaging-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "13 能谱 CT 测量链基准（执行线，garden-feasibility 13）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "medimaging-audit/README.md：来源 garden-feasibility scouting garden-feasibility 13",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "minilidar-supply-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 05 execution 字段登记"
+      ],
+      "id": "minilidar-supply-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "05 微小型雷达供应链三硬约束（执行线，garden-feasibility 05）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "minilidar-supply-audit/README.md：来源 garden-feasibility scouting garden-feasibility 05",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
         }
       ]
     },
@@ -10909,8 +12527,134 @@
       "archived": false,
       "downstream": [
         {
+          "evidence": "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "ai-compute-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "axiom-debt-dashboard/README.md：来源猜想 C-002；S9 涌现项目",
+          "repo": "axiom-debt-dashboard",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cave-slam-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "cave-slam-bench",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavegs-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "cavegs-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "caveofdr-sim/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "caveofdr-sim",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "cavewire/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "cavewire",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "claim-proof-graph/README.md：来源猜想 C-003；S9 涌现项目",
+          "repo": "claim-proof-graph",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "degeneracy-phase-study/README.md：来源 C-1b 相变与 C-010；S9 涌现项目",
+          "repo": "degeneracy-phase-study",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "eda-coverage-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "eda-coverage-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "evtol-cost-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "evtol-cost-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
           "evidence": "flow-topological-storage/README.md：'research-os 流水线的第一个项目'；立项书按 S0–S9 与四门评审写成",
           "repo": "flow-topological-storage",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hop-damping-sweep/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "hop-damping-sweep",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hoptether/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "hoptether",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hopto-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "hopto-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "humanoid-joint-bench/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "humanoid-joint-bench",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "hydrogen-lcoh/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "hydrogen-lcoh",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "leo-constellation-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "leo-constellation-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "medimaging-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "medimaging-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "minilidar-supply-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "minilidar-supply-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "semi-equip-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "solid-state-audit",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "surgical-robot-audit",
           "status": "verified",
           "type": "consumes"
         }
@@ -11307,6 +13051,159 @@
       ]
     },
     {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "semi-equip-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 08 execution 字段登记"
+      ],
+      "id": "semi-equip-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "08 半导体设备 R0-R4 可复现性阶梯（执行线，garden-feasibility 08）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "semi-equip-audit/README.md：来源 garden-feasibility scouting garden-feasibility 08",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "semi-equip-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "solid-state-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 10 execution 字段登记"
+      ],
+      "id": "solid-state-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "10 固态电池：GB/T 43568-2026 判定器（执行线，garden-feasibility 10）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "solid-state-audit/README.md：来源 garden-feasibility scouting garden-feasibility 10",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "solid-state-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "surgical-robot-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
+        "garden-feasibility/scouting/registry.yaml：garden-feasibility 12 execution 字段登记"
+      ],
+      "id": "surgical-robot-audit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": [
+          {
+            "archived_upstream": false,
+            "evidence": "surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12",
+            "reason": null,
+            "repo": "garden-feasibility",
+            "status": "verified",
+            "type": "consumes"
+          },
+          {
+            "archived_upstream": false,
+            "evidence": "surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+            "reason": null,
+            "repo": "research-os",
+            "status": "verified",
+            "type": "consumes"
+          }
+        ]
+      },
+      "relation_type": [
+        "consumes"
+      ],
+      "role": "12 手术机器人 DL Meta + 台账审计（执行线，garden-feasibility 12）",
+      "status": "verified",
+      "upstream": [
+        {
+          "evidence": "surgical-robot-audit/README.md：来源 garden-feasibility scouting garden-feasibility 12",
+          "repo": "garden-feasibility",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "surgical-robot-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
+          "repo": "research-os",
+          "status": "verified",
+          "type": "consumes"
+        }
+      ]
+    },
+    {
       "archived": true,
       "downstream": [
         {
@@ -11680,6 +13577,18 @@
     {
       "archived": false,
       "downstream": [
+        {
+          "evidence": "axiom-debt-dashboard/README.md：上游 DEVELOPMENT_DIRECTIONS.md §1.4/§2.1 分类学与 478/149 数字",
+          "repo": "axiom-debt-dashboard",
+          "status": "verified",
+          "type": "consumes"
+        },
+        {
+          "evidence": "claim-proof-graph/README.md：上游 papers↔Lean 血缘图谱方向",
+          "repo": "claim-proof-graph",
+          "status": "verified",
+          "type": "consumes"
+        },
         {
           "evidence": "evidence-schema/UPSTREAM.md L13：固定提交 423836ba6f0c，实际读取范围与采用边界逐行登记；docs/06-format-mapping.md 对应格式行（证明状态 / 公理登记 / 模块健康度，低保真映射）",
           "repo": "evidence-schema",
@@ -12093,15 +14002,15 @@
   ],
   "source": "relations/relations.yaml",
   "stats": {
-    "active_repos": 85,
+    "active_repos": 106,
     "archived_repos": 14,
     "archived_upstream_exemptions": 18,
     "chains": 6,
-    "edges": 276,
+    "edges": 319,
     "edges_by_type": {
       "archived_into": 14,
-      "consumes": 164,
-      "crosswalk": 72,
+      "consumes": 206,
+      "crosswalk": 73,
       "depends_on": 7,
       "fork_of": 1,
       "mirror": 2,
@@ -12109,13 +14018,13 @@
       "publishes": 1
     },
     "industry_chains": 5,
-    "naming_exception_repos": 23,
-    "naming_exceptions": 27,
-    "repos": 99,
+    "naming_exception_repos": 43,
+    "naming_exceptions": 47,
+    "repos": 120,
     "unverified_edges": 34,
     "unverified_repos": 37,
-    "verified_edges": 242,
-    "verified_repos": 62
+    "verified_edges": 285,
+    "verified_repos": 83
   },
   "version": 1
 }

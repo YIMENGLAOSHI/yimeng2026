@@ -63,7 +63,17 @@ graph LR
   end
   subgraph L_tooling["工具与审计"]
     ai_capsule["ai-capsule"]
+    ai_compute_audit["ai-compute-audit"]
+    axiom_debt_dashboard["axiom-debt-dashboard"]
+    cave_slam_bench["cave-slam-bench"]
+    cavegs_audit["cavegs-audit"]
+    caveofdr_sim["caveofdr-sim"]
+    cavewire["cavewire"]
+    claim_proof_graph["claim-proof-graph"]
     conformance_kit["conformance-kit"]
+    degeneracy_phase_study["degeneracy-phase-study"]
+    eda_coverage_audit["eda-coverage-audit"]
+    evtol_cost_audit["evtol-cost-audit"]
     flora_vcell_audit["flora-vcell-audit"]
     garden_baserate["garden-baserate"]
     garden_claimcheck["garden-claimcheck"]
@@ -76,12 +86,23 @@ graph LR
     garden_self_audit["garden-self-audit（归档）"]
     garden_simulator["garden-simulator"]
     garden_widgets["garden-widgets（归档）"]
+    hop_damping_sweep["hop-damping-sweep"]
+    hoptether["hoptether"]
+    hopto_audit["hopto-audit"]
+    humanoid_joint_bench["humanoid-joint-bench"]
+    hydrogen_lcoh["hydrogen-lcoh"]
+    leo_constellation_audit["leo-constellation-audit"]
     materials_ria_audit["materials-ria-audit"]
+    medimaging_audit["medimaging-audit"]
+    minilidar_supply_audit["minilidar-supply-audit"]
     observer_method_gardener["observer-method-gardener（归档）"]
     onefact["onefact"]
     ria_instruments["ria-instruments"]
     ria_lint["ria-lint"]
     seam_audit["seam-audit"]
+    semi_equip_audit["semi-equip-audit"]
+    solid_state_audit["solid-state-audit"]
+    surgical_robot_audit["surgical-robot-audit"]
     sylva_ctia["sylva-ctia"]
     sylva_sfra["sylva-sfra"]
     sylva_sva["sylva-sva"]
@@ -110,13 +131,32 @@ graph LR
     research_os["research-os"]
   end
   ai_capsule -->|consumes| score_universal_ir
+  ai_compute_audit -->|consumes| garden_feasibility
+  ai_compute_audit -->|consumes| research_os
+  axiom_debt_dashboard -->|consumes| research_os
+  axiom_debt_dashboard -->|consumes| TOE_SYLVA
   bloom_scores -->|consumes| garden_widgets
   bloombloomgarden -->|consumes| FLORA
   bloombloomgarden -.->|crosswalk| evidence_schema
   bloombloomgarden -.->|crosswalk| TOE_SYLVA
   bloombloomgarden -->|depends_on| TOE_SYLVA
+  cave_slam_bench -->|consumes| garden_feasibility
+  cave_slam_bench -->|consumes| research_os
+  cavegs_audit -->|consumes| garden_feasibility
+  cavegs_audit -->|consumes| research_os
+  caveofdr_sim -->|consumes| garden_feasibility
+  caveofdr_sim -->|consumes| research_os
+  cavewire -->|consumes| garden_feasibility
+  cavewire -->|consumes| research_os
+  claim_proof_graph -->|consumes| research_os
+  claim_proof_graph -->|consumes| TOE_SYLVA
+  claim_proof_graph -.->|crosswalk| axiom_debt_dashboard
+  degeneracy_phase_study -->|consumes| flow_topological_storage
+  degeneracy_phase_study -->|consumes| research_os
   drug_line -.->|crosswalk?| evidence_schema
   drug_line -->|depends_on| ria_lint
+  eda_coverage_audit -->|consumes| garden_feasibility
+  eda_coverage_audit -->|consumes| research_os
   evidence_schema -->|consumes| bloombloomgarden
   evidence_schema -->|consumes| frontier_breakthrough
   evidence_schema -->|consumes| garden_ecosystem
@@ -130,6 +170,8 @@ graph LR
   evidence_schema -.->|crosswalk| sylva_vea
   evidence_schema -->|depends_on| ria_lint
   evidence_schema -.->|mirror| materials_ria_audit
+  evtol_cost_audit -->|consumes| garden_feasibility
+  evtol_cost_audit -->|consumes| research_os
   FLORA -->|archived_into?| garden_registry
   FLORA -->|consumes| TOE_SYLVA
   flora_vcell_audit -->|consumes| evidence_schema
@@ -293,9 +335,25 @@ graph LR
   garden_widgets -.->|crosswalk| evidence_schema
   garden_xai_falsify -->|consumes| garden_gatekeeper
   garden_xai_falsify -->|consumes| garden_memristor
+  hop_damping_sweep -->|consumes| garden_feasibility
+  hop_damping_sweep -->|consumes| research_os
+  hoptether -->|consumes| garden_feasibility
+  hoptether -->|consumes| research_os
+  hopto_audit -->|consumes| garden_feasibility
+  hopto_audit -->|consumes| research_os
+  humanoid_joint_bench -->|consumes| garden_feasibility
+  humanoid_joint_bench -->|consumes| research_os
+  hydrogen_lcoh -->|consumes| garden_feasibility
+  hydrogen_lcoh -->|consumes| research_os
+  leo_constellation_audit -->|consumes| garden_feasibility
+  leo_constellation_audit -->|consumes| research_os
   materials_ria_audit -->|consumes| evidence_schema
   materials_ria_audit -->|consumes| TOE_SYLVA
   materials_ria_audit -->|depends_on| ria_lint
+  medimaging_audit -->|consumes| garden_feasibility
+  medimaging_audit -->|consumes| research_os
+  minilidar_supply_audit -->|consumes| garden_feasibility
+  minilidar_supply_audit -->|consumes| research_os
   node_chwirut_holdout -->|archived_into?| garden_registry
   node_chwirut_holdout -.->|crosswalk?| evidence_schema
   node_fatigue_surrogate -->|archived_into?| garden_registry
@@ -365,6 +423,12 @@ graph LR
   score_universal_ir -->|produces| bloom_scores
   seam_audit -->|consumes| score_universal_ir
   seam_audit -->|depends_on| ai_capsule
+  semi_equip_audit -->|consumes| garden_feasibility
+  semi_equip_audit -->|consumes| research_os
+  solid_state_audit -->|consumes| garden_feasibility
+  solid_state_audit -->|consumes| research_os
+  surgical_robot_audit -->|consumes| garden_feasibility
+  surgical_robot_audit -->|consumes| research_os
   sylva_cnf_theory -->|archived_into| TOE_SYLVA
   sylva_compile_baseline -->|consumes| TOE_SYLVA
   sylva_ctia -->|consumes| evidence_schema
