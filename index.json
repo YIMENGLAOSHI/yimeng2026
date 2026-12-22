@@ -4,7 +4,7 @@
   "description": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T06:57:17Z"
+  "pushed_at": "2026-12-22T16:00:54Z"
  },
  {
   "name": "garden-index",
@@ -676,7 +676,7 @@
   "description": "15th Five-Year Plan 109 projects: source-verified mission map and capability gaps",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:38:00Z"
+  "pushed_at": "2026-12-22T18:54:47Z"
  },
  {
   "name": "scholar-ip-kit",
@@ -733,13 +733,6 @@
   "language": "Python",
   "archived": false,
   "pushed_at": "2026-12-22T11:56:44Z"
- },
- {
-  "name": "ctdna-internal-archive",
-  "description": "ctDNA 预研私有归档：数据调查、数据接入与申报材料快照（不对外分发）",
-  "language": "HTML",
-  "archived": false,
-  "pushed_at": "2026-12-18T03:20:27Z"
  },
  {
   "name": "ctdna-modeling",

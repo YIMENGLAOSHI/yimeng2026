@@ -6,9 +6,9 @@
 
 地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden` ｜ 审计工具族 ｜ 工具产品 `ai-capsule / onefact / seam-audit`
 
-**129 个公开仓库 · 115 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
+**128 个公开仓库 · 114 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
 
-[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·129](#repos) · [在线入口](#online) · [边界](#boundary)
+[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·128](#repos) · [在线入口](#online) · [边界](#boundary)
 
 </div>
 
@@ -43,9 +43,9 @@
 | 你想知道 | 一句话答案 | 去处 |
 |---|---|---|
 | 这个账户在做什么 | 四条线并行：形式化地基（TOE-SYLVA/SID）、无界面科研工程（BloomBloomGarden）、跨域可证伪审计族、以及把方法论产品化的工具（ai-capsule/OneFact/ScoreIR/seam-audit） | [全景地图](#map) |
-| 一共有多少仓 | **129 个公开仓**，115 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
+| 一共有多少仓 | **128 个公开仓**，114 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
 | 从哪里进入 | 读方法论看 `TOE-SYLVA` + `evidence-schema`；读工程看 `bloombloomgarden`；读可复用工具看 `ai-capsule` / `onefact` / `seam-audit` | [全仓索引](#repos) |
-| 哪个是活的 | 全部 115 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
+| 哪个是活的 | 全部 114 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
 
 ---
 
@@ -99,7 +99,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 ---
 
 <a id="repos"></a>
-## 全仓索引（129）
+## 全仓索引（128）
 
 > 由 GitHub API 实取生成。状态按归档标志判定；「最近推送」取自各仓最新提交。语言为 GitHub 主语言判定。
 
@@ -248,10 +248,10 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 |---|---|---|---|---|
 | [conformance-kit](https://github.com/YIMENGLAOSHI/conformance-kit) | Standards as code: cross-domain conformance kits and… | Python | 🟢 活跃 | 2026-12-22 |
 | [delivery-os](https://github.com/YIMENGLAOSHI/delivery-os) | Delivery OS: pilot charters, acceptance receipts and… | Python | 🟢 活跃 | 2026-12-15 |
-| [fyp109-map](https://github.com/YIMENGLAOSHI/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-15 |
+| [fyp109-map](https://github.com/YIMENGLAOSHI/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-22 |
 | [scholar-ip-kit](https://github.com/YIMENGLAOSHI/scholar-ip-kit) | Academic and IP dossier kit: literature, prior art, … | Python | 🟢 活跃 | 2026-12-22 |
 
-### 未分组（自动生成）（31）
+### 未分组（自动生成）（30）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
@@ -262,7 +262,6 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [cavegs-audit](https://github.com/YIMENGLAOSHI/cavegs-audit) | 3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + C… | Python | 🟢 活跃 | 2026-12-22 |
 | [caveofdr-sim](https://github.com/YIMENGLAOSHI/caveofdr-sim) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
 | [cavewire](https://github.com/YIMENGLAOSHI/cavewire) | ???????????:????/?????/??/UHF ??????????(scouting 06… | Python | 🟢 活跃 | 2026-12-22 |
-| [ctdna-internal-archive](https://github.com/YIMENGLAOSHI/ctdna-internal-archive) | ctDNA 预研私有归档：数据调查、数据接入与申报材料快照（不对外分发） | HTML | 🟢 活跃 | 2026-12-18 |
 | [ctdna-modeling](https://github.com/YIMENGLAOSHI/ctdna-modeling) | 纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级 | Python | 🟢 活跃 | 2026-12-18 |
 | [eda-coverage-audit](https://github.com/YIMENGLAOSHI/eda-coverage-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
 | [evtol-cost-audit](https://github.com/YIMENGLAOSHI/evtol-cost-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
@@ -322,6 +321,6 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 <div align="center">
 
-**YIMENGLAOSHI** · 129 个公开仓（115 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
+**YIMENGLAOSHI** · 128 个公开仓（114 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
 
 </div>
