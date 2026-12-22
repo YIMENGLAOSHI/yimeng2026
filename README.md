@@ -6,9 +6,9 @@
 
 地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden` ｜ 审计工具族 ｜ 工具产品 `ai-capsule / onefact / seam-audit`
 
-**98 个公开仓库 · 84 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
+**129 个公开仓库 · 115 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
 
-[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·98](#repos) · [在线入口](#online) · [边界](#boundary)
+[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·129](#repos) · [在线入口](#online) · [边界](#boundary)
 
 </div>
 
@@ -43,9 +43,9 @@
 | 你想知道 | 一句话答案 | 去处 |
 |---|---|---|
 | 这个账户在做什么 | 四条线并行：形式化地基（TOE-SYLVA/SID）、无界面科研工程（BloomBloomGarden）、跨域可证伪审计族、以及把方法论产品化的工具（ai-capsule/OneFact/ScoreIR/seam-audit） | [全景地图](#map) |
-| 一共有多少仓 | **98 个公开仓**，84 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
+| 一共有多少仓 | **129 个公开仓**，115 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
 | 从哪里进入 | 读方法论看 `TOE-SYLVA` + `evidence-schema`；读工程看 `bloombloomgarden`；读可复用工具看 `ai-capsule` / `onefact` / `seam-audit` | [全仓索引](#repos) |
-| 哪个是活的 | 全部 84 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
+| 哪个是活的 | 全部 115 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
 
 ---
 
@@ -99,7 +99,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 ---
 
 <a id="repos"></a>
-## 全仓索引（98）
+## 全仓索引（129）
 
 > 由 GitHub API 实取生成。状态按归档标志判定；「最近推送」取自各仓最新提交。语言为 GitHub 主语言判定。
 
@@ -107,149 +107,185 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [yimeng2026](https://github.com/yimeng2026/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-index](https://github.com/yimeng2026/garden-index) | 千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 \| auto-generated cat… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-registry](https://github.com/yimeng2026/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Python | 🟢 活跃 | 2026-12-15 |
-| [evidence-schema](https://github.com/yimeng2026/evidence-schema) | yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTR… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-crosswalk](https://github.com/yimeng2026/garden-crosswalk) | 跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-templates](https://github.com/yimeng2026/garden-templates) | 领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-demo](https://github.com/yimeng2026/garden-demo) | 端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [yimeng2026.github.io](https://github.com/yimeng2026/yimeng2026.github.io) | Redirect to urban-rural-cluster-sim | HTML | 🟢 活跃 | 2026-12-15 |
-| [garden-evidence-chain](https://github.com/yimeng2026/garden-evidence-chain) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-14 |
-| [garden-self-audit](https://github.com/yimeng2026/garden-self-audit) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-14 |
+| [yimeng2026](https://github.com/YIMENGLAOSHI/yimeng2026) | 一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓… | Python | 🟢 活跃 | 2026-12-22 |
+| [garden-index](https://github.com/YIMENGLAOSHI/garden-index) | 千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 \| auto-generated cat… | Python | 🟢 活跃 | 2026-12-21 |
+| [garden-registry](https://github.com/YIMENGLAOSHI/garden-registry) | 花园自身运营登记：34 仓状态机、依赖需求、可开工判定 | Python | 🟢 活跃 | 2026-12-16 |
+| [evidence-schema](https://github.com/YIMENGLAOSHI/evidence-schema) | yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTR… | Python | 🟢 活跃 | 2026-12-22 |
+| [garden-crosswalk](https://github.com/YIMENGLAOSHI/garden-crosswalk) | 跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-templates](https://github.com/YIMENGLAOSHI/garden-templates) | 领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-demo](https://github.com/YIMENGLAOSHI/garden-demo) | 端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [yimeng2026.github.io](https://github.com/YIMENGLAOSHI/yimeng2026.github.io) | Redirect to urban-rural-cluster-sim | HTML | 🟢 活跃 | 2026-12-15 |
+| [garden-evidence-chain](https://github.com/YIMENGLAOSHI/garden-evidence-chain) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-19 |
+| [garden-self-audit](https://github.com/YIMENGLAOSHI/garden-self-audit) | 已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12… | Markdown | 🔒 归档 | 2026-12-19 |
 
 ### 地基线 · TOE-SYLVA（9）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [TOE-SYLVA](https://github.com/yimeng2026/TOE-SYLVA) | 可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万… | Lean | 🟢 活跃 | 2026-12-15 |
-| [PFE](https://github.com/yimeng2026/PFE) | PFE（Precision Fitting Engineering，精密拟合工程）是 TOE-SYLVA… | Lean | 🔒 归档 | 2026-12-14 |
-| [FLORA](https://github.com/yimeng2026/FLORA) | FLORA · Language-Prior Guided Biomolecular Sampling … | Python | 🔒 归档 | 2026-12-14 |
-| [toe-verification](https://github.com/yimeng2026/toe-verification) | TOE-SYLVA 拆分：真实证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证工具集（零依赖）。 | Python | 🔒 归档 | 2026-12-14 |
-| [sylva-cnf-theory](https://github.com/yimeng2026/sylva-cnf-theory) | TOE-SYLVA 拆分：CNF/质空论思辨理论 corpus（量子引力/GUT/SUSY/暗部门 + … | Markdown | 🔒 归档 | 2026-12-14 |
-| [sylva-papers](https://github.com/yimeng2026/sylva-papers) | TOE-SYLVA 拆分：论文/投稿/审计 corpus + papers<->Lean 血缘登记。 | Markdown | 🔒 归档 | 2026-12-14 |
-| [sylva-proven-corpus](https://github.com/yimeng2026/sylva-proven-corpus) | TOE-SYLVA 拆分：28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器源码，作… | Lean | 🔒 归档 | 2026-12-14 |
-| [sylva-compile-baseline](https://github.com/yimeng2026/sylva-compile-baseline) | Machine-verifiable compile baseline for the TOE-SYLV… | Python | 🟢 活跃 | 2026-12-15 |
-| [scale-origination-killtest](https://github.com/yimeng2026/scale-origination-killtest) | 窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W“涌现推导”判成拟合（… | Python | 🟢 活跃 | 2026-12-15 |
+| [TOE-SYLVA](https://github.com/YIMENGLAOSHI/TOE-SYLVA) | 可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万… | Lean | 🟢 活跃 | 2026-12-17 |
+| [PFE](https://github.com/YIMENGLAOSHI/PFE) | PFE（Precision Fitting Engineering，精密拟合工程）是 TOE-SYLVA… | Lean | 🔒 归档 | 2026-12-14 |
+| [FLORA](https://github.com/YIMENGLAOSHI/FLORA) | FLORA · Language-Prior Guided Biomolecular Sampling … | Python | 🔒 归档 | 2026-12-14 |
+| [toe-verification](https://github.com/YIMENGLAOSHI/toe-verification) | TOE-SYLVA 拆分：真实证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证工具集（零依赖）。 | Python | 🔒 归档 | 2026-12-14 |
+| [sylva-cnf-theory](https://github.com/YIMENGLAOSHI/sylva-cnf-theory) | TOE-SYLVA 拆分：CNF/质空论思辨理论 corpus（量子引力/GUT/SUSY/暗部门 + … | Markdown | 🔒 归档 | 2026-12-14 |
+| [sylva-papers](https://github.com/YIMENGLAOSHI/sylva-papers) | TOE-SYLVA 拆分：论文/投稿/审计 corpus + papers<->Lean 血缘登记。 | Markdown | 🔒 归档 | 2026-12-14 |
+| [sylva-proven-corpus](https://github.com/YIMENGLAOSHI/sylva-proven-corpus) | TOE-SYLVA 拆分：28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器源码，作… | Lean | 🔒 归档 | 2026-12-14 |
+| [sylva-compile-baseline](https://github.com/YIMENGLAOSHI/sylva-compile-baseline) | Machine-verifiable compile baseline for the TOE-SYLV… | Python | 🟢 活跃 | 2026-12-15 |
+| [scale-origination-killtest](https://github.com/YIMENGLAOSHI/scale-origination-killtest) | 窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W“涌现推导”判成拟合（… | Python | 🟢 活跃 | 2026-12-15 |
 
 ### 审计工具族（9）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [sylva-ctia](https://github.com/yimeng2026/sylva-ctia) | CTIA - Clinical Trial Integrity Audit: falsifiable, … | Python | 🟢 活跃 | 2026-12-15 |
-| [sylva-sfra](https://github.com/yimeng2026/sylva-sfra) | SFRA - Statistical Forensics Reliability Audit: fals… | Python | 🟢 活跃 | 2026-12-15 |
-| [sylva-vea](https://github.com/yimeng2026/sylva-vea) | VEA - Variant Effect Audit: falsifiable third-party … | Python | 🟢 活跃 | 2026-12-15 |
-| [sylva-sva](https://github.com/yimeng2026/sylva-sva) | SVA - Splicing Variant Audit: falsifiable third-part… | Python | 🟢 活跃 | 2026-12-15 |
-| [flora-vcell-audit](https://github.com/yimeng2026/flora-vcell-audit) | VCIA: falsifiable third-party audit of virtual-cell … | Python | 🟢 活跃 | 2026-12-15 |
-| [ria-instruments](https://github.com/yimeng2026/ria-instruments) | RIA 审计复算脚本：产出 evidence-schema 中每个已发布数字的生成器，附锚点与已知陷阱（… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-imaging-audit](https://github.com/yimeng2026/garden-imaging-audit) | 医学影像AI主张可证伪审计协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [materials-ria-audit](https://github.com/yimeng2026/materials-ria-audit) | RIA audit of materials-science claims & GitHub repos… | Python | 🟢 活跃 | 2026-12-15 |
-| [ria-lint](https://github.com/yimeng2026/ria-lint) | Read-only CLI + Python API over the RIA L0 verified-… | Python | 🟢 活跃 | 2026-12-15 |
+| [sylva-ctia](https://github.com/YIMENGLAOSHI/sylva-ctia) | CTIA - Clinical Trial Integrity Audit: falsifiable, … | Python | 🟢 活跃 | 2026-12-15 |
+| [sylva-sfra](https://github.com/YIMENGLAOSHI/sylva-sfra) | SFRA - Statistical Forensics Reliability Audit: fals… | Python | 🟢 活跃 | 2026-12-15 |
+| [sylva-vea](https://github.com/YIMENGLAOSHI/sylva-vea) | VEA - Variant Effect Audit: falsifiable third-party … | Python | 🟢 活跃 | 2026-12-19 |
+| [sylva-sva](https://github.com/YIMENGLAOSHI/sylva-sva) | SVA - Splicing Variant Audit: falsifiable third-part… | Python | 🟢 活跃 | 2026-12-19 |
+| [flora-vcell-audit](https://github.com/YIMENGLAOSHI/flora-vcell-audit) | VCIA: falsifiable third-party audit of virtual-cell … | Python | 🟢 活跃 | 2026-12-22 |
+| [ria-instruments](https://github.com/YIMENGLAOSHI/ria-instruments) | RIA 审计复算脚本：产出 evidence-schema 中每个已发布数字的生成器，附锚点与已知陷阱（… | Python | 🟢 活跃 | 2026-12-16 |
+| [garden-imaging-audit](https://github.com/YIMENGLAOSHI/garden-imaging-audit) | 医学影像AI主张可证伪审计协议 | Python | 🟢 活跃 | 2026-12-15 |
+| [materials-ria-audit](https://github.com/YIMENGLAOSHI/materials-ria-audit) | RIA audit of materials-science claims & GitHub repos… | Python | 🟢 活跃 | 2026-12-15 |
+| [ria-lint](https://github.com/YIMENGLAOSHI/ria-lint) | Read-only CLI + Python API over the RIA L0 verified-… | Python | 🟢 活跃 | 2026-12-16 |
 
 ### 工程枢纽与生态（7）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [bloombloomgarden](https://github.com/yimeng2026/bloombloomgarden) | 千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.j… | TypeScript | 🟢 活跃 | 2026-12-15 |
-| [garden-ecosystem](https://github.com/yimeng2026/garden-ecosystem) | Auditable offline-first reliability, world-state, ev… | Python | 🔒 归档 | 2026-12-14 |
-| [garden-widgets](https://github.com/yimeng2026/garden-widgets) | Auditable research widgets, static evidence snapshot… | HTML | 🔒 归档 | 2026-12-14 |
-| [observer-method-gardener](https://github.com/yimeng2026/observer-method-gardener) | Source-aware method cards and evidence-boundary test… | Python | 🔒 归档 | 2026-12-14 |
-| [ai-revit-refactored](https://github.com/yimeng2026/ai-revit-refactored) | AI Revit refactored: C# Revit addin + MCP bridge + B… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-openbim-adapter](https://github.com/yimeng2026/garden-openbim-adapter) | BIM-IR \| 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [product-forge](https://github.com/yimeng2026/product-forge) | AI 产物 → 可验证、可交付产品的通用平台（monorepo：core 平台能力 + vertical… | Python | 🟢 活跃 | 2026-12-15 |
+| [bloombloomgarden](https://github.com/YIMENGLAOSHI/bloombloomgarden) | 千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.j… | TypeScript | 🟢 活跃 | 2026-12-19 |
+| [garden-ecosystem](https://github.com/YIMENGLAOSHI/garden-ecosystem) | Auditable offline-first reliability, world-state, ev… | Python | 🔒 归档 | 2026-12-14 |
+| [garden-widgets](https://github.com/YIMENGLAOSHI/garden-widgets) | Auditable research widgets, static evidence snapshot… | HTML | 🔒 归档 | 2026-12-14 |
+| [observer-method-gardener](https://github.com/YIMENGLAOSHI/observer-method-gardener) | Source-aware method cards and evidence-boundary test… | Python | 🔒 归档 | 2026-12-14 |
+| [ai-revit-refactored](https://github.com/YIMENGLAOSHI/ai-revit-refactored) | AI Revit refactored: C# Revit addin + MCP bridge + B… | Python | 🟢 活跃 | 2026-12-16 |
+| [garden-openbim-adapter](https://github.com/YIMENGLAOSHI/garden-openbim-adapter) | BIM-IR \| 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | Python | 🟢 活跃 | 2026-12-22 |
+| [product-forge](https://github.com/YIMENGLAOSHI/product-forge) | AI 产物 → 可验证、可交付产品的通用平台（monorepo：core 平台能力 + vertical… | Python | 🟢 活跃 | 2026-12-16 |
 
 ### 千界花园 · 研究线（35）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [garden-stage-gate](https://github.com/yimeng2026/garden-stage-gate) | G0 阶段门与数据纪律平台：预注册、阶段门评审、五态判定、append-only 台账——全部花园研究线… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-enclosure](https://github.com/yimeng2026/garden-enclosure) | G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验；含 HAMR 采购验证… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-vo2](https://github.com/yimeng2026/garden-vo2) | G2 VO₂ 动态开关：电触发 vs 热触发三项判别；薄膜基线→器件→循环失效，逐段阶段门 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-memristor](https://github.com/yimeng2026/garden-memristor) | G3 氧化物忆阻器模拟突触：形成窗口→统计状态数→保持与读干扰→STDP 判据与零对照→阵列串扰；仿真侧… | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-nv-char](https://github.com/yimeng2026/garden-nv-char) | G4 NV 量子辅助表征：校准线→正向模型→伪影分离→不可测清单；为 G2/G3 提供测量服务 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-survey](https://github.com/yimeng2026/garden-survey) | G5 前沿与开源复用调研：复用矩阵、GitHub 采纳清单、20 篇前沿论文跟踪；服务全部花园研究线 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-entropy-protocol](https://github.com/yimeng2026/garden-entropy-protocol) | 忆阻器熵源/PUF 评估协议与判据（外协执行） | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-benchmark](https://github.com/yimeng2026/garden-benchmark) | 忆阻器仿真-实测对齐公开基准集 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-null-registry](https://github.com/yimeng2026/garden-null-registry) | 负结果与零模型公开登记库 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-gatekeeper](https://github.com/yimeng2026/garden-gatekeeper) | 代理模型五维验收自动化器 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-archive-decision](https://github.com/yimeng2026/garden-archive-decision) | 冷归档介质成本-可靠性决策模型 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-matfalsify](https://github.com/yimeng2026/garden-matfalsify) | 材料假设证伪流水线（FLORA 模式的材料推广） | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-claimcheck](https://github.com/yimeng2026/garden-claimcheck) | 引文-主张完整性核对器 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-qsafe-edge](https://github.com/yimeng2026/garden-qsafe-edge) | 量子安全边缘部署决策模型 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-sindy-null](https://github.com/yimeng2026/garden-sindy-null) | 符号回归（SINDy）的代理数据零模型对照协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-medfalsify](https://github.com/yimeng2026/garden-medfalsify) | 医学主张证伪协议（FLORA 模式的医学推广） | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-forecast-null](https://github.com/yimeng2026/garden-forecast-null) | 预测类主张零模型协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-leakcheck](https://github.com/yimeng2026/garden-leakcheck) | 数据泄露检查器 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-baserate](https://github.com/yimeng2026/garden-baserate) | 基率平原检查器（SID-F8 机械化） | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-fcf](https://github.com/yimeng2026/garden-fcf) | 可证伪声明格式（FCF）· 统一 schema | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-opt-baseline](https://github.com/yimeng2026/garden-opt-baseline) | 优化/RL 主张的预算对齐对照协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-contamination](https://github.com/yimeng2026/garden-contamination) | LLM 评测污染检查器 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-sim2real](https://github.com/yimeng2026/garden-sim2real) | 仿真器保真度与 sim-to-real 差距量化协议 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-meta-audit](https://github.com/yimeng2026/garden-meta-audit) | 元审计调度器（审计其自我审计） | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-pipeline](https://github.com/yimeng2026/garden-pipeline) | 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-cases](https://github.com/yimeng2026/garden-cases) | 本会话真实犯过的每一个错（假绿/口径混用/仪器 bug/过度更正/引述失真）的完整经过、根因与修复，公开… | TeX | 🟢 活跃 | 2026-12-15 |
-| [garden-xai-falsify](https://github.com/yimeng2026/garden-xai-falsify) | SHAP/LIME 等解释方法的忠实性检验：随机特征扰动/特征删除/反事实替换后解释是否稳定 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-feasibility](https://github.com/yimeng2026/garden-feasibility) | 24 条线可行性评分矩阵 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-opendata-test](https://github.com/yimeng2026/garden-opendata-test) | 公开数据零模型实测 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-audit-live](https://github.com/yimeng2026/garden-audit-live) | 公开文献主张审计试点 | Python | 🟢 活跃 | 2026-12-15 |
-| [garden-device-briefs](https://github.com/yimeng2026/garden-device-briefs) | 自供能器件专利交底书（公开模板，账号不持权） | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-cea](https://github.com/yimeng2026/garden-cea) | CEA \| 受控环境连续流生物制造迁移研究（平台总论+6领域迁移） | Markdown | 🟢 活跃 | 2026-12-15 |
-| [garden-simulator](https://github.com/yimeng2026/garden-simulator) | 工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论 | Python | 🟢 活跃 | 2026-12-15 |
-| [frontier-breakthrough](https://github.com/yimeng2026/frontier-breakthrough) | 前沿共生计划：全球 AI for Science 项目目录、证据分级、互补协作与可复现验证。 | Python | 🔒 归档 | 2026-12-14 |
-| [bloom-scores](https://github.com/yimeng2026/bloom-scores) | Bloom Scores \| 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-stage-gate](https://github.com/YIMENGLAOSHI/garden-stage-gate) | G0 阶段门与数据纪律平台：预注册、阶段门评审、五态判定、append-only 台账——全部花园研究线… | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-enclosure](https://github.com/YIMENGLAOSHI/garden-enclosure) | G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验；含 HAMR 采购验证… | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-vo2](https://github.com/YIMENGLAOSHI/garden-vo2) | G2 VO₂ 动态开关：电触发 vs 热触发三项判别；薄膜基线→器件→循环失效，逐段阶段门 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-memristor](https://github.com/YIMENGLAOSHI/garden-memristor) | G3 氧化物忆阻器模拟突触：形成窗口→统计状态数→保持与读干扰→STDP 判据与零对照→阵列串扰；仿真侧… | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-nv-char](https://github.com/YIMENGLAOSHI/garden-nv-char) | G4 NV 量子辅助表征：校准线→正向模型→伪影分离→不可测清单；为 G2/G3 提供测量服务 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-survey](https://github.com/YIMENGLAOSHI/garden-survey) | G5 前沿与开源复用调研：复用矩阵、GitHub 采纳清单、20 篇前沿论文跟踪；服务全部花园研究线 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-entropy-protocol](https://github.com/YIMENGLAOSHI/garden-entropy-protocol) | 忆阻器熵源/PUF 评估协议与判据（外协执行） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-benchmark](https://github.com/YIMENGLAOSHI/garden-benchmark) | 忆阻器仿真-实测对齐公开基准集 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-null-registry](https://github.com/YIMENGLAOSHI/garden-null-registry) | 负结果与零模型公开登记库 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-gatekeeper](https://github.com/YIMENGLAOSHI/garden-gatekeeper) | 代理模型五维验收自动化器 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-archive-decision](https://github.com/YIMENGLAOSHI/garden-archive-decision) | 冷归档介质成本-可靠性决策模型 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-matfalsify](https://github.com/YIMENGLAOSHI/garden-matfalsify) | 材料假设证伪流水线（FLORA 模式的材料推广） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-claimcheck](https://github.com/YIMENGLAOSHI/garden-claimcheck) | 引文-主张完整性核对器 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-qsafe-edge](https://github.com/YIMENGLAOSHI/garden-qsafe-edge) | 量子安全边缘部署决策模型 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-sindy-null](https://github.com/YIMENGLAOSHI/garden-sindy-null) | 符号回归（SINDy）的代理数据零模型对照协议 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-medfalsify](https://github.com/YIMENGLAOSHI/garden-medfalsify) | 医学主张证伪协议（FLORA 模式的医学推广） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-forecast-null](https://github.com/YIMENGLAOSHI/garden-forecast-null) | 预测类主张零模型协议 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-leakcheck](https://github.com/YIMENGLAOSHI/garden-leakcheck) | 数据泄露检查器 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-baserate](https://github.com/YIMENGLAOSHI/garden-baserate) | 基率平原检查器（SID-F8 机械化） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-fcf](https://github.com/YIMENGLAOSHI/garden-fcf) | 可证伪声明格式（FCF）· 统一 schema | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-opt-baseline](https://github.com/YIMENGLAOSHI/garden-opt-baseline) | 优化/RL 主张的预算对齐对照协议 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-contamination](https://github.com/YIMENGLAOSHI/garden-contamination) | LLM 评测污染检查器 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-sim2real](https://github.com/YIMENGLAOSHI/garden-sim2real) | 仿真器保真度与 sim-to-real 差距量化协议 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-meta-audit](https://github.com/YIMENGLAOSHI/garden-meta-audit) | 元审计调度器（审计其自我审计） | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-pipeline](https://github.com/YIMENGLAOSHI/garden-pipeline) | 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-cases](https://github.com/YIMENGLAOSHI/garden-cases) | 本会话真实犯过的每一个错（假绿/口径混用/仪器 bug/过度更正/引述失真）的完整经过、根因与修复，公开… | TeX | 🟢 活跃 | 2026-12-15 |
+| [garden-xai-falsify](https://github.com/YIMENGLAOSHI/garden-xai-falsify) | SHAP/LIME 等解释方法的忠实性检验：随机特征扰动/特征删除/反事实替换后解释是否稳定 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-feasibility](https://github.com/YIMENGLAOSHI/garden-feasibility) | 24 条线可行性评分矩阵 | Python | 🟢 活跃 | 2026-12-22 |
+| [garden-opendata-test](https://github.com/YIMENGLAOSHI/garden-opendata-test) | 公开数据零模型实测 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-audit-live](https://github.com/YIMENGLAOSHI/garden-audit-live) | 公开文献主张审计试点 | Python | 🟢 活跃 | 2026-12-15 |
+| [garden-device-briefs](https://github.com/YIMENGLAOSHI/garden-device-briefs) | 自供能器件专利交底书（公开模板，账号不持权） | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-cea](https://github.com/YIMENGLAOSHI/garden-cea) | CEA \| 受控环境连续流生物制造迁移研究（平台总论+6领域迁移） | Markdown | 🟢 活跃 | 2026-12-15 |
+| [garden-simulator](https://github.com/YIMENGLAOSHI/garden-simulator) | 工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论 | Python | 🟢 活跃 | 2026-12-15 |
+| [frontier-breakthrough](https://github.com/YIMENGLAOSHI/frontier-breakthrough) | 前沿共生计划：全球 AI for Science 项目目录、证据分级、互补协作与可复现验证。 | Python | 🔒 归档 | 2026-12-19 |
+| [bloom-scores](https://github.com/YIMENGLAOSHI/bloom-scores) | Bloom Scores \| 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存） | Python | 🟢 活跃 | 2026-12-15 |
 
 ### 药品线（1）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [drug-line](https://github.com/yimeng2026/drug-line) | Drug line: reproducible evaluation and polypharmacy … | Python | 🟢 活跃 | 2026-12-15 |
+| [drug-line](https://github.com/YIMENGLAOSHI/drug-line) | Drug line: reproducible evaluation and polypharmacy … | Python | 🟢 活跃 | 2026-12-19 |
 
 ### P 系 · 石油替代 / Power-to-X（16）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [petro-templates](https://github.com/yimeng2026/petro-templates) | P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码) | Markdown | 🟢 活跃 | 2026-12-15 |
-| [petro-registry](https://github.com/yimeng2026/petro-registry) | P系·石油替代线仓状态机+可开工判定(复用garden-registry列) | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-crosswalk](https://github.com/yimeng2026/petro-crosswalk) | P系·六轴×多平台×产品映射+SID-F*失效模式表 | Markdown | 🟢 活跃 | 2026-12-15 |
-| [petro-index](https://github.com/yimeng2026/petro-index) | P系·全线索目录(从repos.csv自动生成) | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-lignin-aromatics](https://github.com/yimeng2026/petro-lignin-aromatics) | 木质素→BTX/酚/PTA 解聚催化剂+单体分离基准+TEA(产业空白) | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-co2-utilization](https://github.com/yimeng2026/petro-co2-utilization) | CO2→甲醇/C2+醇/烯烃 开放数据+统一测试标准+TEA | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-ptx-modeling](https://github.com/yimeng2026/petro-ptx-modeling) | Power-to-X 系统级建模+平准成本锚+可证伪判据(含可复算脚手架) | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-plastic-recycling](https://github.com/yimeng2026/petro-plastic-recycling) | 废塑料热解油集中提质+质量规格+LCA | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-metal-fuel](https://github.com/yimeng2026/petro-metal-fuel) | 金属燃料(铁/铝)闭环还原低碳工艺+LCA/TEA | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-mes-photosynthesis](https://github.com/yimeng2026/petro-mes-photosynthesis) | 微生物电合成/人工光合 放大工程+电子-碳速率基准 | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-dac-cu](https://github.com/yimeng2026/petro-dac-cu) | DAC→燃料/化学品(DACCU)真实产业链+成本模型 | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-mda](https://github.com/yimeng2026/petro-mda) | 甲烷无氧芳构化 催化剂连续再生+动力学/寿命数据集 | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-green-h2-nh3](https://github.com/yimeng2026/petro-green-h2-nh3) | 绿氢/绿氨 产业基准+可复用核算(复用为主) | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-geothermal](https://github.com/yimeng2026/petro-geothermal) | 地热梯级利用/EGS 工程基准+选址判据 | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-bio-platform](https://github.com/yimeng2026/petro-bio-platform) | 糖/呋喃/油脂平台分子 PLA/PHA/FDCA/HMF 基准 | Python | 🟢 活跃 | 2026-12-15 |
-| [petro-saf](https://github.com/yimeng2026/petro-saf) | 可持续航空燃料多路线 LCA/TEA 对比 | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-templates](https://github.com/YIMENGLAOSHI/petro-templates) | P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码) | Markdown | 🟢 活跃 | 2026-12-15 |
+| [petro-registry](https://github.com/YIMENGLAOSHI/petro-registry) | P系·石油替代线仓状态机+可开工判定(复用garden-registry列) | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-crosswalk](https://github.com/YIMENGLAOSHI/petro-crosswalk) | P系·六轴×多平台×产品映射+SID-F*失效模式表 | Markdown | 🟢 活跃 | 2026-12-15 |
+| [petro-index](https://github.com/YIMENGLAOSHI/petro-index) | P系·全线索目录(从repos.csv自动生成) | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-lignin-aromatics](https://github.com/YIMENGLAOSHI/petro-lignin-aromatics) | 木质素→BTX/酚/PTA 解聚催化剂+单体分离基准+TEA(产业空白) | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-co2-utilization](https://github.com/YIMENGLAOSHI/petro-co2-utilization) | CO2→甲醇/C2+醇/烯烃 开放数据+统一测试标准+TEA | Python | 🟢 活跃 | 2026-12-22 |
+| [petro-ptx-modeling](https://github.com/YIMENGLAOSHI/petro-ptx-modeling) | Power-to-X 系统级建模+平准成本锚+可证伪判据(含可复算脚手架) | Python | 🟢 活跃 | 2026-12-22 |
+| [petro-plastic-recycling](https://github.com/YIMENGLAOSHI/petro-plastic-recycling) | 废塑料热解油集中提质+质量规格+LCA | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-metal-fuel](https://github.com/YIMENGLAOSHI/petro-metal-fuel) | 金属燃料(铁/铝)闭环还原低碳工艺+LCA/TEA | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-mes-photosynthesis](https://github.com/YIMENGLAOSHI/petro-mes-photosynthesis) | 微生物电合成/人工光合 放大工程+电子-碳速率基准 | Python | 🟢 活跃 | 2026-12-22 |
+| [petro-dac-cu](https://github.com/YIMENGLAOSHI/petro-dac-cu) | DAC→燃料/化学品(DACCU)真实产业链+成本模型 | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-mda](https://github.com/YIMENGLAOSHI/petro-mda) | 甲烷无氧芳构化 催化剂连续再生+动力学/寿命数据集 | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-green-h2-nh3](https://github.com/YIMENGLAOSHI/petro-green-h2-nh3) | 绿氢/绿氨 产业基准+可复用核算(复用为主) | Python | 🟢 活跃 | 2026-12-22 |
+| [petro-geothermal](https://github.com/YIMENGLAOSHI/petro-geothermal) | 地热梯级利用/EGS 工程基准+选址判据 | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-bio-platform](https://github.com/YIMENGLAOSHI/petro-bio-platform) | 糖/呋喃/油脂平台分子 PLA/PHA/FDCA/HMF 基准 | Python | 🟢 活跃 | 2026-12-15 |
+| [petro-saf](https://github.com/YIMENGLAOSHI/petro-saf) | 可持续航空燃料多路线 LCA/TEA 对比 | Python | 🟢 活跃 | 2026-12-15 |
 
 ### SID 金标准节点（2）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [node-chwirut-holdout](https://github.com/yimeng2026/node-chwirut-holdout) | 生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟… | Python | 🔒 归档 | 2026-12-14 |
-| [node-fatigue-surrogate](https://github.com/yimeng2026/node-fatigue-surrogate) | SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留… | Python | 🔒 归档 | 2026-12-14 |
+| [node-chwirut-holdout](https://github.com/YIMENGLAOSHI/node-chwirut-holdout) | 生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟… | Python | 🔒 归档 | 2026-12-19 |
+| [node-fatigue-surrogate](https://github.com/YIMENGLAOSHI/node-fatigue-surrogate) | SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留… | Python | 🔒 归档 | 2026-12-14 |
 
 ### 独立工具产品（5）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [ai-capsule](https://github.com/yimeng2026/ai-capsule) | AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证、可重放的交付件 | Python | 🟢 活跃 | 2026-12-15 |
-| [onefact](https://github.com/yimeng2026/onefact) | API contract single source of truth: compile SDK/tes… | Python | 🟢 活跃 | 2026-12-15 |
-| [score-universal-ir](https://github.com/yimeng2026/score-universal-ir) | 通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSO… | Python | 🟢 活跃 | 2026-12-15 |
-| [seam-audit](https://github.com/yimeng2026/seam-audit) | 通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据（源自 ScoreIR 气口工程的泛化） | Python | 🟢 活跃 | 2026-12-15 |
-| [urban-rural-cluster-sim](https://github.com/yimeng2026/urban-rural-cluster-sim) | 城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman… | Python | 🟢 活跃 | 2026-12-15 |
+| [ai-capsule](https://github.com/YIMENGLAOSHI/ai-capsule) | AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证、可重放的交付件 | Python | 🟢 活跃 | 2026-12-16 |
+| [onefact](https://github.com/YIMENGLAOSHI/onefact) | API contract single source of truth: compile SDK/tes… | Python | 🟢 活跃 | 2026-12-15 |
+| [score-universal-ir](https://github.com/YIMENGLAOSHI/score-universal-ir) | 通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSO… | Python | 🟢 活跃 | 2026-12-21 |
+| [seam-audit](https://github.com/YIMENGLAOSHI/seam-audit) | 通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据（源自 ScoreIR 气口工程的泛化） | Python | 🟢 活跃 | 2026-12-16 |
+| [urban-rural-cluster-sim](https://github.com/YIMENGLAOSHI/urban-rural-cluster-sim) | 城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman… | Python | 🟢 活跃 | 2026-12-19 |
 
 ### 横向基础设施（4）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
-| [conformance-kit](https://github.com/yimeng2026/conformance-kit) | Standards as code: cross-domain conformance kits and… | Markdown | 🟢 活跃 | 2026-12-15 |
-| [delivery-os](https://github.com/yimeng2026/delivery-os) | Delivery OS: pilot charters, acceptance receipts and… | Python | 🟢 活跃 | 2026-12-15 |
-| [fyp109-map](https://github.com/yimeng2026/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-15 |
-| [scholar-ip-kit](https://github.com/yimeng2026/scholar-ip-kit) | Academic and IP dossier kit: literature, prior art, … | Markdown | 🟢 活跃 | 2026-12-15 |
+| [conformance-kit](https://github.com/YIMENGLAOSHI/conformance-kit) | Standards as code: cross-domain conformance kits and… | Python | 🟢 活跃 | 2026-12-22 |
+| [delivery-os](https://github.com/YIMENGLAOSHI/delivery-os) | Delivery OS: pilot charters, acceptance receipts and… | Python | 🟢 活跃 | 2026-12-15 |
+| [fyp109-map](https://github.com/YIMENGLAOSHI/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-15 |
+| [scholar-ip-kit](https://github.com/YIMENGLAOSHI/scholar-ip-kit) | Academic and IP dossier kit: literature, prior art, … | Python | 🟢 活跃 | 2026-12-22 |
+
+### 未分组（自动生成）（31）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [CDSI](https://github.com/YIMENGLAOSHI/CDSI) | Constraint-Driven Self-Organizing Intelligence — 柔性索… | Python | 🟢 活跃 | 2026-12-20 |
+| [ai-compute-audit](https://github.com/YIMENGLAOSHI/ai-compute-audit) | ?? AI ????????? v1.0(????????+??????+PUE ???) | Python | 🟢 活跃 | 2026-12-22 |
+| [ai-lean-math](https://github.com/YIMENGLAOSHI/ai-lean-math) | AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库） | Python | 🟢 活跃 | 2026-12-21 |
+| [cave-slam-bench](https://github.com/YIMENGLAOSHI/cave-slam-bench) | ?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J… | Python | 🟢 活跃 | 2026-12-22 |
+| [cavegs-audit](https://github.com/YIMENGLAOSHI/cavegs-audit) | 3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + C… | Python | 🟢 活跃 | 2026-12-22 |
+| [caveofdr-sim](https://github.com/YIMENGLAOSHI/caveofdr-sim) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [cavewire](https://github.com/YIMENGLAOSHI/cavewire) | ???????????:????/?????/??/UHF ??????????(scouting 06… | Python | 🟢 活跃 | 2026-12-22 |
+| [ctdna-internal-archive](https://github.com/YIMENGLAOSHI/ctdna-internal-archive) | ctDNA 预研私有归档：数据调查、数据接入与申报材料快照（不对外分发） | HTML | 🟢 活跃 | 2026-12-18 |
+| [ctdna-modeling](https://github.com/YIMENGLAOSHI/ctdna-modeling) | 纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级 | Python | 🟢 活跃 | 2026-12-18 |
+| [eda-coverage-audit](https://github.com/YIMENGLAOSHI/eda-coverage-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [evtol-cost-audit](https://github.com/YIMENGLAOSHI/evtol-cost-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [flow-topological-storage](https://github.com/YIMENGLAOSHI/flow-topological-storage) | 流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑） | Python | 🟢 活跃 | 2026-12-22 |
+| [garden-adapter-core](https://github.com/YIMENGLAOSHI/garden-adapter-core) | Verifiable middleware between AI intent and the phys… | Python | 🟢 活跃 | 2026-12-22 |
+| [garden-freecad-adapter](https://github.com/YIMENGLAOSHI/garden-freecad-adapter) | Absorbed FreeCAD-MCP surface (MIT upstream, vendored… | Python | 🟢 活跃 | 2026-12-22 |
+| [genome-evolution-platform](https://github.com/YIMENGLAOSHI/genome-evolution-platform) | 跨物种基因组演化研究平台，桥接 ctdna-modeling 的聚合结论 | Python | 🟢 活跃 | 2026-12-20 |
+| [heng](https://github.com/YIMENGLAOSHI/heng) | Heng research compiler v0.1 seed: evidence-centric r… | Python | 🟢 活跃 | 2026-12-22 |
+| [hop-damping-sweep](https://github.com/YIMENGLAOSHI/hop-damping-sweep) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [hoptether](https://github.com/YIMENGLAOSHI/hoptether) | HopTether ??-??????:???????(360??)+ ????? + ???????(… | Python | 🟢 活跃 | 2026-12-22 |
+| [hopto-audit](https://github.com/YIMENGLAOSHI/hopto-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [humanoid-joint-bench](https://github.com/YIMENGLAOSHI/humanoid-joint-bench) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [hydrogen-lcoh](https://github.com/YIMENGLAOSHI/hydrogen-lcoh) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [leo-constellation-audit](https://github.com/YIMENGLAOSHI/leo-constellation-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [medimaging-audit](https://github.com/YIMENGLAOSHI/medimaging-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [minilidar-supply-audit](https://github.com/YIMENGLAOSHI/minilidar-supply-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [njmu-literature](https://github.com/YIMENGLAOSHI/njmu-literature) | 南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引 | HTML | 🟢 活跃 | 2026-12-19 |
+| [other-med-literature](https://github.com/YIMENGLAOSHI/other-med-literature) | 全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判 | HTML | 🟢 活跃 | 2026-12-21 |
+| [proof-kernel-m0](https://github.com/YIMENGLAOSHI/proof-kernel-m0) | M0: certificate -> prescreen -> Lean kernel verdict … | Lean | 🟢 活跃 | 2026-12-22 |
+| [research-os](https://github.com/YIMENGLAOSHI/research-os) | 科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层） | Python | 🟢 活跃 | 2026-12-22 |
+| [semi-equip-audit](https://github.com/YIMENGLAOSHI/semi-equip-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [solid-state-audit](https://github.com/YIMENGLAOSHI/solid-state-audit) | ???????????? v1.0(GB/T 43568-2026 ???+????+?????) | Python | 🟢 活跃 | 2026-12-22 |
+| [surgical-robot-audit](https://github.com/YIMENGLAOSHI/surgical-robot-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
 
 ---
 
@@ -286,6 +322,6 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 <div align="center">
 
-**yimeng2026** · 98 个公开仓（84 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
+**YIMENGLAOSHI** · 129 个公开仓（115 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
 
 </div>

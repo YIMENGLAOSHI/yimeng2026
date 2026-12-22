@@ -9,7 +9,21 @@
 - 离线校验（--offline）：不联网，用已提交的 index.json 快照重渲染，要求与已提交
   README.md 逐字节一致；只校验「表体 = 快照 + 当前渲染逻辑」，不校验实时新鲜度。
 
-用法：python tools/build_index.py [--owner yimeng2026] [--out .] [--offline]
+两个曾经让索引冻结数天的失效模式，已在本版修掉：
+1. **owner 失效被误报成分组过期**。账号由 `yimeng2026` 改名为当前登录名后，
+   `/users/yimeng2026/repos` 返回空、`/users/yimeng2026` 直接 404（GitHub 对
+   用户改名不做 API 重定向），旧版却把空结果带进 `check_groups`，报成
+   "GROUPS 里 98 个仓都没取到"，让人以为该改的是分组表。现在 `resolve_repos`
+   会区分"账号不存在/已改名"与"确实没有公开仓"，并给出可执行的下一步。
+   注：网页链接 `github.com/yimeng2026/<repo>` 仍会 301 跳转，README 里的旧链接
+   并没有坏——只有 API 侧的 owner 参数需要跟着改。
+2. **新仓让生成器罢工**。旧版对未登记的仓（`extra`）直接 `SystemExit`，
+   于是每建一个新仓都得先手改 GROUPS，否则整张索引停止更新。现在未登记仓
+   自动归入末组「未分组（自动生成）」立即上榜；`missing`（GROUPS 里有但线上没有）
+   同样只报告不致命。
+
+用法：python tools/build_index.py [--owner <当前登录名>] [--out .] [--offline]
+    CI 里请用 --owner "${{ github.repository_owner }}"，不要把登录名写死。
 """
 import argparse
 import json
@@ -110,6 +124,27 @@ def fetch_repos(owner, token):
         page += 1
 
 
+def resolve_repos(owner, token):
+    """拉取 owner 名下仓库；取不到时给出**可执行**的报错。
+
+    踩过的坑：账号从 `yimeng2026` 改名为现登录名后，GitHub 对用户改名**不做 API 重定向**，
+    `/users/yimeng2026/repos` 返回空数组。旧版把空结果一路带到 `check_groups`，
+    于是报成"GROUPS 里 98 个仓都没取到"——把一个"owner 写错了"的问题
+    伪装成"分组表过期"，导致生成器从改名那天起再也没跑成功过，索引冻结在旧快照。
+    """
+    repos = fetch_repos(owner, token)
+    if not repos:
+        user = _get("%s/users/%s" % (API, owner), token)
+        if user is None:
+            hint = ("该登录名不存在——账号很可能已改名。"
+                    "用 `gh api /user --jq .login` 或访问 https://github.com/settings/admin "
+                    "确认当前登录名，再带 --owner <当前登录名> 重跑")
+        else:
+            hint = "该用户存在但没有可见的公开仓库（可能全为私有，或 token 无权查看）"
+        raise SystemExit("取不到 %s 的任何仓库：%s" % (owner, hint))
+    return repos
+
+
 def clean_desc(desc):
     d = " ".join((desc or "").split())
     d = re.sub(r"^[A-Z]\d+(?:-[A-Z]?\d+)?\s*\|\s*", "", d)
@@ -150,19 +185,38 @@ def group_names():
     return names
 
 
-def check_groups(names, repos):
-    missing = [n for n in names if n not in repos]
-    extra = sorted(set(repos) - set(names))
-    if missing or extra:
-        raise SystemExit("分组映射与实际仓库不一致：未取到 %s；未分组 %s。请更新 GROUPS。"
-                         % (missing, extra))
+def apply_groups(repos):
+    """把线上仓库套进 GROUPS：**未登记的新仓自动归入末组，而不是让生成器罢工**。
+
+    旧版 `check_groups` 对 `extra`（新出现的仓）直接 `SystemExit`。后果是：
+    只要建一个新仓，索引就无法重建，只能一直显示旧快照——这正是本次要修的根因之一。
+    现在新仓立刻可见（排在「未分组（自动生成）」），人工归类只是锦上添花。
+
+    `missing`（GROUPS 里写了但线上没有的仓名）改为**报告但不致命**：
+    仓库可能已删除/改名，为此硬失败会让整张索引停摆。
+    """
+    live = set(repos)
+    curated = group_names()
+    groups = []
+    for title, names in GROUPS:
+        kept = [n for n in names if n in live]
+        if kept:
+            groups.append((title, kept))
+    missing = [n for n in curated if n not in live]
+    extra = sorted(live - set(curated))
+    if extra:
+        groups.append(("未分组（自动生成）", extra))
+    return groups, missing, extra
+
+
+def ordered_names(groups):
+    return [n for _, g in groups for n in g]
 
 
 def build_readme(text, repos, owner):
     total = len(repos)
     archived = sum(1 for r in repos.values() if r.get("archived"))
     active = total - archived
-
     counts = [
         (r"\*\*\d+ 个公开仓库 · \d+ 活跃 · \d+ 归档 · ",
          "**%d 个公开仓库 · %d 活跃 · %d 归档 · " % (total, active, archived)),
@@ -172,7 +226,9 @@ def build_readme(text, repos, owner):
         (r"\| 哪个是活的 \| 全部 \d+ 个活跃仓近 30 天内均有推送；\d+ 个归档仓",
          "| 哪个是活的 | 全部 %d 个活跃仓近 30 天内均有推送；%d 个归档仓"
          % (active, archived)),
-        (r"\*\*%s\*\* · \d+ 个公开仓（\d+ 活跃 / \d+ 归档）" % re.escape(owner),
+        # 页脚那行的登录名不能当锚点：账号改名后就对不上，旧版因此
+        # 一旦换 owner 就直接 SystemExit。只锚"计数结构"，登录名照实重写。
+        (r"\*\*[^*]+\*\* · \d+ 个公开仓（\d+ 活跃 / \d+ 归档）",
          "**%s** · %d 个公开仓（%d 活跃 / %d 归档）" % (owner, total, active, archived)),
     ]
     for pat, rep in counts:
@@ -185,7 +241,8 @@ def build_readme(text, repos, owner):
         raise SystemExit("README 索引区块锚点异常，未写入")
     head, rest = text.split("## 全仓索引（", 1)
     _, tail = rest.split(marker, 1)
-    return head + render_index(GROUPS, repos, owner) + marker + tail
+    groups, _, _ = apply_groups(repos)
+    return head + render_index(groups, repos, owner) + marker + tail
 
 
 def snapshot_rows(names, repos):
@@ -196,13 +253,14 @@ def snapshot_rows(names, repos):
 
 
 def offline_check(out, owner):
-    names = group_names()
     with open(os.path.join(out, "index.json"), encoding="utf-8") as f:
         rows = json.load(f)
     repos = {r["name"]: r for r in rows}
     if len(repos) != len(rows):
         raise SystemExit("index.json 快照存在重复仓名")
-    check_groups(names, repos)
+    names = ordered_names(apply_groups(repos)[0])
+    if sorted(names) != sorted(repos):
+        raise SystemExit("index.json 快照与分组结果不一致（有仓未被渲染）")
     path = os.path.join(out, "README.md")
     with open(path, encoding="utf-8") as f:
         current = f.read()
@@ -211,28 +269,53 @@ def offline_check(out, owner):
     print(json.dumps({"offline": True, "repos": len(repos)}, ensure_ascii=False))
 
 
+def detect_owner(out):
+    """推断当前登录名：优先 CI 环境变量，其次从本仓 git remote 解析。
+
+    登录名绝不写死成默认值。旧版 `--owner` 默认 `yimeng2026`，账号改名后：
+    联网模式取不到任何仓库，`--offline` 又用旧名渲染链接，
+    与联网重建产出的 README 逐字节不同 → CI 的两个校验各自以不同方式失败。
+    """
+    env = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if env:
+        return env
+    import subprocess
+    try:
+        url = subprocess.run(["git", "-C", out, "config", "--get", "remote.origin.url"],
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        url = ""
+    m = re.search(r"github\.com[:/]([^/]+)/", url)
+    return m.group(1) if m else None
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--owner", default="yimeng2026")
+    ap.add_argument("--owner", default=None,
+                    help="GitHub 登录名；缺省时取 $GITHUB_REPOSITORY_OWNER 或 git remote 推断")
     ap.add_argument("--out", default=".")
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN")
                     or os.environ.get("GH_TOKEN") or "")
     ap.add_argument("--offline", action="store_true",
                     help="不联网：用已提交 index.json 快照重渲染并要求与 README.md 一致")
     a = ap.parse_args()
+    owner = a.owner or detect_owner(a.out)
+    if not owner:
+        raise SystemExit("无法确定 GitHub 登录名：请传 --owner <当前登录名>，"
+                         "或设置 GITHUB_REPOSITORY_OWNER / 保证仓库有 github.com 的 origin")
 
     if a.offline:
-        offline_check(a.out, a.owner)
+        offline_check(a.out, owner)
         return
 
-    repos = {r["name"]: r for r in fetch_repos(a.owner, a.token)}
-    names = group_names()
-    check_groups(names, repos)
+    repos = {r["name"]: r for r in resolve_repos(owner, a.token)}
+    groups, missing, extra = apply_groups(repos)
+    names = ordered_names(groups)
 
     path = os.path.join(a.out, "README.md")
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    new_text = build_readme(text, repos, a.owner)
+    new_text = build_readme(text, repos, owner)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(new_text)
     with open(os.path.join(a.out, "index.json"), "w", encoding="utf-8") as f:
@@ -241,7 +324,9 @@ def main():
     total = len(repos)
     archived = sum(1 for r in repos.values() if r.get("archived"))
     print(json.dumps({"repos": total, "active": total - archived, "archived": archived,
-                      "groups": {t: len(g) for t, g in GROUPS}}, ensure_ascii=False))
+                      "groups": {t: len(g) for t, g in groups},
+                      "auto_grouped_new": extra, "curated_but_absent": missing},
+                     ensure_ascii=False))
 
 
 if __name__ == "__main__":

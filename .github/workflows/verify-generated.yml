@@ -23,5 +23,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python tools/build_index.py --owner yimeng2026 --out .
+          # 登录名不写死：账号改名会让 API 取不到任何仓库（用户改名无重定向）
+          python tools/build_index.py --owner "${{ github.repository_owner }}" --out .
           git diff --exit-code
