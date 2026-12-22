@@ -4,7 +4,7 @@
   "description": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:02:19Z"
+  "pushed_at": "2026-12-22T22:12:51Z"
  },
  {
   "name": "garden-index",
@@ -686,25 +686,46 @@
   "pushed_at": "2026-12-22T08:09:08Z"
  },
  {
-  "name": "CDSI",
-  "description": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
+  "name": "research-os",
+  "description": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-20T16:22:34Z"
+  "pushed_at": "2026-12-22T22:12:33Z"
  },
  {
-  "name": "ai-compute-audit",
-  "description": "?? AI ????????? v1.0(????????+??????+PUE ???)",
+  "name": "flow-topological-storage",
+  "description": "流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T09:12:41Z"
+  "pushed_at": "2026-12-22T22:12:38Z"
  },
  {
-  "name": "ai-lean-math",
-  "description": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
+  "name": "axiom-debt-dashboard",
+  "description": "research-os S9 emergence (no patents, public incl. failures)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-21T12:13:01Z"
+  "pushed_at": "2026-12-22T22:13:25Z"
+ },
+ {
+  "name": "claim-proof-graph",
+  "description": "research-os S9 emergence (no patents, public incl. failures)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T22:13:30Z"
+ },
+ {
+  "name": "degeneracy-phase-study",
+  "description": "research-os S9 emergence (no patents, public incl. failures)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T22:13:34Z"
+ },
+ {
+  "name": "hoptether",
+  "description": "HopTether ??-??????:???????(360??)+ ????? + ???????(scouting 01 ???)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T22:12:42Z"
  },
  {
   "name": "cave-slam-bench",
@@ -721,13 +742,6 @@
   "pushed_at": "2026-12-22T11:54:17Z"
  },
  {
-  "name": "caveofdr-sim",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T15:07:44Z"
- },
- {
   "name": "cavewire",
   "description": "???????????:????/?????/??/UHF ??????????(scouting 06)",
   "language": "Python",
@@ -735,18 +749,81 @@
   "pushed_at": "2026-12-22T11:56:44Z"
  },
  {
-  "name": "ctdna-modeling",
-  "description": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
+  "name": "solid-state-audit",
+  "description": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-18T05:03:00Z"
+  "pushed_at": "2026-12-22T09:12:31Z"
  },
  {
-  "name": "eda-coverage-audit",
+  "name": "ai-compute-audit",
+  "description": "?? AI ????????? v1.0(????????+??????+PUE ???)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T09:12:41Z"
+ },
+ {
+  "name": "hopto-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:18:27Z"
+  "pushed_at": "2026-12-22T15:08:00Z"
+ },
+ {
+  "name": "caveofdr-sim",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T15:07:44Z"
+ },
+ {
+  "name": "minilidar-supply-audit",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T15:07:56Z"
+ },
+ {
+  "name": "hop-damping-sweep",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T15:07:38Z"
+ },
+ {
+  "name": "semi-equip-audit",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T12:30:04Z"
+ },
+ {
+  "name": "humanoid-joint-bench",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T12:30:49Z"
+ },
+ {
+  "name": "hydrogen-lcoh",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T14:17:56Z"
+ },
+ {
+  "name": "surgical-robot-audit",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T14:18:36Z"
+ },
+ {
+  "name": "medimaging-audit",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T22:12:16Z"
  },
  {
   "name": "evtol-cost-audit",
@@ -756,11 +833,39 @@
   "pushed_at": "2026-12-22T15:07:51Z"
  },
  {
-  "name": "flow-topological-storage",
-  "description": "流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑）",
+  "name": "leo-constellation-audit",
+  "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T08:58:30Z"
+  "pushed_at": "2026-12-22T14:18:31Z"
+ },
+ {
+  "name": "eda-coverage-audit",
+  "description": "scouting execution line (see garden-feasibility)",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T14:18:27Z"
+ },
+ {
+  "name": "CDSI",
+  "description": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-20T16:22:34Z"
+ },
+ {
+  "name": "ai-lean-math",
+  "description": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-21T12:13:01Z"
+ },
+ {
+  "name": "ctdna-modeling",
+  "description": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-18T05:03:00Z"
  },
  {
   "name": "garden-adapter-core",
@@ -791,62 +896,6 @@
   "pushed_at": "2026-12-22T14:36:39Z"
  },
  {
-  "name": "hop-damping-sweep",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T15:07:38Z"
- },
- {
-  "name": "hoptether",
-  "description": "HopTether ??-??????:???????(360??)+ ????? + ???????(scouting 01 ???)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T09:34:01Z"
- },
- {
-  "name": "hopto-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T15:08:00Z"
- },
- {
-  "name": "humanoid-joint-bench",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T12:30:49Z"
- },
- {
-  "name": "hydrogen-lcoh",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T14:17:56Z"
- },
- {
-  "name": "leo-constellation-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T14:18:31Z"
- },
- {
-  "name": "medimaging-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T12:29:38Z"
- },
- {
-  "name": "minilidar-supply-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T15:07:56Z"
- },
- {
   "name": "njmu-literature",
   "description": "南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引",
   "language": "HTML",
@@ -866,33 +915,5 @@
   "language": "Lean",
   "archived": false,
   "pushed_at": "2026-12-22T14:37:52Z"
- },
- {
-  "name": "research-os",
-  "description": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T08:07:54Z"
- },
- {
-  "name": "semi-equip-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T12:30:04Z"
- },
- {
-  "name": "solid-state-audit",
-  "description": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T09:12:31Z"
- },
- {
-  "name": "surgical-robot-audit",
-  "description": "scouting execution line (see garden-feasibility)",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T14:18:36Z"
  }
 ]

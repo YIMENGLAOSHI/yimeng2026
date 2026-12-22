@@ -6,9 +6,9 @@
 
 地基线 `TOE-SYLVA → PFE / FLORA` ｜ 工程线 `BloomBloomGarden` ｜ 审计工具族 ｜ 工具产品 `ai-capsule / onefact / seam-audit`
 
-**128 个公开仓库 · 114 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
+**131 个公开仓库 · 117 活跃 · 14 归档 · 1 个在线 API · 0 个已完成的万物理论**
 
-[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·128](#repos) · [在线入口](#online) · [边界](#boundary)
+[30 秒导航](#nav) · [全景地图](#map) · [方法论北极星](#sid) · [全仓索引·131](#repos) · [在线入口](#online) · [边界](#boundary)
 
 </div>
 
@@ -43,9 +43,9 @@
 | 你想知道 | 一句话答案 | 去处 |
 |---|---|---|
 | 这个账户在做什么 | 四条线并行：形式化地基（TOE-SYLVA/SID）、无界面科研工程（BloomBloomGarden）、跨域可证伪审计族、以及把方法论产品化的工具（ai-capsule/OneFact/ScoreIR/seam-audit） | [全景地图](#map) |
-| 一共有多少仓 | **128 个公开仓**，114 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
+| 一共有多少仓 | **131 个公开仓**，117 活跃 / 14 归档；本页下方按体系完整列出 | [全仓索引](#repos) |
 | 从哪里进入 | 读方法论看 `TOE-SYLVA` + `evidence-schema`；读工程看 `bloombloomgarden`；读可复用工具看 `ai-capsule` / `onefact` / `seam-audit` | [全仓索引](#repos) |
-| 哪个是活的 | 全部 114 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
+| 哪个是活的 | 全部 117 个活跃仓近 30 天内均有推送；14 个归档仓只读保留（多为已合并或拆分冷存） | [全仓索引](#repos) |
 
 ---
 
@@ -99,7 +99,7 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 ---
 
 <a id="repos"></a>
-## 全仓索引（128）
+## 全仓索引（131）
 
 > 由 GitHub API 实取生成。状态按归档标志判定；「最近推送」取自各仓最新提交。语言为 GitHub 主语言判定。
 
@@ -251,40 +251,48 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 | [fyp109-map](https://github.com/YIMENGLAOSHI/fyp109-map) | 15th Five-Year Plan 109 projects: source-verified mi… | Python | 🟢 活跃 | 2026-12-22 |
 | [scholar-ip-kit](https://github.com/YIMENGLAOSHI/scholar-ip-kit) | Academic and IP dossier kit: literature, prior art, … | Python | 🟢 活跃 | 2026-12-22 |
 
-### 未分组（自动生成）（30）
+### research-os 方法与执行线（23）
+
+| 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
+|---|---|---|---|---|
+| [research-os](https://github.com/YIMENGLAOSHI/research-os) | 科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层） | Python | 🟢 活跃 | 2026-12-22 |
+| [flow-topological-storage](https://github.com/YIMENGLAOSHI/flow-topological-storage) | 流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑） | Python | 🟢 活跃 | 2026-12-22 |
+| [axiom-debt-dashboard](https://github.com/YIMENGLAOSHI/axiom-debt-dashboard) | research-os S9 emergence (no patents, public incl. f… | Python | 🟢 活跃 | 2026-12-22 |
+| [claim-proof-graph](https://github.com/YIMENGLAOSHI/claim-proof-graph) | research-os S9 emergence (no patents, public incl. f… | Python | 🟢 活跃 | 2026-12-22 |
+| [degeneracy-phase-study](https://github.com/YIMENGLAOSHI/degeneracy-phase-study) | research-os S9 emergence (no patents, public incl. f… | Python | 🟢 活跃 | 2026-12-22 |
+| [hoptether](https://github.com/YIMENGLAOSHI/hoptether) | HopTether ??-??????:???????(360??)+ ????? + ???????(… | Python | 🟢 活跃 | 2026-12-22 |
+| [cave-slam-bench](https://github.com/YIMENGLAOSHI/cave-slam-bench) | ?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J… | Python | 🟢 活跃 | 2026-12-22 |
+| [cavegs-audit](https://github.com/YIMENGLAOSHI/cavegs-audit) | 3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + C… | Python | 🟢 活跃 | 2026-12-22 |
+| [cavewire](https://github.com/YIMENGLAOSHI/cavewire) | ???????????:????/?????/??/UHF ??????????(scouting 06… | Python | 🟢 活跃 | 2026-12-22 |
+| [solid-state-audit](https://github.com/YIMENGLAOSHI/solid-state-audit) | ???????????? v1.0(GB/T 43568-2026 ???+????+?????) | Python | 🟢 活跃 | 2026-12-22 |
+| [ai-compute-audit](https://github.com/YIMENGLAOSHI/ai-compute-audit) | ?? AI ????????? v1.0(????????+??????+PUE ???) | Python | 🟢 活跃 | 2026-12-22 |
+| [hopto-audit](https://github.com/YIMENGLAOSHI/hopto-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [caveofdr-sim](https://github.com/YIMENGLAOSHI/caveofdr-sim) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [minilidar-supply-audit](https://github.com/YIMENGLAOSHI/minilidar-supply-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [hop-damping-sweep](https://github.com/YIMENGLAOSHI/hop-damping-sweep) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [semi-equip-audit](https://github.com/YIMENGLAOSHI/semi-equip-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [humanoid-joint-bench](https://github.com/YIMENGLAOSHI/humanoid-joint-bench) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [hydrogen-lcoh](https://github.com/YIMENGLAOSHI/hydrogen-lcoh) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [surgical-robot-audit](https://github.com/YIMENGLAOSHI/surgical-robot-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [medimaging-audit](https://github.com/YIMENGLAOSHI/medimaging-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [evtol-cost-audit](https://github.com/YIMENGLAOSHI/evtol-cost-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [leo-constellation-audit](https://github.com/YIMENGLAOSHI/leo-constellation-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+| [eda-coverage-audit](https://github.com/YIMENGLAOSHI/eda-coverage-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
+
+### 未分组（自动生成）（10）
 
 | 仓库 | 一句话定位 | 语言 | 状态 | 最近推送 |
 |---|---|---|---|---|
 | [CDSI](https://github.com/YIMENGLAOSHI/CDSI) | Constraint-Driven Self-Organizing Intelligence — 柔性索… | Python | 🟢 活跃 | 2026-12-20 |
-| [ai-compute-audit](https://github.com/YIMENGLAOSHI/ai-compute-audit) | ?? AI ????????? v1.0(????????+??????+PUE ???) | Python | 🟢 活跃 | 2026-12-22 |
 | [ai-lean-math](https://github.com/YIMENGLAOSHI/ai-lean-math) | AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库） | Python | 🟢 活跃 | 2026-12-21 |
-| [cave-slam-bench](https://github.com/YIMENGLAOSHI/cave-slam-bench) | ?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J… | Python | 🟢 活跃 | 2026-12-22 |
-| [cavegs-audit](https://github.com/YIMENGLAOSHI/cavegs-audit) | 3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + C… | Python | 🟢 活跃 | 2026-12-22 |
-| [caveofdr-sim](https://github.com/YIMENGLAOSHI/caveofdr-sim) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [cavewire](https://github.com/YIMENGLAOSHI/cavewire) | ???????????:????/?????/??/UHF ??????????(scouting 06… | Python | 🟢 活跃 | 2026-12-22 |
 | [ctdna-modeling](https://github.com/YIMENGLAOSHI/ctdna-modeling) | 纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级 | Python | 🟢 活跃 | 2026-12-18 |
-| [eda-coverage-audit](https://github.com/YIMENGLAOSHI/eda-coverage-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [evtol-cost-audit](https://github.com/YIMENGLAOSHI/evtol-cost-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [flow-topological-storage](https://github.com/YIMENGLAOSHI/flow-topological-storage) | 流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑） | Python | 🟢 活跃 | 2026-12-22 |
 | [garden-adapter-core](https://github.com/YIMENGLAOSHI/garden-adapter-core) | Verifiable middleware between AI intent and the phys… | Python | 🟢 活跃 | 2026-12-22 |
 | [garden-freecad-adapter](https://github.com/YIMENGLAOSHI/garden-freecad-adapter) | Absorbed FreeCAD-MCP surface (MIT upstream, vendored… | Python | 🟢 活跃 | 2026-12-22 |
 | [genome-evolution-platform](https://github.com/YIMENGLAOSHI/genome-evolution-platform) | 跨物种基因组演化研究平台，桥接 ctdna-modeling 的聚合结论 | Python | 🟢 活跃 | 2026-12-20 |
 | [heng](https://github.com/YIMENGLAOSHI/heng) | Heng research compiler v0.1 seed: evidence-centric r… | Python | 🟢 活跃 | 2026-12-22 |
-| [hop-damping-sweep](https://github.com/YIMENGLAOSHI/hop-damping-sweep) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [hoptether](https://github.com/YIMENGLAOSHI/hoptether) | HopTether ??-??????:???????(360??)+ ????? + ???????(… | Python | 🟢 活跃 | 2026-12-22 |
-| [hopto-audit](https://github.com/YIMENGLAOSHI/hopto-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [humanoid-joint-bench](https://github.com/YIMENGLAOSHI/humanoid-joint-bench) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [hydrogen-lcoh](https://github.com/YIMENGLAOSHI/hydrogen-lcoh) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [leo-constellation-audit](https://github.com/YIMENGLAOSHI/leo-constellation-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [medimaging-audit](https://github.com/YIMENGLAOSHI/medimaging-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [minilidar-supply-audit](https://github.com/YIMENGLAOSHI/minilidar-supply-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
 | [njmu-literature](https://github.com/YIMENGLAOSHI/njmu-literature) | 南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引 | HTML | 🟢 活跃 | 2026-12-19 |
 | [other-med-literature](https://github.com/YIMENGLAOSHI/other-med-literature) | 全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判 | HTML | 🟢 活跃 | 2026-12-21 |
 | [proof-kernel-m0](https://github.com/YIMENGLAOSHI/proof-kernel-m0) | M0: certificate -> prescreen -> Lean kernel verdict … | Lean | 🟢 活跃 | 2026-12-22 |
-| [research-os](https://github.com/YIMENGLAOSHI/research-os) | 科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层） | Python | 🟢 活跃 | 2026-12-22 |
-| [semi-equip-audit](https://github.com/YIMENGLAOSHI/semi-equip-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
-| [solid-state-audit](https://github.com/YIMENGLAOSHI/solid-state-audit) | ???????????? v1.0(GB/T 43568-2026 ???+????+?????) | Python | 🟢 活跃 | 2026-12-22 |
-| [surgical-robot-audit](https://github.com/YIMENGLAOSHI/surgical-robot-audit) | scouting execution line (see garden-feasibility) | Python | 🟢 活跃 | 2026-12-22 |
 
 ---
 
@@ -321,6 +329,6 @@ SID 金标准节点：node-chwirut-holdout / node-fatigue-surrogate
 
 <div align="center">
 
-**YIMENGLAOSHI** · 128 个公开仓（114 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
+**YIMENGLAOSHI** · 131 个公开仓（117 活跃 / 14 归档）· 方法论：合成不完备学说 (SID)
 
 </div>
