@@ -4,7 +4,7 @@
   "description": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:12:51Z"
+  "pushed_at": "2026-12-22T22:14:12Z"
  },
  {
   "name": "garden-index",
@@ -133,6 +133,13 @@
   "pushed_at": "2026-12-15T05:52:10Z"
  },
  {
+  "name": "ai-lean-math",
+  "description": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-21T12:13:01Z"
+ },
+ {
   "name": "sylva-ctia",
   "description": "CTIA - Clinical Trial Integrity Audit: falsifiable, confound-controlled, base-rate-aware trial auditing platform",
   "language": "Python",
@@ -196,6 +203,13 @@
   "pushed_at": "2026-12-16T12:03:53Z"
  },
  {
+  "name": "proof-kernel-m0",
+  "description": "M0: certificate -> prescreen -> Lean kernel verdict -> negative control (no training, no mathlib, empty axiom sets)",
+  "language": "Lean",
+  "archived": false,
+  "pushed_at": "2026-12-22T14:37:52Z"
+ },
+ {
   "name": "bloombloomgarden",
   "description": "千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.js 研究 API 与 Express 编排后端，覆盖研究任务、工作流、知识库、证据与审计。",
   "language": "TypeScript",
@@ -236,6 +250,20 @@
   "language": "Python",
   "archived": false,
   "pushed_at": "2026-12-22T12:15:38Z"
+ },
+ {
+  "name": "garden-adapter-core",
+  "description": "Verifiable middleware between AI intent and the physical world: single-source contracts (evidence ladder, approval gates, R4), CapabilityManifest registry, adapter conformance checker, deterministic end-to-end benchmark flow (requirement -> IR -> IFC/DXF -> reconciliation -> ESTIMATE plan/quote -> sha256 capsule). Zero-dependency.",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T12:15:23Z"
+ },
+ {
+  "name": "garden-freecad-adapter",
+  "description": "Absorbed FreeCAD-MCP surface (MIT upstream, vendored addon) under garden adapter contracts: two-stage discovery, write gates, sha256 receipts. Zero-dependency stdio MCP server.",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T11:50:27Z"
  },
  {
   "name": "product-forge",
@@ -313,6 +341,13 @@
   "language": "Python",
   "archived": false,
   "pushed_at": "2026-12-15T07:14:25Z"
+ },
+ {
+  "name": "CDSI",
+  "description": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-20T16:22:34Z"
  },
  {
   "name": "garden-archive-decision",
@@ -438,7 +473,7 @@
   "description": "N1 | 24 条线可行性评分矩阵 | 千界花园 N 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:11:14Z"
+  "pushed_at": "2026-12-22T22:14:57Z"
  },
  {
   "name": "garden-opendata-test",
@@ -495,6 +530,34 @@
   "language": "Python",
   "archived": false,
   "pushed_at": "2026-12-19T02:31:23Z"
+ },
+ {
+  "name": "ctdna-modeling",
+  "description": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-18T05:03:00Z"
+ },
+ {
+  "name": "genome-evolution-platform",
+  "description": "跨物种基因组演化研究平台，桥接 ctdna-modeling 的聚合结论",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-23T02:39:59Z"
+ },
+ {
+  "name": "njmu-literature",
+  "description": "南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引",
+  "language": "HTML",
+  "archived": false,
+  "pushed_at": "2026-12-19T12:42:49Z"
+ },
+ {
+  "name": "other-med-literature",
+  "description": "全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判",
+  "language": "HTML",
+  "archived": false,
+  "pushed_at": "2026-12-21T09:26:03Z"
  },
  {
   "name": "petro-templates",
@@ -686,6 +749,13 @@
   "pushed_at": "2026-12-22T08:09:08Z"
  },
  {
+  "name": "heng",
+  "description": "Heng research compiler v0.1 seed: evidence-centric research units -> normalized dual-style proofs -> independent Lean/Agda backends -> counterexample attack -> two-dimensional evidence records. Design: evidence-schema docs/45.",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-22T14:36:39Z"
+ },
+ {
   "name": "research-os",
   "description": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
   "language": "Python",
@@ -845,75 +915,5 @@
   "language": "Python",
   "archived": false,
   "pushed_at": "2026-12-22T14:18:27Z"
- },
- {
-  "name": "CDSI",
-  "description": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-20T16:22:34Z"
- },
- {
-  "name": "ai-lean-math",
-  "description": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-21T12:13:01Z"
- },
- {
-  "name": "ctdna-modeling",
-  "description": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-18T05:03:00Z"
- },
- {
-  "name": "garden-adapter-core",
-  "description": "Verifiable middleware between AI intent and the physical world: single-source contracts (evidence ladder, approval gates, R4), CapabilityManifest registry, adapter conformance checker, deterministic end-to-end benchmark flow (requirement -> IR -> IFC/DXF -> reconciliation -> ESTIMATE plan/quote -> sha256 capsule). Zero-dependency.",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T12:15:23Z"
- },
- {
-  "name": "garden-freecad-adapter",
-  "description": "Absorbed FreeCAD-MCP surface (MIT upstream, vendored addon) under garden adapter contracts: two-stage discovery, write gates, sha256 receipts. Zero-dependency stdio MCP server.",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T11:50:27Z"
- },
- {
-  "name": "genome-evolution-platform",
-  "description": "跨物种基因组演化研究平台，桥接 ctdna-modeling 的聚合结论",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-20T16:19:18Z"
- },
- {
-  "name": "heng",
-  "description": "Heng research compiler v0.1 seed: evidence-centric research units -> normalized dual-style proofs -> independent Lean/Agda backends -> counterexample attack -> two-dimensional evidence records. Design: evidence-schema docs/45.",
-  "language": "Python",
-  "archived": false,
-  "pushed_at": "2026-12-22T14:36:39Z"
- },
- {
-  "name": "njmu-literature",
-  "description": "南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引",
-  "language": "HTML",
-  "archived": false,
-  "pushed_at": "2026-12-19T12:42:49Z"
- },
- {
-  "name": "other-med-literature",
-  "description": "全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判",
-  "language": "HTML",
-  "archived": false,
-  "pushed_at": "2026-12-21T09:26:03Z"
- },
- {
-  "name": "proof-kernel-m0",
-  "description": "M0: certificate -> prescreen -> Lean kernel verdict -> negative control (no training, no mathlib, empty axiom sets)",
-  "language": "Lean",
-  "archived": false,
-  "pushed_at": "2026-12-22T14:37:52Z"
  }
 ]

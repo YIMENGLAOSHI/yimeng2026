@@ -45,22 +45,22 @@ GROUPS = [
     ("地基线 · TOE-SYLVA", [
         "TOE-SYLVA", "PFE", "FLORA", "toe-verification", "sylva-cnf-theory",
         "sylva-papers", "sylva-proven-corpus", "sylva-compile-baseline",
-        "scale-origination-killtest",
+        "scale-origination-killtest", "ai-lean-math",
     ]),
     ("审计工具族", [
         "sylva-ctia", "sylva-sfra", "sylva-vea", "sylva-sva",
         "flora-vcell-audit", "ria-instruments", "garden-imaging-audit",
-        "materials-ria-audit", "ria-lint",
+        "materials-ria-audit", "ria-lint", "proof-kernel-m0",
     ]),
     ("工程枢纽与生态", [
         "bloombloomgarden", "garden-ecosystem", "garden-widgets",
         "observer-method-gardener", "ai-revit-refactored",
-        "garden-openbim-adapter", "product-forge",
+        "garden-openbim-adapter", "garden-adapter-core", "garden-freecad-adapter", "product-forge",
     ]),
     ("千界花园 · 研究线", [
         "garden-stage-gate", "garden-enclosure", "garden-vo2", "garden-memristor",
         "garden-nv-char", "garden-survey", "garden-entropy-protocol",
-        "garden-benchmark", "garden-null-registry", "garden-gatekeeper",
+        "garden-benchmark", "garden-null-registry", "garden-gatekeeper", "CDSI",
         "garden-archive-decision", "garden-matfalsify", "garden-claimcheck",
         "garden-qsafe-edge", "garden-sindy-null", "garden-medfalsify",
         "garden-forecast-null", "garden-leakcheck", "garden-baserate",
@@ -72,6 +72,10 @@ GROUPS = [
     ]),
     ("药品线", [
         "drug-line",
+    ]),
+    ("医学与生命科学", [
+        "ctdna-modeling", "genome-evolution-platform",
+        "njmu-literature", "other-med-literature",
     ]),
     ("P 系 · 石油替代 / Power-to-X", [
         "petro-templates", "petro-registry", "petro-crosswalk", "petro-index",
@@ -88,7 +92,7 @@ GROUPS = [
         "urban-rural-cluster-sim",
     ]),
     ("横向基础设施", [
-        "conformance-kit", "delivery-os", "fyp109-map", "scholar-ip-kit",
+        "conformance-kit", "delivery-os", "fyp109-map", "scholar-ip-kit", "heng",
     ]),
     ("research-os 方法与执行线", [
         "research-os", "flow-topological-storage",

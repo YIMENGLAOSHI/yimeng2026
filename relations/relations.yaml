@@ -270,6 +270,42 @@ exceptions:
     rule: prefix
     reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
     migration: "保持不变；执行仓统一走 exceptions 登记"
+  - repo: CDSI
+    rule: prefix
+    reason: "既存研究平台仓，缩写名（Constraint-Driven Self-Organizing Intelligence）；大写字符集例外"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: CDSI
+    rule: charset
+    reason: "既存研究平台仓，缩写名含大写（Constraint-Driven Self-Organizing Intelligence）"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: ctdna-modeling
+    rule: prefix
+    reason: "医学研究仓，领域描述性全名（-modeling 后缀）"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: genome-evolution-platform
+    rule: prefix
+    reason: "医学研究仓，领域描述性全名（-platform 后缀）"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: heng
+    rule: prefix
+    reason: "既存研究编译器仓（Heng），单短词根名"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: njmu-literature
+    rule: prefix
+    reason: "文献研究仓，机构缩写 + 领域名"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: other-med-literature
+    rule: prefix
+    reason: "文献研究仓，领域描述性全名（-literature 后缀）"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: proof-kernel-m0
+    rule: prefix
+    reason: "M0 形式化内核仓，描述性全名（-m0 为里程碑后缀）"
+    migration: "保持不变；统一走 exceptions 登记"
+  - repo: scholar-ip-kit
+    rule: prefix
+    reason: "既存横向基础设施仓，描述性全名（-kit 后缀族）"
+    migration: "保持不变；统一走 exceptions 登记"
   - repo: minilidar-supply-audit
     rule: prefix
     reason: "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）"
@@ -3194,3 +3230,124 @@ repos:
         type: publishes
         status: verified
         evidence: "yimeng2026.github.io/README.md L6-L7：index.html 将访问重定向到 urban-rural-cluster-sim；仓库描述：Redirect to urban-rural-cluster-sim"
+  - id: CDSI
+    line: garden
+    layer: vertical
+    role: "柔性索网物理智能研究平台（Constraint-Driven Self-Organizing Intelligence）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: ai-lean-math
+    line: ai
+    layer: tooling
+    role: "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: ctdna-modeling
+    line: drug
+    layer: vertical
+    role: "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: garden-adapter-core
+    line: garden
+    layer: foundation
+    role: "AI 意图到物理世界可验证中间件（单一事实源契约）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: garden-freecad-adapter
+    line: building
+    layer: tooling
+    role: "FreeCAD-MCP 表面（MIT 上游 vendored）归入 garden adapter 族"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: genome-evolution-platform
+    line: drug
+    layer: vertical
+    role: "跨物种基因组演化研究平台，桥接 ctdna-modeling 聚合结论"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: heng
+    line: ops
+    layer: template
+    role: "Heng 研究编译器 v0.1：证据中心研究单元 → 规范化产物"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: njmu-literature
+    line: drug
+    layer: vertical
+    role: "南京医科大学及康达学院文献研究：师资名册、论文元数据与开放获取索引"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: other-med-literature
+    line: drug
+    layer: vertical
+    role: "全国其他医学院校文献研究：师资名册、论文元数据、开放获取索引与批判"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: proof-kernel-m0
+    line: sylva
+    layer: tooling
+    role: "M0 证明内核：certificate → prescreen → Lean kernel verdict → 负对照"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []
+  - id: scholar-ip-kit
+    line: ops
+    layer: tooling
+    role: "学者知识产权工具包（横向基础设施）"
+    status: unverified
+    archived: false
+    relation_type: []
+    evidence:
+      - "GitHub 仓库描述（2026-12-23 索引快照）"
+    upstream: []
+    downstream: []

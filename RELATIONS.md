@@ -7,42 +7,42 @@
 
 | 项 | 数值 |
 |---|---|
-| 登记仓库 | 120（106 活跃 / 14 归档） |
+| 登记仓库 | 131（117 活跃 / 14 归档） |
 | 关系（边） | 319（verified 285 / unverified 34） |
-| unverified 仓库 | 37 |
+| unverified 仓库 | 48 |
 | 归档谱系豁免（archived_upstream） | 18 |
-| 命名例外 | 47 条（涉及 43 个仓） |
+| 命名例外 | 56 条（涉及 51 个仓） |
 | 产业链 | 5 条产业链 + 1 条地基线 |
 
 ## 分层分布
 
 | 层 | 仓数 | 判定 |
 |---|---|---|
-| `foundation` 地基/基础设施 | 13 | 被多条产线共同依赖、自身不产出业务结论：形式化地基、跨仓证据规范、公共契约层、运行时枢纽 |
-| `vertical` 垂直产线 | 44 | 产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等） |
-| `tooling` 工具与审计 | 45 | 可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算 |
+| `foundation` 地基/基础设施 | 14 | 被多条产线共同依赖、自身不产出业务结论：形式化地基、跨仓证据规范、公共契约层、运行时枢纽 |
+| `vertical` 垂直产线 | 49 | 产出具体领域的研究/工程结论或交付物（材料、能源、建筑、音乐、药品等） |
+| `tooling` 工具与审计 | 49 | 可复用工具、审计器、检查器、模拟器；判定与生成分离，结论可被独立重算 |
 | `portal` 门户与治理 | 11 | 目录、注册表、映射表、状态机、评分与案例等治理件；只放目录/状态/锚点 |
-| `template` 模板与索引 | 7 | 可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果 |
+| `template` 模板与索引 | 8 | 可 fork 的模板包、流水线底座与自动生成目录；表体由脚本生成，不放实验结果 |
 
 ## 产线分布
 
 | 产线 | 仓数 | 说明 |
 |---|---|---|
-| `ai` | 2 | AI 产物工具 |
+| `ai` | 3 | AI 产物工具 |
 | `audit` | 10 | 审计工具族 |
-| `building` | 2 | 建筑/BIM 线 |
+| `building` | 3 | 建筑/BIM 线 |
 | `commons` | 1 | 跨线公共品 |
-| `drug` | 1 | 药品线 |
+| `drug` | 5 | 药品线 |
 | `forge` | 1 | 产品交付平台 |
 | `frontier` | 1 | 前沿共生计划 |
 | `fyp` | 1 | 五年规划专题 |
-| `garden` | 44 | 千界花园 |
+| `garden` | 46 | 千界花园 |
 | `music` | 2 | 音乐线 |
 | `node` | 2 | SID 金标准节点 |
-| `ops` | 25 | 交付与标准 |
+| `ops` | 27 | 交付与标准 |
 | `petro` | 16 | P 系能源化工 |
 | `portal` | 2 | 组织门户 |
-| `sylva` | 9 | 形式化地基线 |
+| `sylva` | 10 | 形式化地基线 |
 | `urban` | 1 | 城乡仿真 |
 
 ## 产业链主干路径
@@ -115,6 +115,15 @@
 | `hydrogen-lcoh` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
 | `leo-constellation-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
 | `medimaging-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
+| `CDSI` | `prefix` | 既存研究平台仓，缩写名（Constraint-Driven Self-Organizing Intelligence）；大写字符集例外 | 保持不变；统一走 exceptions 登记 |
+| `CDSI` | `charset` | 既存研究平台仓，缩写名含大写（Constraint-Driven Self-Organizing Intelligence） | 保持不变；统一走 exceptions 登记 |
+| `ctdna-modeling` | `prefix` | 医学研究仓，领域描述性全名（-modeling 后缀） | 保持不变；统一走 exceptions 登记 |
+| `genome-evolution-platform` | `prefix` | 医学研究仓，领域描述性全名（-platform 后缀） | 保持不变；统一走 exceptions 登记 |
+| `heng` | `prefix` | 既存研究编译器仓（Heng），单短词根名 | 保持不变；统一走 exceptions 登记 |
+| `njmu-literature` | `prefix` | 文献研究仓，机构缩写 + 领域名 | 保持不变；统一走 exceptions 登记 |
+| `other-med-literature` | `prefix` | 文献研究仓，领域描述性全名（-literature 后缀） | 保持不变；统一走 exceptions 登记 |
+| `proof-kernel-m0` | `prefix` | M0 形式化内核仓，描述性全名（-m0 为里程碑后缀） | 保持不变；统一走 exceptions 登记 |
+| `scholar-ip-kit` | `prefix` | 既存横向基础设施仓，描述性全名（-kit 后缀族） | 保持不变；统一走 exceptions 登记 |
 | `minilidar-supply-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
 | `semi-equip-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
 | `solid-state-audit` | `prefix` | garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族） | 保持不变；执行仓统一走 exceptions 登记 |
@@ -198,6 +207,24 @@
 
 - ai-compute-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
 - garden-feasibility/scouting/registry.yaml：garden-feasibility 16 execution 字段登记
+
+### ai-lean-math
+
+- 产线 `ai` ｜ 层 `tooling` ｜ 状态 `unverified`
+- 定位：AI 数学与 Lean 4 生态盘点 + 接口缺口猜想
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### ai-revit-refactored
 
@@ -388,6 +415,24 @@
 - cavewire/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
 - garden-feasibility/scouting/registry.yaml：garden-feasibility 06 execution 字段登记
 
+### CDSI
+
+- 产线 `garden` ｜ 层 `vertical` ｜ 状态 `unverified`
+- 定位：柔性索网物理智能研究平台（Constraint-Driven Self-Organizing Intelligence）
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
+
 ### claim-proof-graph
 
 - 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
@@ -433,6 +478,24 @@
 
 - GitHub 仓库描述（2026-12-15 实取）：Standards as code: cross-domain conformance kits and evidence receipts
 - GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）
+
+### ctdna-modeling
+
+- 产线 `drug` ｜ 层 `vertical` ｜ 状态 `unverified`
+- 定位：纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### degeneracy-phase-study
 
@@ -743,6 +806,24 @@
 
 - GitHub 仓库描述（2026-12-15 实取）：15th Five-Year Plan 109 projects: source-verified mission map and capability gaps
 - GitHub API：仓库为空（git/trees 返回 HTTP 409，无提交、无 README、无代码）
+
+### garden-adapter-core
+
+- 产线 `garden` ｜ 层 `foundation` ｜ 状态 `unverified`
+- 定位：AI 意图到物理世界可验证中间件（单一事实源契约）
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### garden-archive-decision
 
@@ -1289,6 +1370,24 @@
 
 - garden-forecast-null/README.md L51-L53：关联项目表
 - garden-forecast-null/docs/复用矩阵.md
+
+### garden-freecad-adapter
+
+- 产线 `building` ｜ 层 `tooling` ｜ 状态 `unverified`
+- 定位：FreeCAD-MCP 表面（MIT 上游 vendored）归入 garden adapter 族
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### garden-gatekeeper
 
@@ -2063,6 +2162,42 @@
 - garden-xai-falsify/README.md L47-L48：关联项目表
 - garden-xai-falsify/docs/复用矩阵.md
 
+### genome-evolution-platform
+
+- 产线 `drug` ｜ 层 `vertical` ｜ 状态 `unverified`
+- 定位：跨物种基因组演化研究平台，桥接 ctdna-modeling 聚合结论
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
+
+### heng
+
+- 产线 `ops` ｜ 层 `template` ｜ 状态 `unverified`
+- 定位：Heng 研究编译器 v0.1：证据中心研究单元 → 规范化产物
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
+
 ### hop-damping-sweep
 
 - 产线 `ops` ｜ 层 `tooling` ｜ 状态 `verified`
@@ -2265,6 +2400,24 @@
 - minilidar-supply-audit/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现
 - garden-feasibility/scouting/registry.yaml：garden-feasibility 05 execution 字段登记
 
+### njmu-literature
+
+- 产线 `drug` ｜ 层 `vertical` ｜ 状态 `unverified`
+- 定位：南京医科大学及康达学院文献研究：师资名册、论文元数据与开放获取索引
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
+
 ### node-chwirut-holdout
 
 - 产线 `node` ｜ 层 `vertical` ｜ 状态 `unverified` ｜ 🔒 归档
@@ -2358,6 +2511,24 @@
 
 - onefact/README.md L30、L198、L205、L228：snapshot 复用 ai-capsule 内核；胶囊功能需 ai-capsule
 - onefact/action.yml：CI 入口
+
+### other-med-literature
+
+- 产线 `drug` ｜ 层 `vertical` ｜ 状态 `unverified`
+- 定位：全国其他医学院校文献研究：师资名册、论文元数据、开放获取索引与批判
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### petro-bio-platform
 
@@ -2862,6 +3033,24 @@
 - product-forge/README.md L12-L14：17 个行业垂直 +「设计思路借鉴 ai-revit-refactored，代码为独立实现」
 - product-forge/pyproject.toml：forge CLI 入口
 
+### proof-kernel-m0
+
+- 产线 `sylva` ｜ 层 `tooling` ｜ 状态 `unverified`
+- 定位：M0 证明内核：certificate → prescreen → Lean kernel verdict → 负对照
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
+
 ### research-os
 
 - 产线 `ops` ｜ 层 `template` ｜ 状态 `verified`
@@ -2982,6 +3171,24 @@
 
 - scale-origination-killtest/README.md L73：关联项目「framework/09 窄可证伪 pilot」
 - GitHub 仓库描述（2026-12-15 实取）
+
+### scholar-ip-kit
+
+- 产线 `ops` ｜ 层 `tooling` ｜ 状态 `unverified`
+- 定位：学者知识产权工具包（横向基础设施）
+- 登记的关系类型：（无）
+
+**上游**（0）
+
+（无）
+
+**下游**（0）
+
+（无）
+
+**仓级证据**
+
+- GitHub 仓库描述（2026-12-23 索引快照）
 
 ### score-universal-ir
 
@@ -3427,6 +3634,7 @@ graph LR
     bloombloomgarden["bloombloomgarden"]
     evidence_schema["evidence-schema"]
     FLORA["FLORA（归档）"]
+    garden_adapter_core["garden-adapter-core"]
     garden_fcf["garden-fcf"]
     garden_stage_gate["garden-stage-gate"]
     PFE["PFE（归档）"]
@@ -3441,6 +3649,8 @@ graph LR
   subgraph L_vertical["垂直产线"]
     ai_revit_refactored["ai-revit-refactored"]
     bloom_scores["bloom-scores"]
+    CDSI["CDSI"]
+    ctdna_modeling["ctdna-modeling"]
     drug_line["drug-line"]
     flow_topological_storage["flow-topological-storage"]
     frontier_breakthrough["frontier-breakthrough（归档）"]
@@ -3466,8 +3676,11 @@ graph LR
     garden_survey["garden-survey"]
     garden_vo2["garden-vo2"]
     garden_xai_falsify["garden-xai-falsify"]
+    genome_evolution_platform["genome-evolution-platform"]
+    njmu_literature["njmu-literature"]
     node_chwirut_holdout["node-chwirut-holdout（归档）"]
     node_fatigue_surrogate["node-fatigue-surrogate（归档）"]
+    other_med_literature["other-med-literature"]
     petro_bio_platform["petro-bio-platform"]
     petro_co2_utilization["petro-co2-utilization"]
     petro_dac_cu["petro-dac-cu"]
@@ -3487,6 +3700,7 @@ graph LR
   subgraph L_tooling["工具与审计"]
     ai_capsule["ai-capsule"]
     ai_compute_audit["ai-compute-audit"]
+    ai_lean_math["ai-lean-math"]
     axiom_debt_dashboard["axiom-debt-dashboard"]
     cave_slam_bench["cave-slam-bench"]
     cavegs_audit["cavegs-audit"]
@@ -3502,6 +3716,7 @@ graph LR
     garden_claimcheck["garden-claimcheck"]
     garden_contamination["garden-contamination"]
     garden_ecosystem["garden-ecosystem（归档）"]
+    garden_freecad_adapter["garden-freecad-adapter"]
     garden_gatekeeper["garden-gatekeeper"]
     garden_imaging_audit["garden-imaging-audit"]
     garden_leakcheck["garden-leakcheck"]
@@ -3520,8 +3735,10 @@ graph LR
     minilidar_supply_audit["minilidar-supply-audit"]
     observer_method_gardener["observer-method-gardener（归档）"]
     onefact["onefact"]
+    proof_kernel_m0["proof-kernel-m0"]
     ria_instruments["ria-instruments"]
     ria_lint["ria-lint"]
+    scholar_ip_kit["scholar-ip-kit"]
     seam_audit["seam-audit"]
     semi_equip_audit["semi-equip-audit"]
     solid_state_audit["solid-state-audit"]
@@ -3549,6 +3766,7 @@ graph LR
     garden_index["garden-index"]
     garden_pipeline["garden-pipeline"]
     garden_templates["garden-templates"]
+    heng["heng"]
     petro_index["petro-index"]
     petro_templates["petro-templates"]
     research_os["research-os"]

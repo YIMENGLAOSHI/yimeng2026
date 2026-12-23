@@ -51,7 +51,7 @@ class TestYamlSubset(unittest.TestCase):
     def test_real_file_parses(self):
         data = load()
         self.assertEqual(data["owner"], "yimeng2026")
-        self.assertEqual(len(data["repos"]), 120)
+        self.assertEqual(len(data["repos"]), 131)
         self.assertEqual(len(data["relation_types"]), 9)
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("yaml"),
@@ -75,7 +75,7 @@ class TestValidateCurrentData(unittest.TestCase):
     def test_all_repos_registered_once(self):
         ids = [r.id for r in self.repos]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 120)
+        self.assertEqual(len(ids), 131)
 
     def test_every_edge_has_evidence(self):
         for e in self.edges:
@@ -283,7 +283,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
 
     def test_json_is_valid_and_complete(self):
         payload = json.loads(self.artifacts["relations.json"])
-        self.assertEqual(payload["stats"]["repos"], 120)
+        self.assertEqual(payload["stats"]["repos"], 131)
         self.assertEqual(len(payload["edges"]), len(self.edges))
         ids = {r["id"] for r in payload["repos"]}
         for e in payload["edges"]:

@@ -3342,6 +3342,60 @@
       "rule": "prefix"
     },
     {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "既存研究平台仓，缩写名（Constraint-Driven Self-Organizing Intelligence）；大写字符集例外",
+      "repo": "CDSI",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "既存研究平台仓，缩写名含大写（Constraint-Driven Self-Organizing Intelligence）",
+      "repo": "CDSI",
+      "rule": "charset"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "医学研究仓，领域描述性全名（-modeling 后缀）",
+      "repo": "ctdna-modeling",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "医学研究仓，领域描述性全名（-platform 后缀）",
+      "repo": "genome-evolution-platform",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "既存研究编译器仓（Heng），单短词根名",
+      "repo": "heng",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "文献研究仓，机构缩写 + 领域名",
+      "repo": "njmu-literature",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "文献研究仓，领域描述性全名（-literature 后缀）",
+      "repo": "other-med-literature",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "M0 形式化内核仓，描述性全名（-m0 为里程碑后缀）",
+      "repo": "proof-kernel-m0",
+      "rule": "prefix"
+    },
+    {
+      "migration": "保持不变；统一走 exceptions 登记",
+      "reason": "既存横向基础设施仓，描述性全名（-kit 后缀族）",
+      "repo": "scholar-ip-kit",
+      "rule": "prefix"
+    },
+    {
       "migration": "保持不变；执行仓统一走 exceptions 登记",
       "reason": "garden-feasibility scouting 执行仓，领域描述性全名（-audit/-bench/-sim 后缀族）",
       "repo": "minilidar-supply-audit",
@@ -3965,6 +4019,24 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "ai-lean-math",
+      "layer": "tooling",
+      "line": "ai",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "ai-revit-refactored/README.md L145：关联项目「garden-openbim-adapter | Revit 侧对接的 IR/IFC 多后端层（T1 后端消费本仓 IR）」；garden-openbim-adapter/README.md L28：ai-revit-refactored 为「Revit 侧既有实现（T1 后端对接对象）」",
@@ -4422,6 +4494,24 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "CDSI",
+      "layer": "vertical",
+      "line": "garden",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "柔性索网物理智能研究平台（Constraint-Driven Self-Organizing Intelligence）",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "claim-proof-graph/docs/RESULTS.md：清偿动作可产生 PROOF 节点对接",
@@ -4516,6 +4606,24 @@
       },
       "relation_type": [],
       "role": "Standards as code：跨域 conformance kits 与 evidence receipts（空仓，仅仓库描述）",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "ctdna-modeling",
+      "layer": "vertical",
+      "line": "drug",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
       "status": "unverified",
       "upstream": []
     },
@@ -5532,6 +5640,24 @@
       },
       "relation_type": [],
       "role": "「十五五」109 项工程：来源可核验的任务地图与能力缺口（空仓，仅仓库描述）",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "garden-adapter-core",
+      "layer": "foundation",
+      "line": "garden",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "AI 意图到物理世界可验证中间件（单一事实源契约）",
       "status": "unverified",
       "upstream": []
     },
@@ -7563,6 +7689,24 @@
           "type": "consumes"
         }
       ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "garden-freecad-adapter",
+      "layer": "tooling",
+      "line": "building",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "FreeCAD-MCP 表面（MIT 上游 vendored）归入 garden adapter 族",
+      "status": "unverified",
+      "upstream": []
     },
     {
       "archived": false,
@@ -10234,6 +10378,42 @@
       "archived": false,
       "downstream": [],
       "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "genome-evolution-platform",
+      "layer": "vertical",
+      "line": "drug",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "跨物种基因组演化研究平台，桥接 ctdna-modeling 聚合结论",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "heng",
+      "layer": "template",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "Heng 研究编译器 v0.1：证据中心研究单元 → 规范化产物",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
         "hop-damping-sweep/README.md：判据冻结 + 负对照 + 外协五件套 + 零依赖复现",
         "garden-feasibility/scouting/registry.yaml：garden-feasibility 07 execution 字段登记"
       ],
@@ -10718,6 +10898,24 @@
       ]
     },
     {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "njmu-literature",
+      "layer": "vertical",
+      "line": "drug",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "南京医科大学及康达学院文献研究：师资名册、论文元数据与开放获取索引",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
       "archived": true,
       "downstream": [
         {
@@ -10939,6 +11137,24 @@
           "type": "depends_on"
         }
       ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "other-med-literature",
+      "layer": "vertical",
+      "line": "drug",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "全国其他医学院校文献研究：师资名册、论文元数据、开放获取索引与批判",
+      "status": "unverified",
+      "upstream": []
     },
     {
       "archived": false,
@@ -12525,6 +12741,24 @@
     },
     {
       "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "proof-kernel-m0",
+      "layer": "tooling",
+      "line": "sylva",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "M0 证明内核：certificate → prescreen → Lean kernel verdict → 负对照",
+      "status": "unverified",
+      "upstream": []
+    },
+    {
+      "archived": false,
       "downstream": [
         {
           "evidence": "ai-compute-audit/README.md：沿用 research-os 预注册/阶段门/失败发布纪律",
@@ -12935,6 +13169,24 @@
           "type": "consumes"
         }
       ]
+    },
+    {
+      "archived": false,
+      "downstream": [],
+      "evidence": [
+        "GitHub 仓库描述（2026-12-23 索引快照）"
+      ],
+      "id": "scholar-ip-kit",
+      "layer": "tooling",
+      "line": "ops",
+      "registered": {
+        "downstream": [],
+        "upstream": []
+      },
+      "relation_type": [],
+      "role": "学者知识产权工具包（横向基础设施）",
+      "status": "unverified",
+      "upstream": []
     },
     {
       "archived": false,
@@ -14002,7 +14254,7 @@
   ],
   "source": "relations/relations.yaml",
   "stats": {
-    "active_repos": 106,
+    "active_repos": 117,
     "archived_repos": 14,
     "archived_upstream_exemptions": 18,
     "chains": 6,
@@ -14018,11 +14270,11 @@
       "publishes": 1
     },
     "industry_chains": 5,
-    "naming_exception_repos": 43,
-    "naming_exceptions": 47,
-    "repos": 120,
+    "naming_exception_repos": 51,
+    "naming_exceptions": 56,
+    "repos": 131,
     "unverified_edges": 34,
-    "unverified_repos": 37,
+    "unverified_repos": 48,
     "verified_edges": 285,
     "verified_repos": 83
   },
