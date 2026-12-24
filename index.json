@@ -4,56 +4,56 @@
   "description": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:14:12Z"
+  "pushed_at": "2026-12-24T23:26:05Z"
  },
  {
   "name": "garden-index",
   "description": "千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 | auto-generated catalog",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-21T11:28:36Z"
+  "pushed_at": "2026-12-24T23:22:08Z"
  },
  {
   "name": "garden-registry",
   "description": "花园自身运营登记：34 仓状态机、依赖需求、可开工判定",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T07:33:05Z"
+  "pushed_at": "2026-12-24T23:21:19Z"
  },
  {
   "name": "evidence-schema",
-  "description": "yimeng2026 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTREAM 登记、八要素策略块、六维分评，以及 7/7 业务仓格式映射（bloombloomgarden 与 TOE-SYLVA 为低保真，带不可自动升级硬边界）。只放规范与校验器，不放业务代码。",
+  "description": "YIMENGLAOSHI 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTREAM 登记、八要素策略块、六维分评，以及 7/7 业务仓格式映射（bloombloomgarden 与 TOE-SYLVA 为低保真，带不可自动升级硬边界）。只放规范与校验器，不放业务代码。",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:36:23Z"
+  "pushed_at": "2026-12-24T23:15:58Z"
  },
  {
   "name": "garden-crosswalk",
   "description": "跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:07Z"
+  "pushed_at": "2026-12-24T23:28:14Z"
  },
  {
   "name": "garden-templates",
   "description": "领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:14Z"
+  "pushed_at": "2026-12-24T23:29:11Z"
  },
  {
   "name": "garden-demo",
   "description": "端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:12Z"
+  "pushed_at": "2026-12-24T23:28:21Z"
  },
  {
   "name": "yimeng2026.github.io",
   "description": "Redirect to urban-rural-cluster-sim",
   "language": "HTML",
   "archived": false,
-  "pushed_at": "2026-12-15T06:58:01Z"
+  "pushed_at": "2026-12-24T23:26:11Z"
  },
  {
   "name": "garden-evidence-chain",
@@ -74,7 +74,7 @@
   "description": "可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万物理论。",
   "language": "Lean",
   "archived": false,
-  "pushed_at": "2026-12-17T09:07:02Z"
+  "pushed_at": "2026-12-24T23:25:53Z"
  },
  {
   "name": "PFE",
@@ -123,98 +123,105 @@
   "description": "Machine-verifiable compile baseline for the TOE-SYLVA Lean corpus: dependency wall, empty-file census, defect counts, real lake-build CI. Under Suspicion, reproducible.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T10:14:31Z"
+  "pushed_at": "2026-12-24T23:25:24Z"
  },
  {
   "name": "scale-origination-killtest",
   "description": "窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W“涌现推导”判成拟合（Lean 无公理定理 + 可复算负对照）。MIT。",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T05:52:10Z"
+  "pushed_at": "2026-12-24T23:25:05Z"
  },
  {
   "name": "ai-lean-math",
   "description": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-21T12:13:01Z"
+  "pushed_at": "2026-12-24T20:32:39Z"
+ },
+ {
+  "name": "atg-interface-deconstruction",
+  "description": "Arithmetic tensor geometry as an interface-deconstruction operator inside TOE: methodology, verdicts, protocols and unified-mathematics toolkit",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-24T20:33:13Z"
  },
  {
   "name": "sylva-ctia",
   "description": "CTIA - Clinical Trial Integrity Audit: falsifiable, confound-controlled, base-rate-aware trial auditing platform",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:48:34Z"
+  "pushed_at": "2026-12-24T23:25:29Z"
  },
  {
   "name": "sylva-sfra",
   "description": "SFRA - Statistical Forensics Reliability Audit: falsifiable evaluation of GRIM/statcheck-style deterministic data-integrity forensics on retracted vs clean RCTs",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:48:34Z"
+  "pushed_at": "2026-12-24T23:25:35Z"
  },
  {
   "name": "sylva-vea",
   "description": "VEA - Variant Effect Audit: falsifiable third-party audit of variant effect predictors (ProteinGym/ClinVar), RIA layer 5. CPU-only, base-rate aware.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-19T02:31:03Z"
+  "pushed_at": "2026-12-24T23:25:47Z"
  },
  {
   "name": "sylva-sva",
   "description": "SVA - Splicing Variant Audit: falsifiable third-party audit of splice-variant predictors (base-rate aware, position-baseline anchored). RIA layer 6. CPU-only, no model weights redistributed.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-19T02:30:58Z"
+  "pushed_at": "2026-12-24T23:25:41Z"
  },
  {
   "name": "flora-vcell-audit",
   "description": "VCIA: falsifiable third-party audit of virtual-cell models (CellGemma/State/scGPT/...) using matched-null + base-rate + pre-registered KILL. Builds ON Apache/MIT open models; does not clone them.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T12:44:32Z"
+  "pushed_at": "2026-12-24T23:16:04Z"
  },
  {
   "name": "ria-instruments",
   "description": "RIA 审计复算脚本：产出 evidence-schema 中每个已发布数字的生成器，附锚点与已知陷阱（generate-don't-author）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T12:00:51Z"
+  "pushed_at": "2026-12-24T23:24:53Z"
  },
  {
   "name": "garden-imaging-audit",
   "description": "J6 | 医学影像AI主张可证伪审计协议 | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:27Z"
+  "pushed_at": "2026-12-24T23:19:31Z"
  },
  {
   "name": "materials-ria-audit",
   "description": "RIA audit of materials-science claims & GitHub repos (Matbench metric-flip, Prophet, LK-99/Dias) with deterministic, reproducible criteria",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:34Z"
+  "pushed_at": "2026-12-24T23:22:42Z"
  },
  {
   "name": "ria-lint",
   "description": "Read-only CLI + Python API over the RIA L0 verified-anchor graph (research-integrity anchors). pip-installable, offline, zero-dep.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T12:03:53Z"
+  "pushed_at": "2026-12-24T23:24:59Z"
  },
  {
   "name": "proof-kernel-m0",
   "description": "M0: certificate -> prescreen -> Lean kernel verdict -> negative control (no training, no mathlib, empty axiom sets)",
   "language": "Lean",
   "archived": false,
-  "pushed_at": "2026-12-22T14:37:52Z"
+  "pushed_at": "2026-12-24T20:42:48Z"
  },
  {
   "name": "bloombloomgarden",
   "description": "千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.js 研究 API 与 Express 编排后端，覆盖研究任务、工作流、知识库、证据与审计。",
   "language": "TypeScript",
   "archived": false,
-  "pushed_at": "2026-12-19T02:31:09Z"
+  "pushed_at": "2026-12-24T23:14:58Z"
  },
  {
   "name": "garden-ecosystem",
@@ -242,273 +249,273 @@
   "description": "AI Revit refactored: C# Revit addin + MCP bridge + Blender-free semantic layer & MEP clash",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T10:00:53Z"
+  "pushed_at": "2026-12-24T23:14:46Z"
  },
  {
   "name": "garden-openbim-adapter",
   "description": "BIM-IR | 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | 千界花园",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T12:15:38Z"
+  "pushed_at": "2026-12-24T23:20:49Z"
  },
  {
   "name": "garden-adapter-core",
   "description": "Verifiable middleware between AI intent and the physical world: single-source contracts (evidence ladder, approval gates, R4), CapabilityManifest registry, adapter conformance checker, deterministic end-to-end benchmark flow (requirement -> IR -> IFC/DXF -> reconciliation -> ESTIMATE plan/quote -> sha256 capsule). Zero-dependency.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T12:15:23Z"
+  "pushed_at": "2026-12-24T20:35:44Z"
  },
  {
   "name": "garden-freecad-adapter",
   "description": "Absorbed FreeCAD-MCP surface (MIT upstream, vendored addon) under garden adapter contracts: two-stage discovery, write gates, sha256 receipts. Zero-dependency stdio MCP server.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T11:50:27Z"
+  "pushed_at": "2026-12-24T20:37:12Z"
  },
  {
   "name": "product-forge",
   "description": "AI 产物 → 可验证、可交付产品的通用平台（monorepo：core 平台能力 + verticals 行业垂直）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T18:27:44Z"
+  "pushed_at": "2026-12-24T23:24:47Z"
  },
  {
   "name": "garden-stage-gate",
   "description": "G0 阶段门与数据纪律平台：预注册、阶段门评审、五态判定、append-only 台账——全部花园研究线的公共契约层",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:08Z"
+  "pushed_at": "2026-12-24T23:21:42Z"
  },
  {
   "name": "garden-enclosure",
   "description": "G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验；含 HAMR 采购验证工作包",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:14Z"
+  "pushed_at": "2026-12-24T23:18:32Z"
  },
  {
   "name": "garden-vo2",
   "description": "G2 VO₂ 动态开关：电触发 vs 热触发三项判别；薄膜基线→器件→循环失效，逐段阶段门",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:16Z"
+  "pushed_at": "2026-12-24T23:29:18Z"
  },
  {
   "name": "garden-memristor",
   "description": "G3 氧化物忆阻器模拟突触：形成窗口→统计状态数→保持与读干扰→STDP 判据与零对照→阵列串扰；仿真侧用 aihwkit/MemTorch 先行",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:37Z"
+  "pushed_at": "2026-12-24T23:20:25Z"
  },
  {
   "name": "garden-nv-char",
   "description": "G4 NV 量子辅助表征：校准线→正向模型→伪影分离→不可测清单；为 G2/G3 提供测量服务",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:44Z"
+  "pushed_at": "2026-12-24T23:20:43Z"
  },
  {
   "name": "garden-survey",
   "description": "G5 前沿与开源复用调研：复用矩阵、GitHub 采纳清单、20 篇前沿论文跟踪；服务全部花园研究线",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:10Z"
+  "pushed_at": "2026-12-24T23:29:05Z"
  },
  {
   "name": "garden-entropy-protocol",
   "description": "H1 | 忆阻器熵源/PUF 评估协议与判据（外协执行）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:16Z"
+  "pushed_at": "2026-12-24T23:18:38Z"
  },
  {
   "name": "garden-benchmark",
   "description": "H2 | 忆阻器仿真-实测对齐公开基准集",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:10Z"
+  "pushed_at": "2026-12-24T23:17:22Z"
  },
  {
   "name": "garden-null-registry",
   "description": "H9 | 负结果与零模型公开登记库",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:42Z"
+  "pushed_at": "2026-12-24T23:20:37Z"
  },
  {
   "name": "garden-gatekeeper",
   "description": "H10 | 代理模型五维验收自动化器",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:25Z"
+  "pushed_at": "2026-12-24T23:19:25Z"
  },
  {
   "name": "CDSI",
   "description": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-20T16:22:34Z"
+  "pushed_at": "2026-12-24T20:33:50Z"
  },
  {
   "name": "garden-archive-decision",
   "description": "H11 | 冷归档介质成本-可靠性决策模型",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:13:52Z"
+  "pushed_at": "2026-12-24T23:28:01Z"
  },
  {
   "name": "garden-matfalsify",
   "description": "I1 | 材料假设证伪流水线（FLORA 模式的材料推广） | 千界花园 I 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:33Z"
+  "pushed_at": "2026-12-24T23:20:13Z"
  },
  {
   "name": "garden-claimcheck",
   "description": "I2 | 引文-主张完整性核对器 | 千界花园 I 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:12Z"
+  "pushed_at": "2026-12-24T23:17:39Z"
  },
  {
   "name": "garden-qsafe-edge",
   "description": "I3 | 量子安全边缘部署决策模型 | 千界花园 I 系",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:55Z"
+  "pushed_at": "2026-12-24T23:28:58Z"
  },
  {
   "name": "garden-sindy-null",
   "description": "I6 | 符号回归（SINDy）的代理数据零模型对照协议 | 千界花园 I 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:06Z"
+  "pushed_at": "2026-12-24T23:21:36Z"
  },
  {
   "name": "garden-medfalsify",
   "description": "J1 | 医学主张证伪协议（FLORA 模式的医学推广） | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:35Z"
+  "pushed_at": "2026-12-24T23:20:19Z"
  },
  {
   "name": "garden-forecast-null",
   "description": "J2 | 预测类主张零模型协议 | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:23Z"
+  "pushed_at": "2026-12-24T23:19:19Z"
  },
  {
   "name": "garden-leakcheck",
   "description": "J3 | 数据泄露检查器 | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:31Z"
+  "pushed_at": "2026-12-24T23:20:07Z"
  },
  {
   "name": "garden-baserate",
   "description": "J4 | 基率平原检查器（SID-F8 机械化） | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:09Z"
+  "pushed_at": "2026-12-24T23:16:52Z"
  },
  {
   "name": "garden-fcf",
   "description": "J5 | 可证伪声明格式（FCF）· 统一 schema | 千界花园 J 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:19Z"
+  "pushed_at": "2026-12-24T23:19:08Z"
  },
  {
   "name": "garden-opt-baseline",
   "description": "K1 | 优化/RL 主张的预算对齐对照协议 | 千界花园 K 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:51Z"
+  "pushed_at": "2026-12-24T23:21:01Z"
  },
  {
   "name": "garden-contamination",
   "description": "K2 | LLM 评测污染检查器 | 千界花园 K 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:05Z"
+  "pushed_at": "2026-12-24T23:17:45Z"
  },
  {
   "name": "garden-sim2real",
   "description": "K3 | 仿真器保真度与 sim-to-real 差距量化协议 | 千界花园 K 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:59Z"
+  "pushed_at": "2026-12-24T23:21:25Z"
  },
  {
   "name": "garden-meta-audit",
   "description": "K4 | 元审计调度器（审计其自我审计） | 千界花园 K 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:40Z"
+  "pushed_at": "2026-12-24T23:20:31Z"
  },
  {
   "name": "garden-pipeline",
   "description": "M1 | 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座 | 千界花园 M 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:53Z"
+  "pushed_at": "2026-12-24T23:21:07Z"
  },
  {
   "name": "garden-cases",
   "description": "M2 | 本会话真实犯过的每一个错（假绿/口径混用/仪器 bug/过度更正/引述失真）的完整经过、根因与修复，公开教学 | 千界花园 M 系",
   "language": "TeX",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:09Z"
+  "pushed_at": "2026-12-24T23:17:27Z"
  },
  {
   "name": "garden-xai-falsify",
   "description": "M3 | SHAP/LIME 等解释方法的忠实性检验：随机特征扰动/特征删除/反事实替换后解释是否稳定 | 千界花园 M 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:18Z"
+  "pushed_at": "2026-12-24T23:22:30Z"
  },
  {
   "name": "garden-feasibility",
   "description": "N1 | 24 条线可行性评分矩阵 | 千界花园 N 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:14:57Z"
+  "pushed_at": "2026-12-24T23:19:14Z"
  },
  {
   "name": "garden-opendata-test",
   "description": "N2 | 公开数据零模型实测 | 千界花园 N 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:49Z"
+  "pushed_at": "2026-12-24T23:20:55Z"
  },
  {
   "name": "garden-audit-live",
   "description": "N3 | 公开文献主张审计试点 | 千界花园 N 系",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:10Z"
+  "pushed_at": "2026-12-24T23:16:46Z"
  },
  {
   "name": "garden-device-briefs",
   "description": "P1-P6 | 自供能器件专利交底书（公开模板，账号不持权）| 千界花园",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T07:14:11Z"
+  "pushed_at": "2026-12-24T23:28:28Z"
  },
  {
   "name": "garden-cea",
   "description": "CEA | 受控环境连续流生物制造迁移研究（平台总论+6领域迁移）| 千界花园",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T15:07:12Z"
+  "pushed_at": "2026-12-24T23:28:08Z"
  },
  {
   "name": "garden-simulator",
   "description": "工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T07:15:01Z"
+  "pushed_at": "2026-12-24T23:21:31Z"
  },
  {
   "name": "frontier-breakthrough",
@@ -522,154 +529,161 @@
   "description": "Bloom Scores | 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存）| 千界花园",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T11:03:34Z"
+  "pushed_at": "2026-12-24T23:14:52Z"
  },
  {
   "name": "drug-line",
   "description": "Drug line: reproducible evaluation and polypharmacy evidence layer",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-19T02:31:23Z"
+  "pushed_at": "2026-12-24T23:15:52Z"
  },
  {
   "name": "ctdna-modeling",
   "description": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-18T05:03:00Z"
+  "pushed_at": "2026-12-24T23:15:15Z"
  },
  {
   "name": "genome-evolution-platform",
   "description": "跨物种基因组演化研究平台，桥接 ctdna-modeling 的聚合结论",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-23T02:39:59Z"
+  "pushed_at": "2026-12-24T23:22:36Z"
+ },
+ {
+  "name": "bioir-spec",
+  "description": "BioIR 跨物种基因通用表示契约：v0.1 实测漏洞 -> v0.2 加固，零依赖校验器 + 16 条黄金向量（含变异测试证明承重）",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-24T20:29:03Z"
  },
  {
   "name": "njmu-literature",
   "description": "南京医科大学、康达学院及直属附属医院文献研究：师资名册、论文元数据与开放获取全文索引",
   "language": "HTML",
   "archived": false,
-  "pushed_at": "2026-12-19T12:42:49Z"
+  "pushed_at": "2026-12-24T20:41:03Z"
  },
  {
   "name": "other-med-literature",
   "description": "全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判",
   "language": "HTML",
   "archived": false,
-  "pushed_at": "2026-12-21T09:26:03Z"
+  "pushed_at": "2026-12-24T20:41:14Z"
  },
  {
   "name": "petro-templates",
   "description": "P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码)",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T06:57:54Z"
+  "pushed_at": "2026-12-24T23:29:56Z"
  },
  {
   "name": "petro-registry",
   "description": "P系·石油替代线仓状态机+可开工判定(复用garden-registry列)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:39:31Z"
+  "pushed_at": "2026-12-24T23:24:29Z"
  },
  {
   "name": "petro-crosswalk",
   "description": "P系·六轴×多平台×产品映射+SID-F*失效模式表",
-  "language": null,
+  "language": "Dockerfile",
   "archived": false,
-  "pushed_at": "2026-12-15T06:57:58Z"
+  "pushed_at": "2026-12-24T23:29:25Z"
  },
  {
   "name": "petro-index",
   "description": "P系·全线索目录(从repos.csv自动生成)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:41:24Z"
+  "pushed_at": "2026-12-24T23:23:29Z"
  },
  {
   "name": "petro-lignin-aromatics",
   "description": "木质素→BTX/酚/PTA 解聚催化剂+单体分离基准+TEA(产业空白)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T09:34:45Z"
+  "pushed_at": "2026-12-24T23:23:35Z"
  },
  {
   "name": "petro-co2-utilization",
   "description": "CO2→甲醇/C2+醇/烯烃 开放数据+统一测试标准+TEA",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T00:24:30Z"
+  "pushed_at": "2026-12-24T23:22:59Z"
  },
  {
   "name": "petro-ptx-modeling",
   "description": "Power-to-X 系统级建模+平准成本锚+可证伪判据(含可复算脚手架)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T00:09:30Z"
+  "pushed_at": "2026-12-24T20:42:23Z"
  },
  {
   "name": "petro-plastic-recycling",
   "description": "废塑料热解油集中提质+质量规格+LCA",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T09:24:27Z"
+  "pushed_at": "2026-12-24T23:24:23Z"
  },
  {
   "name": "petro-metal-fuel",
   "description": "金属燃料(铁/铝)闭环还原低碳工艺+LCA/TEA",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T08:34:48Z"
+  "pushed_at": "2026-12-24T23:24:17Z"
  },
  {
   "name": "petro-mes-photosynthesis",
   "description": "微生物电合成/人工光合 放大工程+电子-碳速率基准",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T02:54:43Z"
+  "pushed_at": "2026-12-24T23:24:11Z"
  },
  {
   "name": "petro-dac-cu",
   "description": "DAC→燃料/化学品(DACCU)真实产业链+成本模型",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T22:54:30Z"
+  "pushed_at": "2026-12-24T23:23:12Z"
  },
  {
   "name": "petro-mda",
   "description": "甲烷无氧芳构化 催化剂连续再生+动力学/寿命数据集",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T23:24:28Z"
+  "pushed_at": "2026-12-24T23:24:05Z"
  },
  {
   "name": "petro-green-h2-nh3",
   "description": "绿氢/绿氨 产业基准+可复用核算(复用为主)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T03:34:40Z"
+  "pushed_at": "2026-12-24T23:23:24Z"
  },
  {
   "name": "petro-geothermal",
   "description": "地热梯级利用/EGS 工程基准+选址判据",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T09:15:10Z"
+  "pushed_at": "2026-12-24T23:23:18Z"
  },
  {
   "name": "petro-bio-platform",
   "description": "糖/呋喃/油脂平台分子 PLA/PHA/FDCA/HMF 基准",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T20:14:29Z"
+  "pushed_at": "2026-12-24T23:22:54Z"
  },
  {
   "name": "petro-saf",
   "description": "可持续航空燃料多路线 LCA/TEA 对比",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T23:06:00Z"
+  "pushed_at": "2026-12-24T23:24:35Z"
  },
  {
   "name": "node-chwirut-holdout",
@@ -690,230 +704,237 @@
   "description": "AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证、可重放的交付件",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T12:00:51Z"
+  "pushed_at": "2026-12-24T23:14:16Z"
  },
  {
   "name": "onefact",
   "description": "API contract single source of truth: compile SDK/tests/changelog, semver gate, reproducible capsules",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T17:34:30Z"
+  "pushed_at": "2026-12-24T23:22:48Z"
  },
  {
   "name": "score-universal-ir",
   "description": "通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSONL 训练语料随时投喂大模型（零依赖）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-21T04:48:16Z"
+  "pushed_at": "2026-12-24T23:25:12Z"
  },
  {
   "name": "seam-audit",
   "description": "通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据（源自 ScoreIR 气口工程的泛化）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-16T12:00:53Z"
+  "pushed_at": "2026-12-24T23:25:18Z"
  },
  {
   "name": "urban-rural-cluster-sim",
   "description": "城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman / 新安江 / 撤点并校 / 收缩城市 / 韧性网络）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-19T02:31:12Z"
+  "pushed_at": "2026-12-24T23:25:59Z"
  },
  {
   "name": "conformance-kit",
   "description": "Standards as code: cross-domain conformance kits and evidence receipts",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T08:09:14Z"
+  "pushed_at": "2026-12-24T23:15:04Z"
  },
  {
   "name": "delivery-os",
   "description": "Delivery OS: pilot charters, acceptance receipts and handover templates",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-15T15:37:46Z"
+  "pushed_at": "2026-12-24T23:15:46Z"
  },
  {
   "name": "fyp109-map",
   "description": "15th Five-Year Plan 109 projects: source-verified mission map and capability gaps",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T18:54:47Z"
+  "pushed_at": "2026-12-24T23:16:10Z"
  },
  {
   "name": "scholar-ip-kit",
   "description": "Academic and IP dossier kit: literature, prior art, claims, evidence plans and patent landscape before code",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T08:09:08Z"
+  "pushed_at": "2026-12-24T20:43:36Z"
  },
  {
   "name": "heng",
   "description": "Heng research compiler v0.1 seed: evidence-centric research units -> normalized dual-style proofs -> independent Lean/Agda backends -> counterexample attack -> two-dimensional evidence records. Design: evidence-schema docs/45.",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:36:39Z"
+  "pushed_at": "2026-12-24T20:40:12Z"
+ },
+ {
+  "name": "vehicle-universal-ir",
+  "description": "通用载具中间表示（VehicleIR）与快慢双车道执行框架：物理裁决层与底盘无关，输入/输出按底盘冻结适配器，慢车道 LLM 永不进控制链。SIMULATION_ONLY v0.1。",
+  "language": "Python",
+  "archived": false,
+  "pushed_at": "2026-12-24T22:30:11Z"
  },
  {
   "name": "research-os",
   "description": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:12:33Z"
+  "pushed_at": "2026-12-24T20:42:53Z"
  },
  {
   "name": "flow-topological-storage",
   "description": "流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑）",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:12:38Z"
+  "pushed_at": "2026-12-24T20:35:34Z"
  },
  {
   "name": "axiom-debt-dashboard",
   "description": "research-os S9 emergence (no patents, public incl. failures)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:13:25Z"
+  "pushed_at": "2026-12-24T20:33:18Z"
  },
  {
   "name": "claim-proof-graph",
   "description": "research-os S9 emergence (no patents, public incl. failures)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:13:30Z"
+  "pushed_at": "2026-12-24T20:33:55Z"
  },
  {
   "name": "degeneracy-phase-study",
   "description": "research-os S9 emergence (no patents, public incl. failures)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:13:34Z"
+  "pushed_at": "2026-12-24T20:34:15Z"
  },
  {
   "name": "hoptether",
   "description": "HopTether ??-??????:???????(360??)+ ????? + ???????(scouting 01 ???)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:12:42Z"
+  "pushed_at": "2026-12-24T20:40:22Z"
  },
  {
   "name": "cave-slam-bench",
   "description": "?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J4 ??? + C1/C2 ???(scouting 03)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T11:51:14Z"
+  "pushed_at": "2026-12-24T20:33:29Z"
  },
  {
   "name": "cavegs-audit",
   "description": "3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + Cave-in-a-Box ??(scouting 04)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T11:54:17Z"
+  "pushed_at": "2026-12-24T20:33:34Z"
  },
  {
   "name": "cavewire",
   "description": "???????????:????/?????/??/UHF ??????????(scouting 06)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T11:56:44Z"
+  "pushed_at": "2026-12-24T20:33:45Z"
  },
  {
   "name": "solid-state-audit",
   "description": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T09:12:31Z"
+  "pushed_at": "2026-12-24T20:43:53Z"
  },
  {
   "name": "ai-compute-audit",
   "description": "?? AI ????????? v1.0(????????+??????+PUE ???)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T09:12:41Z"
+  "pushed_at": "2026-12-24T20:32:33Z"
  },
  {
   "name": "hopto-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:08:00Z"
+  "pushed_at": "2026-12-24T20:40:27Z"
  },
  {
   "name": "caveofdr-sim",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:07:44Z"
+  "pushed_at": "2026-12-24T20:33:39Z"
  },
  {
   "name": "minilidar-supply-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:07:56Z"
+  "pushed_at": "2026-12-24T20:40:58Z"
  },
  {
   "name": "hop-damping-sweep",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:07:38Z"
+  "pushed_at": "2026-12-24T20:40:17Z"
  },
  {
   "name": "semi-equip-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T12:30:04Z"
+  "pushed_at": "2026-12-24T20:43:48Z"
  },
  {
   "name": "humanoid-joint-bench",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T12:30:49Z"
+  "pushed_at": "2026-12-24T20:40:32Z"
  },
  {
   "name": "hydrogen-lcoh",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:17:56Z"
+  "pushed_at": "2026-12-24T20:40:37Z"
  },
  {
   "name": "surgical-robot-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:18:36Z"
+  "pushed_at": "2026-12-24T20:43:58Z"
  },
  {
   "name": "medimaging-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T22:12:16Z"
+  "pushed_at": "2026-12-24T20:40:53Z"
  },
  {
   "name": "evtol-cost-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T15:07:51Z"
+  "pushed_at": "2026-12-24T20:35:24Z"
  },
  {
   "name": "leo-constellation-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:18:31Z"
+  "pushed_at": "2026-12-24T20:40:43Z"
  },
  {
   "name": "eda-coverage-audit",
   "description": "scouting execution line (see garden-feasibility)",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-22T14:18:27Z"
+  "pushed_at": "2026-12-24T20:35:19Z"
  }
 ]

@@ -26,6 +26,7 @@
     CI 里请用 --owner "${{ github.repository_owner }}"，不要把登录名写死。
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -45,7 +46,7 @@ GROUPS = [
     ("地基线 · TOE-SYLVA", [
         "TOE-SYLVA", "PFE", "FLORA", "toe-verification", "sylva-cnf-theory",
         "sylva-papers", "sylva-proven-corpus", "sylva-compile-baseline",
-        "scale-origination-killtest", "ai-lean-math",
+        "scale-origination-killtest", "ai-lean-math", "atg-interface-deconstruction",
     ]),
     ("审计工具族", [
         "sylva-ctia", "sylva-sfra", "sylva-vea", "sylva-sva",
@@ -74,7 +75,9 @@ GROUPS = [
         "drug-line",
     ]),
     ("医学与生命科学", [
-        "ctdna-modeling", "genome-evolution-platform",
+        # ctdna-internal-archive 是私有仓，不进公开目录（否则每次重建都报 missing，
+        # 也等于在公开页面上点名一个刻意不对外分发的仓）。
+        "ctdna-modeling", "genome-evolution-platform", "bioir-spec",
         "njmu-literature", "other-med-literature",
     ]),
     ("P 系 · 石油替代 / Power-to-X", [
@@ -93,6 +96,7 @@ GROUPS = [
     ]),
     ("横向基础设施", [
         "conformance-kit", "delivery-os", "fyp109-map", "scholar-ip-kit", "heng",
+        "vehicle-universal-ir",
     ]),
     ("research-os 方法与执行线", [
         "research-os", "flow-topological-storage",
@@ -237,9 +241,11 @@ def build_readme(text, repos, owner):
         (r"\[全仓索引·\d+\]\(#repos\)", "[全仓索引·%d](#repos)" % total),
         (r"\| 一共有多少仓 \| \*\*\d+ 个公开仓\*\*，\d+ 活跃 / \d+ 归档；",
          "| 一共有多少仓 | **%d 个公开仓**，%d 活跃 / %d 归档；" % (total, active, archived)),
-        (r"\| 哪个是活的 \| 全部 \d+ 个活跃仓近 30 天内均有推送；\d+ 个归档仓",
-         "| 哪个是活的 | 全部 %d 个活跃仓近 30 天内均有推送；%d 个归档仓"
-         % (active, archived)),
+        # 「近 30 天均有推送」是**会静默过期**的陈述：写成永恒口吻，一旦某仓超过 30 天
+        # 没动，这句就从真话变成假话且没人会察觉。加重建日期，把它变成「某日核对过」。
+        (r"\| 哪个是活的 \| (?:本次重建（\d{4}-\d{2}-\d{2}）核对：)?全部 \d+ 个活跃仓近 30 天内均有推送；\d+ 个归档仓",
+         "| 哪个是活的 | 本次重建（%s）核对：全部 %d 个活跃仓近 30 天内均有推送；%d 个归档仓"
+         % (datetime.date.today().isoformat(), active, archived)),
         # 页脚那行的登录名不能当锚点：账号改名后就对不上，旧版因此
         # 一旦换 owner 就直接 SystemExit。只锚"计数结构"，登录名照实重写。
         (r"\*\*[^*]+\*\* · \d+ 个公开仓（\d+ 活跃 / \d+ 归档）",
