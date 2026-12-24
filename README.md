@@ -15,7 +15,7 @@
 <a id="njmu"></a>
 ## 文献研究：njmu-literature
 
-[**njmu-literature**](https://github.com/yimeng2026/njmu-literature) — 南京医科大学、康达学院及直属附属医院的文献研究：师资名册、论文元数据、开放获取全文索引与三遍批判，以及教师 / 科室 / 院校三级画像。
+[**njmu-literature**](https://github.com/YIMENGLAOSHI/njmu-literature) — 南京医科大学、康达学院及直属附属医院的文献研究：师资名册、论文元数据、开放获取全文索引与三遍批判，以及教师 / 科室 / 院校三级画像。
 
 | 维度 | 现状（据仓库 README，2026-12-19） |
 |---|---|
@@ -30,7 +30,7 @@
 - **可追溯**：`PROVENANCE.csv` 逐文件登记 path / sha256 / DOI / license / 可否再分发，配合 `RIGHTS.md` 与 `DATA_POLICY.md` 说明口径。
 - **边界**：只取开放获取全文，付费墙论文仅留元数据、不落文件；名册只覆盖可核实单位的人，不代表学校全部论文；匹配校准样本高 / 中置信层准确率 96.7%，不用于个人考核、职称等强判断场景。
 
-→ 仓库入口：[github.com/yimeng2026/njmu-literature](https://github.com/yimeng2026/njmu-literature)
+→ 仓库入口：[github.com/YIMENGLAOSHI/njmu-literature](https://github.com/YIMENGLAOSHI/njmu-literature)
 
 ---
 
