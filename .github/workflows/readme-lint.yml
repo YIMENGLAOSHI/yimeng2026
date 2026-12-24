@@ -1,0 +1,36 @@
+name: readme-lint
+
+# 存在意义：账号改过一次名（yimeng2026 → YIMENGLAOSHI），当时 100 个仓的 README
+# 都带着旧名链接。人工批量改完的东西没有人守就会复发，所以把「不该再出现」变成检查。
+#
+# 本工作流只读：枚举公开仓 → 取各自 README → 查旧名硬编码与易腐快照。
+# 不写任何仓，不做修改，失败只表示「有东西该改」。
+
+on:
+  schedule:
+    - cron: "17 2 * * 1"      # 每周一 02:17 UTC
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/lint_account.py"
+      - ".github/workflows/readme-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 只用标准库，不装依赖：巡检要能在任何 fork 上裸跑。
+      - name: lint account readmes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/lint_account.py --owner "${{ github.repository_owner }}"
