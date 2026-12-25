@@ -1,3 +1,15 @@
+---
+title: "仓库关系与命名规范书（REPO-RELATIONS-SPEC）"
+author: "TOE-SYLVA"
+date: "2026-12-25"
+version: "v1.0"
+status: DRAFT
+keywords:
+  - "这份规范解决什么"
+  - "分层模型"
+  - "关系类型与方向"
+  - "1 逐类型示例"
+---
 # 仓库关系与命名规范书（REPO-RELATIONS-SPEC）
 
 - 版本：v1.1（2026-12-16）
@@ -298,7 +310,7 @@
 | `relation_types` | 关系类型注册表：`stored_in / subject / object / provider / acyclic / description` |
 | `naming` | `charset / max_length / prefixes / suffixes / forbidden` |
 | `exceptions` | 命名例外：`repo / rule / reason / migration` |
-| `chains` | 产业链：`id / name / kind(industry|foundation) / trunk / note` |
+| `chains` | 产业链：`id / name / kind(industry\|foundation) / trunk / note` |
 | `repos` | 逐仓条目（见下） |
 
 逐仓字段：`id`、`line`、`layer`、`role`、`status`（`verified`/`unverified`）、`archived`（布尔）、`relation_type`（该仓主体边的类型集合，工具校验其与实际边一致）、`evidence`（仓级证据，非空列表）、`upstream` / `downstream`（以本仓为主体的边）。
