@@ -4,7 +4,7 @@
   "description": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
   "language": "Python",
   "archived": false,
-  "pushed_at": "2026-12-24T23:49:52Z"
+  "pushed_at": "2026-12-25T00:10:40Z"
  },
  {
   "name": "garden-index",
@@ -30,23 +30,23 @@
  {
   "name": "garden-crosswalk",
   "description": "跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:14Z"
+  "pushed_at": "2026-12-25T00:25:46Z"
  },
  {
   "name": "garden-templates",
   "description": "领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:29:11Z"
+  "pushed_at": "2026-12-25T00:20:07Z"
  },
  {
   "name": "garden-demo",
   "description": "端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:21Z"
+  "pushed_at": "2026-12-25T00:17:12Z"
  },
  {
   "name": "yimeng2026.github.io",
@@ -296,9 +296,9 @@
  {
   "name": "garden-vo2",
   "description": "G2 VO₂ 动态开关：电触发 vs 热触发三项判别；薄膜基线→器件→循环失效，逐段阶段门",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:29:18Z"
+  "pushed_at": "2026-12-25T00:20:10Z"
  },
  {
   "name": "garden-memristor",
@@ -317,9 +317,9 @@
  {
   "name": "garden-survey",
   "description": "G5 前沿与开源复用调研：复用矩阵、GitHub 采纳清单、20 篇前沿论文跟踪；服务全部花园研究线",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:29:05Z"
+  "pushed_at": "2026-12-25T00:19:41Z"
  },
  {
   "name": "garden-entropy-protocol",
@@ -359,9 +359,9 @@
  {
   "name": "garden-archive-decision",
   "description": "H11 | 冷归档介质成本-可靠性决策模型",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:01Z"
+  "pushed_at": "2026-12-25T00:25:41Z"
  },
  {
   "name": "garden-matfalsify",
@@ -380,9 +380,9 @@
  {
   "name": "garden-qsafe-edge",
   "description": "I3 | 量子安全边缘部署决策模型 | 千界花园 I 系",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:58Z"
+  "pushed_at": "2026-12-25T00:19:38Z"
  },
  {
   "name": "garden-sindy-null",
@@ -499,16 +499,16 @@
  {
   "name": "garden-device-briefs",
   "description": "P1-P6 | 自供能器件专利交底书（公开模板，账号不持权）| 千界花园",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:28Z"
+  "pushed_at": "2026-12-25T00:19:36Z"
  },
  {
   "name": "garden-cea",
   "description": "CEA | 受控环境连续流生物制造迁移研究（平台总论+6领域迁移）| 千界花园",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:28:08Z"
+  "pushed_at": "2026-12-25T00:25:46Z"
  },
  {
   "name": "garden-simulator",
@@ -576,9 +576,9 @@
  {
   "name": "petro-templates",
   "description": "P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码)",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:29:56Z"
+  "pushed_at": "2026-12-25T00:20:15Z"
  },
  {
   "name": "petro-registry",
@@ -590,9 +590,9 @@
  {
   "name": "petro-crosswalk",
   "description": "P系·六轴×多平台×产品映射+SID-F*失效模式表",
-  "language": "Dockerfile",
+  "language": null,
   "archived": false,
-  "pushed_at": "2026-12-24T23:29:25Z"
+  "pushed_at": "2026-12-25T00:20:13Z"
  },
  {
   "name": "petro-index",
